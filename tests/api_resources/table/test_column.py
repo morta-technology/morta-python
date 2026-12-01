@@ -111,7 +111,7 @@ class TestColumn:
             name="x",
             public_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             thousand_separator=True,
-            width=0,
+            width=100,
         )
         assert_matches_type(ColumnCreateResponse, column, path=["response"])
 
@@ -237,7 +237,7 @@ class TestColumn:
             name="x",
             public_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             thousand_separator=True,
-            width=0,
+            width=100,
         )
         assert_matches_type(ColumnUpdateResponse, column, path=["response"])
 
@@ -647,7 +647,7 @@ class TestAsyncColumn:
             name="x",
             public_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             thousand_separator=True,
-            width=0,
+            width=100,
         )
         assert_matches_type(ColumnCreateResponse, column, path=["response"])
 
@@ -773,7 +773,7 @@ class TestAsyncColumn:
             name="x",
             public_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             thousand_separator=True,
-            width=0,
+            width=100,
         )
         assert_matches_type(ColumnUpdateResponse, column, path=["response"])
 

@@ -268,7 +268,7 @@ class TestColumns:
             validation_message="validationMessage",
             validation_no_blanks=True,
             validation_no_duplicates=True,
-            width=0,
+            width=100,
         )
         assert_matches_type(ColumnAddResponse, column, path=["response"])
 
@@ -736,7 +736,7 @@ class TestAsyncColumns:
             validation_message="validationMessage",
             validation_no_blanks=True,
             validation_no_duplicates=True,
-            width=0,
+            width=100,
         )
         assert_matches_type(ColumnAddResponse, column, path=["response"])
 

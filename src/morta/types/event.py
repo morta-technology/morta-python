@@ -21,6 +21,10 @@ class Event(BaseModel):
 
     context_embed_submission_id: Optional[int] = FieldInfo(alias="contextEmbedSubmissionId", default=None)
 
+    context_organisation_id: Optional[int] = FieldInfo(alias="contextOrganisationId", default=None)
+
+    context_previous_team_name: Optional[str] = FieldInfo(alias="contextPreviousTeamName", default=None)
+
     context_process_id: Optional[int] = FieldInfo(alias="contextProcessId", default=None)
 
     context_process_response_id: Optional[int] = FieldInfo(alias="contextProcessResponseId", default=None)
@@ -32,6 +36,10 @@ class Event(BaseModel):
     context_table_id: Optional[int] = FieldInfo(alias="contextTableId", default=None)
 
     context_table_view_id: Optional[int] = FieldInfo(alias="contextTableViewId", default=None)
+
+    context_team_id: Optional[int] = FieldInfo(alias="contextTeamId", default=None)
+
+    context_team_name: Optional[str] = FieldInfo(alias="contextTeamName", default=None)
 
     created_at: Optional[datetime] = FieldInfo(alias="createdAt", default=None)
 

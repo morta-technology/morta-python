@@ -11,12 +11,10 @@ __all__ = ["UserToIntegration"]
 
 
 class UserToIntegration(BaseModel):
-    access_token: Optional[str] = FieldInfo(alias="accessToken", default=None)
-
     expires_at: Optional[datetime] = FieldInfo(alias="expiresAt", default=None)
 
-    provider: Optional[str] = None
+    is_connected: Optional[object] = FieldInfo(alias="isConnected", default=None)
 
-    refresh_token: Optional[str] = FieldInfo(alias="refreshToken", default=None)
+    provider: Optional[str] = None
 
     region: Optional[str] = None
