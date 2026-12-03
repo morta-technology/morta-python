@@ -1085,6 +1085,45 @@ class HubResource(SyncAPIResource):
             cast_to=HubRestoreResponse,
         )
 
+    def retrieve_limited_api_keys(
+        self,
+        hub_id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> None:
+        """
+        `count`: the API keys, whoever owns them, limited to the hub or to its tables or
+        documents, and `owners`: whose they are, by name. `organisationKeys`: the
+        organisations whose own keys are among them and that the caller is an
+        Organisation Admin of, by `publicId` and `name`, so the dialog can link to their
+        API Keys pages. A hub that keys are limited to can't be permanently deleted, so
+        the delete dialog says so first. For the hub's Owners.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not hub_id:
+            raise ValueError(f"Expected a non-empty value for `hub_id` but received {hub_id!r}")
+        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
+        return self._get(
+            path_template("/v1/hub/{hub_id}/limited-api-keys", hub_id=hub_id),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=NoneType,
+        )
+
     def search_resources(
         self,
         hub_id: str,
@@ -2277,6 +2316,45 @@ class AsyncHubResource(AsyncAPIResource):
             cast_to=HubRestoreResponse,
         )
 
+    async def retrieve_limited_api_keys(
+        self,
+        hub_id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> None:
+        """
+        `count`: the API keys, whoever owns them, limited to the hub or to its tables or
+        documents, and `owners`: whose they are, by name. `organisationKeys`: the
+        organisations whose own keys are among them and that the caller is an
+        Organisation Admin of, by `publicId` and `name`, so the dialog can link to their
+        API Keys pages. A hub that keys are limited to can't be permanently deleted, so
+        the delete dialog says so first. For the hub's Owners.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not hub_id:
+            raise ValueError(f"Expected a non-empty value for `hub_id` but received {hub_id!r}")
+        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
+        return await self._get(
+            path_template("/v1/hub/{hub_id}/limited-api-keys", hub_id=hub_id),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=NoneType,
+        )
+
     async def search_resources(
         self,
         hub_id: str,
@@ -2573,6 +2651,9 @@ class HubResourceWithRawResponse:
         self.restore = to_raw_response_wrapper(
             hub.restore,
         )
+        self.retrieve_limited_api_keys = to_raw_response_wrapper(
+            hub.retrieve_limited_api_keys,
+        )
         self.search_resources = to_raw_response_wrapper(
             hub.search_resources,
         )
@@ -2685,6 +2766,9 @@ class AsyncHubResourceWithRawResponse:
         )
         self.restore = async_to_raw_response_wrapper(
             hub.restore,
+        )
+        self.retrieve_limited_api_keys = async_to_raw_response_wrapper(
+            hub.retrieve_limited_api_keys,
         )
         self.search_resources = async_to_raw_response_wrapper(
             hub.search_resources,
@@ -2799,6 +2883,9 @@ class HubResourceWithStreamingResponse:
         self.restore = to_streamed_response_wrapper(
             hub.restore,
         )
+        self.retrieve_limited_api_keys = to_streamed_response_wrapper(
+            hub.retrieve_limited_api_keys,
+        )
         self.search_resources = to_streamed_response_wrapper(
             hub.search_resources,
         )
@@ -2911,6 +2998,9 @@ class AsyncHubResourceWithStreamingResponse:
         )
         self.restore = async_to_streamed_response_wrapper(
             hub.restore,
+        )
+        self.retrieve_limited_api_keys = async_to_streamed_response_wrapper(
+            hub.retrieve_limited_api_keys,
         )
         self.search_resources = async_to_streamed_response_wrapper(
             hub.search_resources,
