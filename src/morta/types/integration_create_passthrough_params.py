@@ -31,6 +31,7 @@ class IntegrationCreatePassthroughParams(TypedDict, total=False):
                 "dalux",
                 "viewpointfieldview",
                 "primavera_p6",
+                "projectwise",
             ],
             PropertyInfo(alias="sourceSystem"),
         ]

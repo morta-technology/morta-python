@@ -78,6 +78,7 @@ class Table(BaseModel):
             "dalux",
             "viewpointfieldview",
             "primavera_p6",
+            "projectwise",
         ]
     ] = FieldInfo(alias="syncProvider", default=None)
 

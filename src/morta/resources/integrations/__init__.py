@@ -16,6 +16,14 @@ from .integrations import (
     IntegrationsResourceWithStreamingResponse,
     AsyncIntegrationsResourceWithStreamingResponse,
 )
+from .api_key_fields import (
+    APIKeyFieldsResource,
+    AsyncAPIKeyFieldsResource,
+    APIKeyFieldsResourceWithRawResponse,
+    AsyncAPIKeyFieldsResourceWithRawResponse,
+    APIKeyFieldsResourceWithStreamingResponse,
+    AsyncAPIKeyFieldsResourceWithStreamingResponse,
+)
 
 __all__ = [
     "FieldsResource",
@@ -24,6 +32,12 @@ __all__ = [
     "AsyncFieldsResourceWithRawResponse",
     "FieldsResourceWithStreamingResponse",
     "AsyncFieldsResourceWithStreamingResponse",
+    "APIKeyFieldsResource",
+    "AsyncAPIKeyFieldsResource",
+    "APIKeyFieldsResourceWithRawResponse",
+    "AsyncAPIKeyFieldsResourceWithRawResponse",
+    "APIKeyFieldsResourceWithStreamingResponse",
+    "AsyncAPIKeyFieldsResourceWithStreamingResponse",
     "IntegrationsResource",
     "AsyncIntegrationsResource",
     "IntegrationsResourceWithRawResponse",

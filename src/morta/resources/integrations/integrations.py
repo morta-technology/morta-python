@@ -38,6 +38,14 @@ from ..._response import (
     async_to_custom_streamed_response_wrapper,
 )
 from ..._base_client import make_request_options
+from .api_key_fields import (
+    APIKeyFieldsResource,
+    AsyncAPIKeyFieldsResource,
+    APIKeyFieldsResourceWithRawResponse,
+    AsyncAPIKeyFieldsResourceWithRawResponse,
+    APIKeyFieldsResourceWithStreamingResponse,
+    AsyncAPIKeyFieldsResourceWithStreamingResponse,
+)
 from ...types.base_request_context_param import BaseRequestContextParam
 from ...types.integration_create_passthrough_response import IntegrationCreatePassthroughResponse
 
@@ -48,6 +56,10 @@ class IntegrationsResource(SyncAPIResource):
     @cached_property
     def fields(self) -> FieldsResource:
         return FieldsResource(self._client)
+
+    @cached_property
+    def api_key_fields(self) -> APIKeyFieldsResource:
+        return APIKeyFieldsResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> IntegrationsResourceWithRawResponse:
@@ -86,6 +98,7 @@ class IntegrationsResource(SyncAPIResource):
             "dalux",
             "viewpointfieldview",
             "primavera_p6",
+            "projectwise",
         ],
         context: BaseRequestContextParam | Omit = omit,
         data: object | Omit = omit,
@@ -148,6 +161,7 @@ class IntegrationsResource(SyncAPIResource):
             "dalux",
             "viewpointfieldview",
             "primavera_p6",
+            "projectwise",
         ],
         context: BaseRequestContextParam | Omit = omit,
         data: object | Omit = omit,
@@ -236,6 +250,10 @@ class AsyncIntegrationsResource(AsyncAPIResource):
         return AsyncFieldsResource(self._client)
 
     @cached_property
+    def api_key_fields(self) -> AsyncAPIKeyFieldsResource:
+        return AsyncAPIKeyFieldsResource(self._client)
+
+    @cached_property
     def with_raw_response(self) -> AsyncIntegrationsResourceWithRawResponse:
         """
         This property can be used as a prefix for any HTTP method call to return
@@ -272,6 +290,7 @@ class AsyncIntegrationsResource(AsyncAPIResource):
             "dalux",
             "viewpointfieldview",
             "primavera_p6",
+            "projectwise",
         ],
         context: BaseRequestContextParam | Omit = omit,
         data: object | Omit = omit,
@@ -334,6 +353,7 @@ class AsyncIntegrationsResource(AsyncAPIResource):
             "dalux",
             "viewpointfieldview",
             "primavera_p6",
+            "projectwise",
         ],
         context: BaseRequestContextParam | Omit = omit,
         data: object | Omit = omit,
@@ -435,6 +455,10 @@ class IntegrationsResourceWithRawResponse:
     def fields(self) -> FieldsResourceWithRawResponse:
         return FieldsResourceWithRawResponse(self._integrations.fields)
 
+    @cached_property
+    def api_key_fields(self) -> APIKeyFieldsResourceWithRawResponse:
+        return APIKeyFieldsResourceWithRawResponse(self._integrations.api_key_fields)
+
 
 class AsyncIntegrationsResourceWithRawResponse:
     def __init__(self, integrations: AsyncIntegrationsResource) -> None:
@@ -454,6 +478,10 @@ class AsyncIntegrationsResourceWithRawResponse:
     @cached_property
     def fields(self) -> AsyncFieldsResourceWithRawResponse:
         return AsyncFieldsResourceWithRawResponse(self._integrations.fields)
+
+    @cached_property
+    def api_key_fields(self) -> AsyncAPIKeyFieldsResourceWithRawResponse:
+        return AsyncAPIKeyFieldsResourceWithRawResponse(self._integrations.api_key_fields)
 
 
 class IntegrationsResourceWithStreamingResponse:
@@ -475,6 +503,10 @@ class IntegrationsResourceWithStreamingResponse:
     def fields(self) -> FieldsResourceWithStreamingResponse:
         return FieldsResourceWithStreamingResponse(self._integrations.fields)
 
+    @cached_property
+    def api_key_fields(self) -> APIKeyFieldsResourceWithStreamingResponse:
+        return APIKeyFieldsResourceWithStreamingResponse(self._integrations.api_key_fields)
+
 
 class AsyncIntegrationsResourceWithStreamingResponse:
     def __init__(self, integrations: AsyncIntegrationsResource) -> None:
@@ -494,3 +526,7 @@ class AsyncIntegrationsResourceWithStreamingResponse:
     @cached_property
     def fields(self) -> AsyncFieldsResourceWithStreamingResponse:
         return AsyncFieldsResourceWithStreamingResponse(self._integrations.fields)
+
+    @cached_property
+    def api_key_fields(self) -> AsyncAPIKeyFieldsResourceWithStreamingResponse:
+        return AsyncAPIKeyFieldsResourceWithStreamingResponse(self._integrations.api_key_fields)
