@@ -230,6 +230,54 @@ class SiteResource(SyncAPIResource):
             cast_to=NoneType,
         )
 
+    def retrieve_limited_api_keys(
+        self,
+        site_public_id: str,
+        *,
+        organisation_public_id: str,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> None:
+        """
+        `count`: the API keys, whoever owns them, limited to the site, and `owners`:
+        whose they are, by name. `organisationKeys`: the organisations whose own keys
+        are among them and that the caller is an Organisation Admin of, by `publicId`
+        and `name`, so the dialog can link to their API Keys pages. A site that keys are
+        limited to can't be deleted, so the delete dialog says so first. For the
+        organisation's Organisation Admins and the site's Team Managers.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not organisation_public_id:
+            raise ValueError(
+                f"Expected a non-empty value for `organisation_public_id` but received {organisation_public_id!r}"
+            )
+        if not site_public_id:
+            raise ValueError(f"Expected a non-empty value for `site_public_id` but received {site_public_id!r}")
+        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
+        return self._get(
+            path_template(
+                "/v1/organisation/{organisation_public_id}/site/{site_public_id}/limited-api-keys",
+                organisation_public_id=organisation_public_id,
+                site_public_id=site_public_id,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=NoneType,
+        )
+
 
 class AsyncSiteResource(AsyncAPIResource):
     @cached_property
@@ -437,6 +485,54 @@ class AsyncSiteResource(AsyncAPIResource):
             cast_to=NoneType,
         )
 
+    async def retrieve_limited_api_keys(
+        self,
+        site_public_id: str,
+        *,
+        organisation_public_id: str,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> None:
+        """
+        `count`: the API keys, whoever owns them, limited to the site, and `owners`:
+        whose they are, by name. `organisationKeys`: the organisations whose own keys
+        are among them and that the caller is an Organisation Admin of, by `publicId`
+        and `name`, so the dialog can link to their API Keys pages. A site that keys are
+        limited to can't be deleted, so the delete dialog says so first. For the
+        organisation's Organisation Admins and the site's Team Managers.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not organisation_public_id:
+            raise ValueError(
+                f"Expected a non-empty value for `organisation_public_id` but received {organisation_public_id!r}"
+            )
+        if not site_public_id:
+            raise ValueError(f"Expected a non-empty value for `site_public_id` but received {site_public_id!r}")
+        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
+        return await self._get(
+            path_template(
+                "/v1/organisation/{organisation_public_id}/site/{site_public_id}/limited-api-keys",
+                organisation_public_id=organisation_public_id,
+                site_public_id=site_public_id,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=NoneType,
+        )
+
 
 class SiteResourceWithRawResponse:
     def __init__(self, site: SiteResource) -> None:
@@ -453,6 +549,9 @@ class SiteResourceWithRawResponse:
         )
         self.delete = to_raw_response_wrapper(
             site.delete,
+        )
+        self.retrieve_limited_api_keys = to_raw_response_wrapper(
+            site.retrieve_limited_api_keys,
         )
 
 
@@ -472,6 +571,9 @@ class AsyncSiteResourceWithRawResponse:
         self.delete = async_to_raw_response_wrapper(
             site.delete,
         )
+        self.retrieve_limited_api_keys = async_to_raw_response_wrapper(
+            site.retrieve_limited_api_keys,
+        )
 
 
 class SiteResourceWithStreamingResponse:
@@ -490,6 +592,9 @@ class SiteResourceWithStreamingResponse:
         self.delete = to_streamed_response_wrapper(
             site.delete,
         )
+        self.retrieve_limited_api_keys = to_streamed_response_wrapper(
+            site.retrieve_limited_api_keys,
+        )
 
 
 class AsyncSiteResourceWithStreamingResponse:
@@ -507,4 +612,7 @@ class AsyncSiteResourceWithStreamingResponse:
         )
         self.delete = async_to_streamed_response_wrapper(
             site.delete,
+        )
+        self.retrieve_limited_api_keys = async_to_streamed_response_wrapper(
+            site.retrieve_limited_api_keys,
         )

@@ -202,6 +202,7 @@ Methods:
 - <code title="delete /v1/hub/{hub_id}/permanent">client.hub.<a href="./src/morta/resources/hub/hub.py">permanently_delete</a>(hub_id) -> <a href="./src/morta/types/hub_permanently_delete_response.py">HubPermanentlyDeleteResponse</a></code>
 - <code title="delete /v1/hub/{hub_id}/remove-user/{firebase_id}">client.hub.<a href="./src/morta/resources/hub/hub.py">remove_user</a>(firebase_id, \*, hub_id) -> <a href="./src/morta/types/hub_remove_user_response.py">HubRemoveUserResponse</a></code>
 - <code title="put /v1/hub/{hub_id}/restore">client.hub.<a href="./src/morta/resources/hub/hub.py">restore</a>(hub_id) -> <a href="./src/morta/types/hub_restore_response.py">HubRestoreResponse</a></code>
+- <code title="get /v1/hub/{hub_id}/limited-api-keys">client.hub.<a href="./src/morta/resources/hub/hub.py">retrieve_limited_api_keys</a>(hub_id) -> None</code>
 - <code title="get /v1/hub/{hub_id}/search-resources">client.hub.<a href="./src/morta/resources/hub/hub.py">search_resources</a>(hub_id, \*\*<a href="src/morta/types/hub_search_resources_params.py">params</a>) -> <a href="./src/morta/types/hub_search_resources_response.py">HubSearchResourcesResponse</a></code>
 - <code title="post /v1/hub/{hub_id}/set-column-coloring">client.hub.<a href="./src/morta/resources/hub/hub.py">set_column_coloring</a>(hub_id) -> None</code>
 - <code title="post /v1/hub/{hub_id}/set-column-format/{kind}">client.hub.<a href="./src/morta/resources/hub/hub.py">set_column_format</a>(kind, \*, hub_id) -> None</code>
@@ -814,6 +815,12 @@ Methods:
 
 - <code title="get /v1/integrations/{provider}/fields/{field_key}/options">client.integrations.fields.<a href="./src/morta/resources/integrations/fields.py">retrieve_options</a>(field_key, \*, provider) -> None</code>
 
+## APIKeyFields
+
+Methods:
+
+- <code title="get /v1/integrations/{provider}/api-key-fields/{field_key}/options">client.integrations.api_key_fields.<a href="./src/morta/resources/integrations/api_key_fields.py">retrieve_options</a>(field_key, \*, provider, \*\*<a href="src/morta/types/integrations/api_key_field_retrieve_options_params.py">params</a>) -> None</code>
+
 # AI
 
 ## Chat
@@ -890,6 +897,7 @@ Methods:
 - <code title="get /v1/organisation/{organisation_public_id}/site/{site_public_id}">client.organisation.site.<a href="./src/morta/resources/organisation/site.py">retrieve</a>(site_public_id, \*, organisation_public_id) -> <a href="./src/morta/types/organisation/site.py">Site</a></code>
 - <code title="put /v1/organisation/{organisation_public_id}/site/{site_public_id}">client.organisation.site.<a href="./src/morta/resources/organisation/site.py">update</a>(site_public_id, \*, organisation_public_id, \*\*<a href="src/morta/types/organisation/site_update_params.py">params</a>) -> <a href="./src/morta/types/organisation/site.py">Site</a></code>
 - <code title="delete /v1/organisation/{organisation_public_id}/site/{site_public_id}">client.organisation.site.<a href="./src/morta/resources/organisation/site.py">delete</a>(site_public_id, \*, organisation_public_id) -> None</code>
+- <code title="get /v1/organisation/{organisation_public_id}/site/{site_public_id}/limited-api-keys">client.organisation.site.<a href="./src/morta/resources/organisation/site.py">retrieve_limited_api_keys</a>(site_public_id, \*, organisation_public_id) -> None</code>
 
 ## Teams
 
