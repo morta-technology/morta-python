@@ -270,6 +270,60 @@ class TestSite:
                 organisation_public_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             )
 
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_retrieve_limited_api_keys(self, client: Morta) -> None:
+        site = client.organisation.site.retrieve_limited_api_keys(
+            site_public_id="site_public_id",
+            organisation_public_id="organisation_public_id",
+        )
+        assert site is None
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_retrieve_limited_api_keys(self, client: Morta) -> None:
+        response = client.organisation.site.with_raw_response.retrieve_limited_api_keys(
+            site_public_id="site_public_id",
+            organisation_public_id="organisation_public_id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        site = response.parse()
+        assert site is None
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_retrieve_limited_api_keys(self, client: Morta) -> None:
+        with client.organisation.site.with_streaming_response.retrieve_limited_api_keys(
+            site_public_id="site_public_id",
+            organisation_public_id="organisation_public_id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            site = response.parse()
+            assert site is None
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_retrieve_limited_api_keys(self, client: Morta) -> None:
+        with pytest.raises(
+            ValueError, match=r"Expected a non-empty value for `organisation_public_id` but received ''"
+        ):
+            client.organisation.site.with_raw_response.retrieve_limited_api_keys(
+                site_public_id="site_public_id",
+                organisation_public_id="",
+            )
+
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `site_public_id` but received ''"):
+            client.organisation.site.with_raw_response.retrieve_limited_api_keys(
+                site_public_id="",
+                organisation_public_id="organisation_public_id",
+            )
+
 
 class TestAsyncSite:
     parametrize = pytest.mark.parametrize(
@@ -527,4 +581,58 @@ class TestAsyncSite:
             await async_client.organisation.site.with_raw_response.delete(
                 site_public_id="",
                 organisation_public_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_retrieve_limited_api_keys(self, async_client: AsyncMorta) -> None:
+        site = await async_client.organisation.site.retrieve_limited_api_keys(
+            site_public_id="site_public_id",
+            organisation_public_id="organisation_public_id",
+        )
+        assert site is None
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_retrieve_limited_api_keys(self, async_client: AsyncMorta) -> None:
+        response = await async_client.organisation.site.with_raw_response.retrieve_limited_api_keys(
+            site_public_id="site_public_id",
+            organisation_public_id="organisation_public_id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        site = await response.parse()
+        assert site is None
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_retrieve_limited_api_keys(self, async_client: AsyncMorta) -> None:
+        async with async_client.organisation.site.with_streaming_response.retrieve_limited_api_keys(
+            site_public_id="site_public_id",
+            organisation_public_id="organisation_public_id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            site = await response.parse()
+            assert site is None
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_retrieve_limited_api_keys(self, async_client: AsyncMorta) -> None:
+        with pytest.raises(
+            ValueError, match=r"Expected a non-empty value for `organisation_public_id` but received ''"
+        ):
+            await async_client.organisation.site.with_raw_response.retrieve_limited_api_keys(
+                site_public_id="site_public_id",
+                organisation_public_id="",
+            )
+
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `site_public_id` but received ''"):
+            await async_client.organisation.site.with_raw_response.retrieve_limited_api_keys(
+                site_public_id="",
+                organisation_public_id="organisation_public_id",
             )

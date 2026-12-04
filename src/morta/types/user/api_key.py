@@ -16,6 +16,8 @@ class APIKey(BaseModel):
 
     hash: Optional[str] = None
 
+    limited_to: Optional[object] = FieldInfo(alias="limitedTo", default=None)
+
     name: Optional[str] = None
 
     prefix: Optional[str] = None
