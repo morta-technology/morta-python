@@ -8,10 +8,10 @@ from typing_extensions import Literal, Annotated, TypedDict
 from ..._types import SequenceNotStr
 from ..._utils import PropertyInfo
 
-__all__ = ["ChartParam"]
+__all__ = ["TableViewChartSettingsParam"]
 
 
-class ChartParam(TypedDict, total=False):
+class TableViewChartSettingsParam(TypedDict, total=False):
     aggregate: Optional[Literal["sum", "count", "avg", "earliest", "latest"]]
 
     chart_type: Annotated[

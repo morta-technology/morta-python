@@ -15,6 +15,7 @@ from ..draftjs import Draftjs
 from .row_lock import RowLock
 from ..._models import BaseModel
 from ..summary_user import SummaryUser
+from .chart_settings import ChartSettings
 from .views.table_view_column import TableViewColumn
 from .table_view_configuration_parent_view import TableViewConfigurationParentView
 
@@ -32,7 +33,9 @@ class TableView(BaseModel):
 
     calendar_settings: Optional[object] = FieldInfo(alias="calendarSettings", default=None)
 
-    chart_settings: Optional[Chart] = FieldInfo(alias="chartSettings", default=None)
+    charts: Optional[List[Chart]] = None
+
+    chart_settings: Optional[ChartSettings] = FieldInfo(alias="chartSettings", default=None)
 
     collapsed_group_view: Optional[bool] = FieldInfo(alias="collapsedGroupView", default=None)
 

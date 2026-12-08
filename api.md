@@ -448,6 +448,7 @@ Types:
 from morta.types.table import (
     CalendarSettings,
     Chart,
+    ChartSettings,
     Colour,
     Filter,
     Group,
@@ -456,6 +457,7 @@ from morta.types.table import (
     RowLock,
     Sort,
     TableView,
+    TableViewChartSettings,
     TableViewConfigurationParentView,
     TransposeSettings,
     ViewCreateResponse,

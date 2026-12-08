@@ -11,11 +11,11 @@ from .filter import Filter as Filter
 from .row_lock import RowLock as RowLock
 from .sort_param import SortParam as SortParam
 from .table_view import TableView as TableView
-from .chart_param import ChartParam as ChartParam
 from .group_param import GroupParam as GroupParam
 from .colour_param import ColourParam as ColourParam
 from .filter_param import FilterParam as FilterParam
 from .table_column import TableColumn as TableColumn
+from .chart_settings import ChartSettings as ChartSettings
 from .row_add_params import RowAddParams as RowAddParams
 from .row_lock_param import RowLockParam as RowLockParam
 from .view_csv_params import ViewCsvParams as ViewCsvParams
@@ -78,6 +78,7 @@ from .column_check_views_response import ColumnCheckViewsResponse as ColumnCheck
 from .select_options_lookup_param import SelectOptionsLookupParam as SelectOptionsLookupParam
 from .sync_get_sync_info_response import SyncGetSyncInfoResponse as SyncGetSyncInfoResponse
 from .view_duplicate_default_params import ViewDuplicateDefaultParams as ViewDuplicateDefaultParams
+from .table_view_chart_settings_param import TableViewChartSettingsParam as TableViewChartSettingsParam
 from .view_duplicate_default_response import ViewDuplicateDefaultResponse as ViewDuplicateDefaultResponse
 from .sync_delete_integration_response import SyncDeleteIntegrationResponse as SyncDeleteIntegrationResponse
 from .column_get_distinct_values_params import ColumnGetDistinctValuesParams as ColumnGetDistinctValuesParams
