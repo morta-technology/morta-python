@@ -109,6 +109,7 @@ class Table(BaseModel):
             "forms_templates",
             "tasks_headers",
             "tasks_fields",
+            "tasks_changes",
             "resource_permissions",
             "workpackages",
             "inspection_plans",

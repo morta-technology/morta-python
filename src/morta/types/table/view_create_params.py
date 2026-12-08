@@ -7,7 +7,6 @@ from typing_extensions import Literal, Required, Annotated, TypeAlias, TypedDict
 
 from ..._utils import PropertyInfo
 from .sort_param import SortParam
-from .chart_param import ChartParam
 from .group_param import GroupParam
 from .colour_param import ColourParam
 from .filter_param import FilterParam
@@ -17,6 +16,7 @@ from .matrix_settings_param import MatrixSettingsParam
 from .calendar_settings_param import CalendarSettingsParam
 from .transpose_settings_param import TransposeSettingsParam
 from ..base_request_context_param import BaseRequestContextParam
+from .table_view_chart_settings_param import TableViewChartSettingsParam
 
 __all__ = [
     "ViewCreateParams",
@@ -88,7 +88,7 @@ class ViewCreateParams(TypedDict, total=False):
 
 CalendarSettings: TypeAlias = Union[CalendarSettingsParam, Optional[object]]
 
-ChartSettings: TypeAlias = Union[ChartParam, Optional[object]]
+ChartSettings: TypeAlias = Union[TableViewChartSettingsParam, Optional[object]]
 
 ColumnDescription: TypeAlias = Union[DraftjsParam, Optional[object]]
 
