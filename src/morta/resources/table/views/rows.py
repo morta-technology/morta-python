@@ -106,6 +106,7 @@ class RowsResource(SyncAPIResource):
         *,
         alphabetical_column_sort: bool | Omit = omit,
         filter: str | Omit = omit,
+        include_total: bool | Omit = omit,
         page: int | Omit = omit,
         size: int | Omit = omit,
         sort: str | Omit = omit,
@@ -125,6 +126,9 @@ class RowsResource(SyncAPIResource):
 
           filter: URL encoded JSON string of filter criteria (e.g.
               'filter=%7B%22columnName%22%3A%22Price%22%2C%22value%22%3A%22100%22%2C%22filterType%22%3A%22gt%22%7D')
+
+          include_total: Set to false to skip counting the matching rows. The response's total is then
+              null, and the request is faster on a large table.
 
           page: Page number for pagination.
 
@@ -157,6 +161,7 @@ class RowsResource(SyncAPIResource):
                     {
                         "alphabetical_column_sort": alphabetical_column_sort,
                         "filter": filter,
+                        "include_total": include_total,
                         "page": page,
                         "size": size,
                         "sort": sort,
@@ -370,6 +375,7 @@ class AsyncRowsResource(AsyncAPIResource):
         *,
         alphabetical_column_sort: bool | Omit = omit,
         filter: str | Omit = omit,
+        include_total: bool | Omit = omit,
         page: int | Omit = omit,
         size: int | Omit = omit,
         sort: str | Omit = omit,
@@ -389,6 +395,9 @@ class AsyncRowsResource(AsyncAPIResource):
 
           filter: URL encoded JSON string of filter criteria (e.g.
               'filter=%7B%22columnName%22%3A%22Price%22%2C%22value%22%3A%22100%22%2C%22filterType%22%3A%22gt%22%7D')
+
+          include_total: Set to false to skip counting the matching rows. The response's total is then
+              null, and the request is faster on a large table.
 
           page: Page number for pagination.
 
@@ -421,6 +430,7 @@ class AsyncRowsResource(AsyncAPIResource):
                     {
                         "alphabetical_column_sort": alphabetical_column_sort,
                         "filter": filter,
+                        "include_total": include_total,
                         "page": page,
                         "size": size,
                         "sort": sort,

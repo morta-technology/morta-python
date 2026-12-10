@@ -145,6 +145,7 @@ class RowResource(SyncAPIResource):
         columns: SequenceNotStr[str] | Omit = omit,
         distinct_columns: SequenceNotStr[str] | Omit = omit,
         filter: str | Omit = omit,
+        include_total: bool | Omit = omit,
         last_created_at: Union[str, datetime] | Omit = omit,
         last_updated_at: Union[str, datetime] | Omit = omit,
         next_page_token: str | Omit = omit,
@@ -168,11 +169,16 @@ class RowResource(SyncAPIResource):
 
           filter: Filter criteria for the table rows
 
+          include_total: Set to false to skip counting the matching rows. The response's total is then
+              null, and the request is faster on a large table.
+
           last_created_at: Filter for rows created after this date
 
           last_updated_at: Filter for rows updated after this date
 
-          next_page_token: Token for fetching the next page of results
+          next_page_token: Token for fetching the next page of results. Pass it back exactly as returned,
+              with the same filters and sort. The next page starts after the last row of the
+              previous one.
 
           page: Page number for pagination
 
@@ -202,6 +208,7 @@ class RowResource(SyncAPIResource):
                         "columns": columns,
                         "distinct_columns": distinct_columns,
                         "filter": filter,
+                        "include_total": include_total,
                         "last_created_at": last_created_at,
                         "last_updated_at": last_updated_at,
                         "next_page_token": next_page_token,
@@ -377,6 +384,7 @@ class AsyncRowResource(AsyncAPIResource):
         columns: SequenceNotStr[str] | Omit = omit,
         distinct_columns: SequenceNotStr[str] | Omit = omit,
         filter: str | Omit = omit,
+        include_total: bool | Omit = omit,
         last_created_at: Union[str, datetime] | Omit = omit,
         last_updated_at: Union[str, datetime] | Omit = omit,
         next_page_token: str | Omit = omit,
@@ -400,11 +408,16 @@ class AsyncRowResource(AsyncAPIResource):
 
           filter: Filter criteria for the table rows
 
+          include_total: Set to false to skip counting the matching rows. The response's total is then
+              null, and the request is faster on a large table.
+
           last_created_at: Filter for rows created after this date
 
           last_updated_at: Filter for rows updated after this date
 
-          next_page_token: Token for fetching the next page of results
+          next_page_token: Token for fetching the next page of results. Pass it back exactly as returned,
+              with the same filters and sort. The next page starts after the last row of the
+              previous one.
 
           page: Page number for pagination
 
@@ -434,6 +447,7 @@ class AsyncRowResource(AsyncAPIResource):
                         "columns": columns,
                         "distinct_columns": distinct_columns,
                         "filter": filter,
+                        "include_total": include_total,
                         "last_created_at": last_created_at,
                         "last_updated_at": last_updated_at,
                         "next_page_token": next_page_token,

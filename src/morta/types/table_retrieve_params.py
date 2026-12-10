@@ -25,6 +25,12 @@ class TableRetrieveParams(TypedDict, total=False):
     ignore_cached_options: bool
     """Flag to indicate whether to ignore cached options in the response."""
 
+    include_total: Annotated[bool, PropertyInfo(alias="includeTotal")]
+    """With expand=rows, set to false to skip counting the matching rows.
+
+    The response's total is then null, and the request is faster on a large table.
+    """
+
     last_created_at: Annotated[Union[str, datetime], PropertyInfo(format="iso8601")]
     """Filter for rows created after this date"""
 

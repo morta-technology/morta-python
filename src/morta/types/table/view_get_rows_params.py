@@ -27,6 +27,8 @@ class ViewGetRowsParams(TypedDict, total=False):
 
     ignore_cached_options: Annotated[bool, PropertyInfo(alias="ignoreCachedOptions")]
 
+    include_total: Annotated[bool, PropertyInfo(alias="includeTotal")]
+
     last_created_at: Annotated[Union[str, datetime, None], PropertyInfo(alias="lastCreatedAt", format="iso8601")]
 
     last_updated_at: Annotated[Union[str, datetime, None], PropertyInfo(alias="lastUpdatedAt", format="iso8601")]
