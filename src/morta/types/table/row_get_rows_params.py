@@ -22,6 +22,12 @@ class RowGetRowsParams(TypedDict, total=False):
     filter: str
     """Filter criteria for the table rows"""
 
+    include_total: Annotated[bool, PropertyInfo(alias="includeTotal")]
+    """Set to false to skip counting the matching rows.
+
+    The response's total is then null, and the request is faster on a large table.
+    """
+
     last_created_at: Annotated[Union[str, datetime], PropertyInfo(format="iso8601")]
     """Filter for rows created after this date"""
 
@@ -29,7 +35,11 @@ class RowGetRowsParams(TypedDict, total=False):
     """Filter for rows updated after this date"""
 
     next_page_token: str
-    """Token for fetching the next page of results"""
+    """Token for fetching the next page of results.
+
+    Pass it back exactly as returned, with the same filters and sort. The next page
+    starts after the last row of the previous one.
+    """
 
     page: int
     """Page number for pagination"""

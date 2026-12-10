@@ -16,7 +16,10 @@ class Metadata(BaseModel):
     """Number of items per page"""
 
     total: Optional[int] = None
-    """Total number of rows in the table"""
+    """Total number of rows in the table.
+
+    Null when expand=rows is asked for with includeTotal false.
+    """
 
 
 class TableRetrieveResponse(BaseModel):

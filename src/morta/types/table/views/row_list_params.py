@@ -22,6 +22,12 @@ class RowListParams(TypedDict, total=False):
     'filter=%7B%22columnName%22%3A%22Price%22%2C%22value%22%3A%22100%22%2C%22filterType%22%3A%22gt%22%7D')
     """
 
+    include_total: Annotated[bool, PropertyInfo(alias="includeTotal")]
+    """Set to false to skip counting the matching rows.
+
+    The response's total is then null, and the request is faster on a large table.
+    """
+
     page: int
     """Page number for pagination."""
 

@@ -23,6 +23,11 @@ class Metadata(BaseModel):
     size: Optional[int] = None
 
     total: Optional[int] = None
+    """The number of rows the request matches, counted for the first page.
+
+    Later pages read with nextPageToken report that same count. Null when
+    includeTotal is false.
+    """
 
 
 class RowListResponse(BaseModel):

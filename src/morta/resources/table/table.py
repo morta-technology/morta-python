@@ -197,6 +197,7 @@ class TableResource(SyncAPIResource):
         distinct_columns: SequenceNotStr[str] | Omit = omit,
         filter: str | Omit = omit,
         ignore_cached_options: bool | Omit = omit,
+        include_total: bool | Omit = omit,
         last_created_at: Union[str, datetime] | Omit = omit,
         last_updated_at: Union[str, datetime] | Omit = omit,
         next_page_token: str | Omit = omit,
@@ -221,6 +222,9 @@ class TableResource(SyncAPIResource):
           filter: Filter criteria for the table rows
 
           ignore_cached_options: Flag to indicate whether to ignore cached options in the response.
+
+          include_total: With expand=rows, set to false to skip counting the matching rows. The
+              response's total is then null, and the request is faster on a large table.
 
           last_created_at: Filter for rows created after this date
 
@@ -257,6 +261,7 @@ class TableResource(SyncAPIResource):
                         "distinct_columns": distinct_columns,
                         "filter": filter,
                         "ignore_cached_options": ignore_cached_options,
+                        "include_total": include_total,
                         "last_created_at": last_created_at,
                         "last_updated_at": last_updated_at,
                         "next_page_token": next_page_token,
@@ -1069,6 +1074,7 @@ class AsyncTableResource(AsyncAPIResource):
         distinct_columns: SequenceNotStr[str] | Omit = omit,
         filter: str | Omit = omit,
         ignore_cached_options: bool | Omit = omit,
+        include_total: bool | Omit = omit,
         last_created_at: Union[str, datetime] | Omit = omit,
         last_updated_at: Union[str, datetime] | Omit = omit,
         next_page_token: str | Omit = omit,
@@ -1093,6 +1099,9 @@ class AsyncTableResource(AsyncAPIResource):
           filter: Filter criteria for the table rows
 
           ignore_cached_options: Flag to indicate whether to ignore cached options in the response.
+
+          include_total: With expand=rows, set to false to skip counting the matching rows. The
+              response's total is then null, and the request is faster on a large table.
 
           last_created_at: Filter for rows created after this date
 
@@ -1129,6 +1138,7 @@ class AsyncTableResource(AsyncAPIResource):
                         "distinct_columns": distinct_columns,
                         "filter": filter,
                         "ignore_cached_options": ignore_cached_options,
+                        "include_total": include_total,
                         "last_created_at": last_created_at,
                         "last_updated_at": last_updated_at,
                         "next_page_token": next_page_token,
