@@ -13,7 +13,7 @@ __all__ = ["Colour"]
 class Colour(BaseModel):
     apply_to_entire_row: bool = FieldInfo(alias="applyToEntireRow")
 
-    background_colour: str = FieldInfo(alias="backgroundColour")
+    background_colour: Optional[str] = FieldInfo(alias="backgroundColour", default=None)
 
     column_name: str = FieldInfo(alias="columnName")
 
@@ -41,13 +41,13 @@ class Colour(BaseModel):
         "all_values",
     ] = FieldInfo(alias="filterType")
 
-    font_bold: bool = FieldInfo(alias="fontBold")
+    font_bold: Optional[bool] = FieldInfo(alias="fontBold", default=None)
 
-    font_colour: str = FieldInfo(alias="fontColour")
+    font_colour: Optional[str] = FieldInfo(alias="fontColour", default=None)
 
-    font_italic: bool = FieldInfo(alias="fontItalic")
+    font_italic: Optional[bool] = FieldInfo(alias="fontItalic", default=None)
 
-    font_underline: bool = FieldInfo(alias="fontUnderline")
+    font_underline: Optional[bool] = FieldInfo(alias="fontUnderline", default=None)
 
     column_id: Optional[str] = FieldInfo(alias="columnId", default=None)
 

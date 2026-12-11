@@ -143,8 +143,6 @@ from .create_organisation_user_param import CreateOrganisationUserParam as Creat
 from .hub_get_notifications_response import HubGetNotificationsResponse as HubGetNotificationsResponse
 from .permission_create_all_response import PermissionCreateAllResponse as PermissionCreateAllResponse
 from .permission_retrieve_tag_params import PermissionRetrieveTagParams as PermissionRetrieveTagParams
-from .user_list_pinned_hubs_response import UserListPinnedHubsResponse as UserListPinnedHubsResponse
-from .user_list_public_hubs_response import UserListPublicHubsResponse as UserListPublicHubsResponse
 from .comment_thread_get_stats_params import CommentThreadGetStatsParams as CommentThreadGetStatsParams
 from .comment_thread_resolve_response import CommentThreadResolveResponse as CommentThreadResolveResponse
 from .document_create_sections_params import DocumentCreateSectionsParams as DocumentCreateSectionsParams
@@ -197,9 +195,6 @@ from .hub_delete_top_heading_styling_response import (
 )
 from .integration_create_passthrough_response import (
     IntegrationCreatePassthroughResponse as IntegrationCreatePassthroughResponse,
-)
-from .user_list_public_contributions_response import (
-    UserListPublicContributionsResponse as UserListPublicContributionsResponse,
 )
 from .document_create_multiple_sections_params import (
     DocumentCreateMultipleSectionsParams as DocumentCreateMultipleSectionsParams,

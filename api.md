@@ -13,9 +13,6 @@ from morta.types import (
     UserListAchievementsResponse,
     UserListContributionsResponse,
     UserListOwnerHubsResponse,
-    UserListPinnedHubsResponse,
-    UserListPublicContributionsResponse,
-    UserListPublicHubsResponse,
     UserListTemplatesResponse,
     UserRetrieveByPublicIDResponse,
     UserRetrieveMeResponse,
@@ -33,9 +30,6 @@ Methods:
 - <code title="get /v1/user/{firebase_id}/achievements">client.user.<a href="./src/morta/resources/user/user.py">list_achievements</a>(firebase_id) -> <a href="./src/morta/types/user_list_achievements_response.py">UserListAchievementsResponse</a></code>
 - <code title="get /v1/user/{firebase_id}/contributions">client.user.<a href="./src/morta/resources/user/user.py">list_contributions</a>(firebase_id) -> <a href="./src/morta/types/user_list_contributions_response.py">UserListContributionsResponse</a></code>
 - <code title="get /v1/user/owner-hubs">client.user.<a href="./src/morta/resources/user/user.py">list_owner_hubs</a>() -> <a href="./src/morta/types/user_list_owner_hubs_response.py">UserListOwnerHubsResponse</a></code>
-- <code title="get /v1/user/{firebase_id}/pinned-hubs">client.user.<a href="./src/morta/resources/user/user.py">list_pinned_hubs</a>(firebase_id) -> <a href="./src/morta/types/user_list_pinned_hubs_response.py">UserListPinnedHubsResponse</a></code>
-- <code title="get /v1/user/{firebase_id}/public-contributions">client.user.<a href="./src/morta/resources/user/user.py">list_public_contributions</a>(firebase_id) -> <a href="./src/morta/types/user_list_public_contributions_response.py">UserListPublicContributionsResponse</a></code>
-- <code title="get /v1/user/public-hubs">client.user.<a href="./src/morta/resources/user/user.py">list_public_hubs</a>() -> <a href="./src/morta/types/user_list_public_hubs_response.py">UserListPublicHubsResponse</a></code>
 - <code title="get /v1/user/templates">client.user.<a href="./src/morta/resources/user/user.py">list_templates</a>() -> <a href="./src/morta/types/user_list_templates_response.py">UserListTemplatesResponse</a></code>
 - <code title="post /v1/user/request-paid-seat">client.user.<a href="./src/morta/resources/user/user.py">request_paid_seat</a>() -> None</code>
 - <code title="get /v1/user/public/{public_id}">client.user.<a href="./src/morta/resources/user/user.py">retrieve_by_public_id</a>(public_id) -> <a href="./src/morta/types/user_retrieve_by_public_id_response.py">UserRetrieveByPublicIDResponse</a></code>
@@ -75,7 +69,6 @@ from morta.types.user import (
     HubListFavouritesResponse,
     HubListTagsResponse,
     HubToggleFavouriteResponse,
-    HubTogglePinResponse,
 )
 ```
 
@@ -85,7 +78,6 @@ Methods:
 - <code title="get /v1/user/hubs/favourites">client.user.hubs.<a href="./src/morta/resources/user/hubs.py">list_favourites</a>() -> <a href="./src/morta/types/user/hub_list_favourites_response.py">HubListFavouritesResponse</a></code>
 - <code title="get /v1/user/hubs/{hub_id}/tags">client.user.hubs.<a href="./src/morta/resources/user/hubs.py">list_tags</a>(hub_id) -> <a href="./src/morta/types/user/hub_list_tags_response.py">HubListTagsResponse</a></code>
 - <code title="put /v1/user/hubs/{hub_id}/favourite">client.user.hubs.<a href="./src/morta/resources/user/hubs.py">toggle_favourite</a>(hub_id) -> <a href="./src/morta/types/user/hub_toggle_favourite_response.py">HubToggleFavouriteResponse</a></code>
-- <code title="put /v1/user/hubs/{hub_id}/pin">client.user.hubs.<a href="./src/morta/resources/user/hubs.py">toggle_pin</a>(hub_id) -> <a href="./src/morta/types/user/hub_toggle_pin_response.py">HubTogglePinResponse</a></code>
 
 ## Tags
 

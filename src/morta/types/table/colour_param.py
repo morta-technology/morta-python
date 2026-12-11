@@ -13,7 +13,7 @@ __all__ = ["ColourParam"]
 class ColourParam(TypedDict, total=False):
     apply_to_entire_row: Required[Annotated[bool, PropertyInfo(alias="applyToEntireRow")]]
 
-    background_colour: Required[Annotated[str, PropertyInfo(alias="backgroundColour")]]
+    background_colour: Required[Annotated[Optional[str], PropertyInfo(alias="backgroundColour")]]
 
     column_name: Required[Annotated[str, PropertyInfo(alias="columnName")]]
 
@@ -46,13 +46,13 @@ class ColourParam(TypedDict, total=False):
         ]
     ]
 
-    font_bold: Required[Annotated[bool, PropertyInfo(alias="fontBold")]]
+    font_bold: Required[Annotated[Optional[bool], PropertyInfo(alias="fontBold")]]
 
-    font_colour: Required[Annotated[str, PropertyInfo(alias="fontColour")]]
+    font_colour: Required[Annotated[Optional[str], PropertyInfo(alias="fontColour")]]
 
-    font_italic: Required[Annotated[bool, PropertyInfo(alias="fontItalic")]]
+    font_italic: Required[Annotated[Optional[bool], PropertyInfo(alias="fontItalic")]]
 
-    font_underline: Required[Annotated[bool, PropertyInfo(alias="fontUnderline")]]
+    font_underline: Required[Annotated[Optional[bool], PropertyInfo(alias="fontUnderline")]]
 
     column_id: Annotated[str, PropertyInfo(alias="columnId")]
 
