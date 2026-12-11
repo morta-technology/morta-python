@@ -102,6 +102,7 @@ class IntegrationsResource(SyncAPIResource):
         ],
         context: BaseRequestContextParam | Omit = omit,
         data: object | Omit = omit,
+        data_encoding: Optional[Literal["base64"]] | Omit = omit,
         headers: Optional[Dict[str, object]] | Omit = omit,
         on_behalf_user_id: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -111,8 +112,11 @@ class IntegrationsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> IntegrationCreatePassthroughResponse:
-        """
-        Make a passthrough API call to an external source system.
+        """Make a passthrough API call to an external source system.
+
+        To send a file (a PDF,
+        an image), give its contents in `data` as base64 and set `dataEncoding` to
+        `base64`: the provider receives the decoded bytes.
 
         Args:
           extra_headers: Send extra headers
@@ -132,6 +136,7 @@ class IntegrationsResource(SyncAPIResource):
                     "source_system": source_system,
                     "context": context,
                     "data": data,
+                    "data_encoding": data_encoding,
                     "headers": headers,
                     "on_behalf_user_id": on_behalf_user_id,
                 },
@@ -165,6 +170,7 @@ class IntegrationsResource(SyncAPIResource):
         ],
         context: BaseRequestContextParam | Omit = omit,
         data: object | Omit = omit,
+        data_encoding: Optional[Literal["base64"]] | Omit = omit,
         headers: Optional[Dict[str, object]] | Omit = omit,
         on_behalf_user_id: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -196,6 +202,7 @@ class IntegrationsResource(SyncAPIResource):
                     "source_system": source_system,
                     "context": context,
                     "data": data,
+                    "data_encoding": data_encoding,
                     "headers": headers,
                     "on_behalf_user_id": on_behalf_user_id,
                 },
@@ -294,6 +301,7 @@ class AsyncIntegrationsResource(AsyncAPIResource):
         ],
         context: BaseRequestContextParam | Omit = omit,
         data: object | Omit = omit,
+        data_encoding: Optional[Literal["base64"]] | Omit = omit,
         headers: Optional[Dict[str, object]] | Omit = omit,
         on_behalf_user_id: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -303,8 +311,11 @@ class AsyncIntegrationsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> IntegrationCreatePassthroughResponse:
-        """
-        Make a passthrough API call to an external source system.
+        """Make a passthrough API call to an external source system.
+
+        To send a file (a PDF,
+        an image), give its contents in `data` as base64 and set `dataEncoding` to
+        `base64`: the provider receives the decoded bytes.
 
         Args:
           extra_headers: Send extra headers
@@ -324,6 +335,7 @@ class AsyncIntegrationsResource(AsyncAPIResource):
                     "source_system": source_system,
                     "context": context,
                     "data": data,
+                    "data_encoding": data_encoding,
                     "headers": headers,
                     "on_behalf_user_id": on_behalf_user_id,
                 },
@@ -357,6 +369,7 @@ class AsyncIntegrationsResource(AsyncAPIResource):
         ],
         context: BaseRequestContextParam | Omit = omit,
         data: object | Omit = omit,
+        data_encoding: Optional[Literal["base64"]] | Omit = omit,
         headers: Optional[Dict[str, object]] | Omit = omit,
         on_behalf_user_id: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -388,6 +401,7 @@ class AsyncIntegrationsResource(AsyncAPIResource):
                     "source_system": source_system,
                     "context": context,
                     "data": data,
+                    "data_encoding": data_encoding,
                     "headers": headers,
                     "on_behalf_user_id": on_behalf_user_id,
                 },

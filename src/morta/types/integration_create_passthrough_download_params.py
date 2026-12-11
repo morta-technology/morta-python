@@ -41,6 +41,8 @@ class IntegrationCreatePassthroughDownloadParams(TypedDict, total=False):
 
     data: object
 
+    data_encoding: Annotated[Optional[Literal["base64"]], PropertyInfo(alias="dataEncoding")]
+
     headers: Optional[Dict[str, object]]
 
     on_behalf_user_id: Annotated[Optional[str], PropertyInfo(alias="onBehalfUserId")]

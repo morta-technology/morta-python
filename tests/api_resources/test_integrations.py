@@ -50,6 +50,7 @@ class TestIntegrations:
                 "project_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             },
             data={},
+            data_encoding="base64",
             headers={"foo": "bar"},
             on_behalf_user_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         )
@@ -117,6 +118,7 @@ class TestIntegrations:
                 "project_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             },
             data={},
+            data_encoding="base64",
             headers={"foo": "bar"},
             on_behalf_user_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         )
@@ -234,6 +236,7 @@ class TestAsyncIntegrations:
                 "project_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             },
             data={},
+            data_encoding="base64",
             headers={"foo": "bar"},
             on_behalf_user_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         )
@@ -303,6 +306,7 @@ class TestAsyncIntegrations:
                 "project_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             },
             data={},
+            data_encoding="base64",
             headers={"foo": "bar"},
             on_behalf_user_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         )

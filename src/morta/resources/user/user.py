@@ -69,12 +69,9 @@ from ...types.user_retrieve_sites_response import UserRetrieveSitesResponse
 from ...types.user_update_account_response import UserUpdateAccountResponse
 from ...types.user_update_profile_response import UserUpdateProfileResponse
 from ...types.user_list_owner_hubs_response import UserListOwnerHubsResponse
-from ...types.user_list_pinned_hubs_response import UserListPinnedHubsResponse
-from ...types.user_list_public_hubs_response import UserListPublicHubsResponse
 from ...types.user_list_achievements_response import UserListAchievementsResponse
 from ...types.user_list_contributions_response import UserListContributionsResponse
 from ...types.user_retrieve_by_public_id_response import UserRetrieveByPublicIDResponse
-from ...types.user_list_public_contributions_response import UserListPublicContributionsResponse
 
 __all__ = ["UserResource", "AsyncUserResource"]
 
@@ -297,91 +294,6 @@ class UserResource(SyncAPIResource):
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
             cast_to=UserListOwnerHubsResponse,
-        )
-
-    def list_pinned_hubs(
-        self,
-        firebase_id: str,
-        *,
-        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
-        # The extra values given here take precedence over values defined on the client or passed to this method.
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> UserListPinnedHubsResponse:
-        """
-        Get the hubs pinned by a user identified by their Firebase ID
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        if not firebase_id:
-            raise ValueError(f"Expected a non-empty value for `firebase_id` but received {firebase_id!r}")
-        return self._get(
-            path_template("/v1/user/{firebase_id}/pinned-hubs", firebase_id=firebase_id),
-            options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-            ),
-            cast_to=UserListPinnedHubsResponse,
-        )
-
-    def list_public_contributions(
-        self,
-        firebase_id: str,
-        *,
-        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
-        # The extra values given here take precedence over values defined on the client or passed to this method.
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> UserListPublicContributionsResponse:
-        """
-        Get the public contributions made by a user, identified by their Firebase ID
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        if not firebase_id:
-            raise ValueError(f"Expected a non-empty value for `firebase_id` but received {firebase_id!r}")
-        return self._get(
-            path_template("/v1/user/{firebase_id}/public-contributions", firebase_id=firebase_id),
-            options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-            ),
-            cast_to=UserListPublicContributionsResponse,
-        )
-
-    def list_public_hubs(
-        self,
-        *,
-        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
-        # The extra values given here take precedence over values defined on the client or passed to this method.
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> UserListPublicHubsResponse:
-        """Get all public hubs where the user is a member"""
-        return self._get(
-            "/v1/user/public-hubs",
-            options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-            ),
-            cast_to=UserListPublicHubsResponse,
         )
 
     def list_templates(
@@ -904,91 +816,6 @@ class AsyncUserResource(AsyncAPIResource):
             cast_to=UserListOwnerHubsResponse,
         )
 
-    async def list_pinned_hubs(
-        self,
-        firebase_id: str,
-        *,
-        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
-        # The extra values given here take precedence over values defined on the client or passed to this method.
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> UserListPinnedHubsResponse:
-        """
-        Get the hubs pinned by a user identified by their Firebase ID
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        if not firebase_id:
-            raise ValueError(f"Expected a non-empty value for `firebase_id` but received {firebase_id!r}")
-        return await self._get(
-            path_template("/v1/user/{firebase_id}/pinned-hubs", firebase_id=firebase_id),
-            options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-            ),
-            cast_to=UserListPinnedHubsResponse,
-        )
-
-    async def list_public_contributions(
-        self,
-        firebase_id: str,
-        *,
-        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
-        # The extra values given here take precedence over values defined on the client or passed to this method.
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> UserListPublicContributionsResponse:
-        """
-        Get the public contributions made by a user, identified by their Firebase ID
-
-        Args:
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        if not firebase_id:
-            raise ValueError(f"Expected a non-empty value for `firebase_id` but received {firebase_id!r}")
-        return await self._get(
-            path_template("/v1/user/{firebase_id}/public-contributions", firebase_id=firebase_id),
-            options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-            ),
-            cast_to=UserListPublicContributionsResponse,
-        )
-
-    async def list_public_hubs(
-        self,
-        *,
-        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
-        # The extra values given here take precedence over values defined on the client or passed to this method.
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> UserListPublicHubsResponse:
-        """Get all public hubs where the user is a member"""
-        return await self._get(
-            "/v1/user/public-hubs",
-            options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-            ),
-            cast_to=UserListPublicHubsResponse,
-        )
-
     async def list_templates(
         self,
         *,
@@ -1308,15 +1135,6 @@ class UserResourceWithRawResponse:
         self.list_owner_hubs = to_raw_response_wrapper(
             user.list_owner_hubs,
         )
-        self.list_pinned_hubs = to_raw_response_wrapper(
-            user.list_pinned_hubs,
-        )
-        self.list_public_contributions = to_raw_response_wrapper(
-            user.list_public_contributions,
-        )
-        self.list_public_hubs = to_raw_response_wrapper(
-            user.list_public_hubs,
-        )
         self.list_templates = to_raw_response_wrapper(
             user.list_templates,
         )
@@ -1381,15 +1199,6 @@ class AsyncUserResourceWithRawResponse:
         )
         self.list_owner_hubs = async_to_raw_response_wrapper(
             user.list_owner_hubs,
-        )
-        self.list_pinned_hubs = async_to_raw_response_wrapper(
-            user.list_pinned_hubs,
-        )
-        self.list_public_contributions = async_to_raw_response_wrapper(
-            user.list_public_contributions,
-        )
-        self.list_public_hubs = async_to_raw_response_wrapper(
-            user.list_public_hubs,
         )
         self.list_templates = async_to_raw_response_wrapper(
             user.list_templates,
@@ -1456,15 +1265,6 @@ class UserResourceWithStreamingResponse:
         self.list_owner_hubs = to_streamed_response_wrapper(
             user.list_owner_hubs,
         )
-        self.list_pinned_hubs = to_streamed_response_wrapper(
-            user.list_pinned_hubs,
-        )
-        self.list_public_contributions = to_streamed_response_wrapper(
-            user.list_public_contributions,
-        )
-        self.list_public_hubs = to_streamed_response_wrapper(
-            user.list_public_hubs,
-        )
         self.list_templates = to_streamed_response_wrapper(
             user.list_templates,
         )
@@ -1529,15 +1329,6 @@ class AsyncUserResourceWithStreamingResponse:
         )
         self.list_owner_hubs = async_to_streamed_response_wrapper(
             user.list_owner_hubs,
-        )
-        self.list_pinned_hubs = async_to_streamed_response_wrapper(
-            user.list_pinned_hubs,
-        )
-        self.list_public_contributions = async_to_streamed_response_wrapper(
-            user.list_public_contributions,
-        )
-        self.list_public_hubs = async_to_streamed_response_wrapper(
-            user.list_public_hubs,
         )
         self.list_templates = async_to_streamed_response_wrapper(
             user.list_templates,
