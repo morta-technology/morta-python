@@ -89,8 +89,6 @@ class TableViewColumn(BaseModel):
 
     kind_options: Optional[SelectOptionsLookup] = FieldInfo(alias="kindOptions", default=None)
 
-    locked: Optional[bool] = None
-
     name: Optional[str] = None
 
     public_id: Optional[str] = FieldInfo(alias="publicId", default=None)
