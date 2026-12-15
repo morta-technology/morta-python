@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Iterable
+from typing import Iterable, Optional
 from typing_extensions import Literal, Annotated, TypedDict
 
 from .._utils import PropertyInfo
@@ -15,6 +15,8 @@ __all__ = ["TableUpdateParams", "Join"]
 
 class TableUpdateParams(TypedDict, total=False):
     allow_comments: Annotated[bool, PropertyInfo(alias="allowComments")]
+
+    colours_from_view_id: Annotated[Optional[str], PropertyInfo(alias="coloursFromViewId")]
 
     context: BaseRequestContextParam
 

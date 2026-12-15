@@ -23,6 +23,8 @@ class AutoFillParam(TypedDict, total=False):
         ]
     ]
 
+    allow_override: Annotated[bool, PropertyInfo(alias="allowOverride")]
+
     columns: SequenceNotStr[str]
 
     fill_gaps: Annotated[bool, PropertyInfo(alias="fillGaps")]

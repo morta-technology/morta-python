@@ -42,6 +42,7 @@ class TestColumn:
             alter_options={"date_conversion_format": "DD/MM/YYYY"},
             auto_fill={
                 "type": "created_time",
+                "allow_override": True,
                 "columns": ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
                 "fill_gaps": True,
             },
@@ -168,6 +169,7 @@ class TestColumn:
             alter_options={"date_conversion_format": "DD/MM/YYYY"},
             auto_fill={
                 "type": "created_time",
+                "allow_override": True,
                 "columns": ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
                 "fill_gaps": True,
             },
@@ -578,6 +580,7 @@ class TestAsyncColumn:
             alter_options={"date_conversion_format": "DD/MM/YYYY"},
             auto_fill={
                 "type": "created_time",
+                "allow_override": True,
                 "columns": ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
                 "fill_gaps": True,
             },
@@ -704,6 +707,7 @@ class TestAsyncColumn:
             alter_options={"date_conversion_format": "DD/MM/YYYY"},
             auto_fill={
                 "type": "created_time",
+                "allow_override": True,
                 "columns": ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
                 "fill_gaps": True,
             },

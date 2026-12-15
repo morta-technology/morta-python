@@ -15,6 +15,8 @@ class AutoFill(BaseModel):
         "created_time", "created_by", "row_id", "autonumber", "last_modified_time", "last_modified_by", "previous_value"
     ]
 
+    allow_override: Optional[bool] = FieldInfo(alias="allowOverride", default=None)
+
     columns: Optional[List[str]] = None
 
     fill_gaps: Optional[bool] = FieldInfo(alias="fillGaps", default=None)
