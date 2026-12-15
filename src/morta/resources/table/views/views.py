@@ -813,9 +813,13 @@ class ViewsResource(SyncAPIResource):
         self,
         view_id: str,
         *,
+        avg: SequenceNotStr[str] | Omit = omit,
+        count: SequenceNotStr[str] | Omit = omit,
         filter: str | Omit = omit,
+        max: SequenceNotStr[str] | Omit = omit,
+        min: SequenceNotStr[str] | Omit = omit,
         process_id: str | Omit = omit,
-        sum_avg_max_min_count: SequenceNotStr[str] | Omit = omit,
+        sum: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -827,11 +831,24 @@ class ViewsResource(SyncAPIResource):
         Retrieve statistical data for columns in a specific table view.
 
         Args:
+          avg: Names of the columns to take the average of. Repeat the parameter for several
+              columns (avg=Cost&avg=Tax). A column the view doesn't show is refused.
+
+          count: Names of the columns to take the count of. Repeat the parameter for several
+              columns (count=Cost&count=Tax). A column the view doesn't show is refused.
+
           filter: Filters to apply to the statistical data retrieval.
+
+          max: Names of the columns to take the maximum of. Repeat the parameter for several
+              columns (max=Cost&max=Tax). A column the view doesn't show is refused.
+
+          min: Names of the columns to take the minimum of. Repeat the parameter for several
+              columns (min=Cost&min=Tax). A column the view doesn't show is refused.
 
           process_id: Optional UUID of a process to filter the data.
 
-          sum_avg_max_min_count: Specify columns to perform sum, average, max, min, or count operations.
+          sum: Names of the columns to take the sum of. Repeat the parameter for several
+              columns (sum=Cost&sum=Tax). A column the view doesn't show is refused.
 
           extra_headers: Send extra headers
 
@@ -852,9 +869,13 @@ class ViewsResource(SyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "avg": avg,
+                        "count": count,
                         "filter": filter,
+                        "max": max,
+                        "min": min,
                         "process_id": process_id,
-                        "sum_avg_max_min_count": sum_avg_max_min_count,
+                        "sum": sum,
                     },
                     view_stats_params.ViewStatsParams,
                 ),
@@ -1688,9 +1709,13 @@ class AsyncViewsResource(AsyncAPIResource):
         self,
         view_id: str,
         *,
+        avg: SequenceNotStr[str] | Omit = omit,
+        count: SequenceNotStr[str] | Omit = omit,
         filter: str | Omit = omit,
+        max: SequenceNotStr[str] | Omit = omit,
+        min: SequenceNotStr[str] | Omit = omit,
         process_id: str | Omit = omit,
-        sum_avg_max_min_count: SequenceNotStr[str] | Omit = omit,
+        sum: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1702,11 +1727,24 @@ class AsyncViewsResource(AsyncAPIResource):
         Retrieve statistical data for columns in a specific table view.
 
         Args:
+          avg: Names of the columns to take the average of. Repeat the parameter for several
+              columns (avg=Cost&avg=Tax). A column the view doesn't show is refused.
+
+          count: Names of the columns to take the count of. Repeat the parameter for several
+              columns (count=Cost&count=Tax). A column the view doesn't show is refused.
+
           filter: Filters to apply to the statistical data retrieval.
+
+          max: Names of the columns to take the maximum of. Repeat the parameter for several
+              columns (max=Cost&max=Tax). A column the view doesn't show is refused.
+
+          min: Names of the columns to take the minimum of. Repeat the parameter for several
+              columns (min=Cost&min=Tax). A column the view doesn't show is refused.
 
           process_id: Optional UUID of a process to filter the data.
 
-          sum_avg_max_min_count: Specify columns to perform sum, average, max, min, or count operations.
+          sum: Names of the columns to take the sum of. Repeat the parameter for several
+              columns (sum=Cost&sum=Tax). A column the view doesn't show is refused.
 
           extra_headers: Send extra headers
 
@@ -1727,9 +1765,13 @@ class AsyncViewsResource(AsyncAPIResource):
                 timeout=timeout,
                 query=await async_maybe_transform(
                     {
+                        "avg": avg,
+                        "count": count,
                         "filter": filter,
+                        "max": max,
+                        "min": min,
                         "process_id": process_id,
-                        "sum_avg_max_min_count": sum_avg_max_min_count,
+                        "sum": sum,
                     },
                     view_stats_params.ViewStatsParams,
                 ),

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Dict, Union, Iterable, Optional
+from typing import Union, Iterable, Optional
 from datetime import datetime
 from typing_extensions import Literal
 
@@ -695,8 +695,12 @@ class TableResource(SyncAPIResource):
         self,
         table_id: str,
         *,
-        aggregation: Dict[str, str] | Omit = omit,
+        avg: SequenceNotStr[str] | Omit = omit,
+        count: SequenceNotStr[str] | Omit = omit,
         filter: str | Omit = omit,
+        max: SequenceNotStr[str] | Omit = omit,
+        min: SequenceNotStr[str] | Omit = omit,
+        sum: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -708,9 +712,22 @@ class TableResource(SyncAPIResource):
         Retrieve statistics for table columns based on specified parameters.
 
         Args:
-          aggregation: Aggregation functions to apply on columns
+          avg: Names of the columns to take the average of. Repeat the parameter for several
+              columns (avg=Cost&avg=Tax).
+
+          count: Names of the columns to take the count of. Repeat the parameter for several
+              columns (count=Cost&count=Tax).
 
           filter: Filter criteria for the columns
+
+          max: Names of the columns to take the maximum of. Repeat the parameter for several
+              columns (max=Cost&max=Tax).
+
+          min: Names of the columns to take the minimum of. Repeat the parameter for several
+              columns (min=Cost&min=Tax).
+
+          sum: Names of the columns to take the sum of. Repeat the parameter for several
+              columns (sum=Cost&sum=Tax).
 
           extra_headers: Send extra headers
 
@@ -731,8 +748,12 @@ class TableResource(SyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
-                        "aggregation": aggregation,
+                        "avg": avg,
+                        "count": count,
                         "filter": filter,
+                        "max": max,
+                        "min": min,
+                        "sum": sum,
                     },
                     table_get_statistics_params.TableGetStatisticsParams,
                 ),
@@ -1572,8 +1593,12 @@ class AsyncTableResource(AsyncAPIResource):
         self,
         table_id: str,
         *,
-        aggregation: Dict[str, str] | Omit = omit,
+        avg: SequenceNotStr[str] | Omit = omit,
+        count: SequenceNotStr[str] | Omit = omit,
         filter: str | Omit = omit,
+        max: SequenceNotStr[str] | Omit = omit,
+        min: SequenceNotStr[str] | Omit = omit,
+        sum: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1585,9 +1610,22 @@ class AsyncTableResource(AsyncAPIResource):
         Retrieve statistics for table columns based on specified parameters.
 
         Args:
-          aggregation: Aggregation functions to apply on columns
+          avg: Names of the columns to take the average of. Repeat the parameter for several
+              columns (avg=Cost&avg=Tax).
+
+          count: Names of the columns to take the count of. Repeat the parameter for several
+              columns (count=Cost&count=Tax).
 
           filter: Filter criteria for the columns
+
+          max: Names of the columns to take the maximum of. Repeat the parameter for several
+              columns (max=Cost&max=Tax).
+
+          min: Names of the columns to take the minimum of. Repeat the parameter for several
+              columns (min=Cost&min=Tax).
+
+          sum: Names of the columns to take the sum of. Repeat the parameter for several
+              columns (sum=Cost&sum=Tax).
 
           extra_headers: Send extra headers
 
@@ -1608,8 +1646,12 @@ class AsyncTableResource(AsyncAPIResource):
                 timeout=timeout,
                 query=await async_maybe_transform(
                     {
-                        "aggregation": aggregation,
+                        "avg": avg,
+                        "count": count,
                         "filter": filter,
+                        "max": max,
+                        "min": min,
+                        "sum": sum,
                     },
                     table_get_statistics_params.TableGetStatisticsParams,
                 ),

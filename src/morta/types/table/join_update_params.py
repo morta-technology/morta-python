@@ -2,15 +2,15 @@
 
 from __future__ import annotations
 
-from typing import Iterable
-from typing_extensions import Required, Annotated, TypedDict
+from typing import Union, Iterable, Optional
+from typing_extensions import Literal, Required, Annotated, TypeAlias, TypedDict
 
 from ..._types import SequenceNotStr
 from ..._utils import PropertyInfo
 from .table_column_join_param import TableColumnJoinParam
 from ..base_request_context_param import BaseRequestContextParam
 
-__all__ = ["JoinUpdateParams"]
+__all__ = ["JoinUpdateParams", "DataColumn", "DataColumnUnionMember1"]
 
 
 class JoinUpdateParams(TypedDict, total=False):
@@ -18,10 +18,19 @@ class JoinUpdateParams(TypedDict, total=False):
 
     context: BaseRequestContextParam
 
-    data_columns: Annotated[SequenceNotStr[str], PropertyInfo(alias="dataColumns")]
+    data_columns: Annotated[SequenceNotStr[DataColumn], PropertyInfo(alias="dataColumns")]
 
     is_one_to_many: Annotated[bool, PropertyInfo(alias="isOneToMany")]
 
     join_columns: Annotated[Iterable[TableColumnJoinParam], PropertyInfo(alias="joinColumns")]
 
     join_view_id: Annotated[str, PropertyInfo(alias="joinViewId")]
+
+
+class DataColumnUnionMember1(TypedDict, total=False):
+    source_column_id: Required[Annotated[str, PropertyInfo(alias="sourceColumnId")]]
+
+    aggregate: Optional[Literal["count", "count_distinct", "sum", "average", "min", "max"]]
+
+
+DataColumn: TypeAlias = Union[str, DataColumnUnionMember1]

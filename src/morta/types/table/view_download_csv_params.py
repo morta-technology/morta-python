@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from typing_extensions import TypedDict
+from typing_extensions import Annotated, TypedDict
+
+from ..._utils import PropertyInfo
 
 __all__ = ["ViewDownloadCsvParams"]
 
@@ -11,7 +13,7 @@ class ViewDownloadCsvParams(TypedDict, total=False):
     filter: str
     """Filters to apply to the CSV data."""
 
-    process_id: str
+    process_id: Annotated[str, PropertyInfo(alias="processId")]
     """Optional UUID of a process to filter the data."""
 
     sort: str

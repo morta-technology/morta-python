@@ -16,7 +16,7 @@ class NotificationListEventsParams(TypedDict, total=False):
     type: Required[Literal["process", "process_section", "table", "project", "user"]]
     """The type of the resource (e.g., user, process, table, project)."""
 
-    end_date: Annotated[Union[str, datetime], PropertyInfo(format="iso8601")]
+    end_date: Annotated[Union[str, datetime], PropertyInfo(alias="endDate", format="iso8601")]
     """Optional end date to filter the events."""
 
     page: int
@@ -25,7 +25,7 @@ class NotificationListEventsParams(TypedDict, total=False):
     search: str
     """Optional search term to filter the events."""
 
-    start_date: Annotated[Union[str, datetime], PropertyInfo(format="iso8601")]
+    start_date: Annotated[Union[str, datetime], PropertyInfo(alias="startDate", format="iso8601")]
     """Optional start date to filter the events."""
 
     users: SequenceNotStr[str]

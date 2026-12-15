@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
-from typing_extensions import Required, TypedDict
+from typing_extensions import Required, Annotated, TypedDict
+
+from .._utils import PropertyInfo
 
 __all__ = ["PermissionRetrieveTagParams"]
 
 
 class PermissionRetrieveTagParams(TypedDict, total=False):
-    tag_id: Required[str]
+    tag_id: Required[Annotated[str, PropertyInfo(alias="tagId")]]
     """Public ID of the tag to retrieve."""

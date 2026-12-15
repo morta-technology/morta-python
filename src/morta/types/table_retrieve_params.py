@@ -16,13 +16,13 @@ class TableRetrieveParams(TypedDict, total=False):
     columns: SequenceNotStr[str]
     """Specific columns to include in the response"""
 
-    distinct_columns: SequenceNotStr[str]
+    distinct_columns: Annotated[SequenceNotStr[str], PropertyInfo(alias="distinctColumns")]
     """Columns to apply distinct filtering"""
 
     filter: str
     """Filter criteria for the table rows"""
 
-    ignore_cached_options: bool
+    ignore_cached_options: Annotated[bool, PropertyInfo(alias="ignoreCachedOptions")]
     """Flag to indicate whether to ignore cached options in the response."""
 
     include_total: Annotated[bool, PropertyInfo(alias="includeTotal")]
@@ -31,13 +31,13 @@ class TableRetrieveParams(TypedDict, total=False):
     The response's total is then null, and the request is faster on a large table.
     """
 
-    last_created_at: Annotated[Union[str, datetime], PropertyInfo(format="iso8601")]
+    last_created_at: Annotated[Union[str, datetime], PropertyInfo(alias="lastCreatedAt", format="iso8601")]
     """Filter for rows created after this date"""
 
-    last_updated_at: Annotated[Union[str, datetime], PropertyInfo(format="iso8601")]
+    last_updated_at: Annotated[Union[str, datetime], PropertyInfo(alias="lastUpdatedAt", format="iso8601")]
     """Filter for rows updated after this date"""
 
-    next_page_token: str
+    next_page_token: Annotated[str, PropertyInfo(alias="nextPageToken")]
     """Token for fetching the next page of results"""
 
     page: int

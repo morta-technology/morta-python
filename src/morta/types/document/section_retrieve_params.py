@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from typing_extensions import Required, TypedDict
+from typing_extensions import Required, Annotated, TypedDict
+
+from ..._utils import PropertyInfo
 
 __all__ = ["SectionRetrieveParams"]
 
@@ -10,5 +12,5 @@ __all__ = ["SectionRetrieveParams"]
 class SectionRetrieveParams(TypedDict, total=False):
     document_id: Required[str]
 
-    main_parent_section: bool
+    main_parent_section: Annotated[bool, PropertyInfo(alias="mainParentSection")]
     """Flag to retrieve the main parent section of the document section"""

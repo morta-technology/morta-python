@@ -138,7 +138,7 @@ class TestCommentThread:
         comment_thread = client.comment_thread.list(
             reference_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             reference_type="process_section",
-            main_reference="main_reference",
+            main_reference="mainReference",
         )
         assert_matches_type(CommentThreadListResponse, comment_thread, path=["response"])
 
@@ -458,7 +458,7 @@ class TestAsyncCommentThread:
         comment_thread = await async_client.comment_thread.list(
             reference_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             reference_type="process_section",
-            main_reference="main_reference",
+            main_reference="mainReference",
         )
         assert_matches_type(CommentThreadListResponse, comment_thread, path=["response"])
 

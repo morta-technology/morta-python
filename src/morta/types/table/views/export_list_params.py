@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from typing_extensions import Literal, TypedDict
+from typing_extensions import Literal, Annotated, TypedDict
+
+from ...._utils import PropertyInfo
 
 __all__ = ["ExportListParams"]
 
@@ -23,7 +25,7 @@ class ExportListParams(TypedDict, total=False):
     hidden: str
     """The UUID of a column to leave out. Repeat for more columns."""
 
-    process_id: str
+    process_id: Annotated[str, PropertyInfo(alias="processId")]
     """
     The UUID of the document the view is exported from, for document variable
     filters.

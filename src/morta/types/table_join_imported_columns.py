@@ -10,6 +10,8 @@ __all__ = ["TableJoinImportedColumns"]
 
 
 class TableJoinImportedColumns(BaseModel):
+    aggregate: Optional[str] = None
+
     source_column_id: Optional[str] = FieldInfo(alias="sourceColumnId", default=None)
 
     target_column_id: Optional[str] = FieldInfo(alias="targetColumnId", default=None)

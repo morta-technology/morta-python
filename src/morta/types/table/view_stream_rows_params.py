@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from typing_extensions import Literal, TypedDict
+from typing_extensions import Literal, Annotated, TypedDict
+
+from ..._utils import PropertyInfo
 
 __all__ = ["ViewStreamRowsParams"]
 
@@ -22,7 +24,7 @@ class ViewStreamRowsParams(TypedDict, total=False):
     page: int
     """Page number for pagination"""
 
-    process_id: str
+    process_id: Annotated[str, PropertyInfo(alias="processId")]
     """Optional UUID of a process to filter the data."""
 
     size: int

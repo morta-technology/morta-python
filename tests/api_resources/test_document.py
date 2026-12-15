@@ -680,6 +680,79 @@ class TestDocument:
                 "",
             )
 
+    @parametrize
+    @pytest.mark.respx(base_url=base_url)
+    def test_method_retrieve_export(self, client: Morta, respx_mock: MockRouter) -> None:
+        respx_mock.get("/v1/document/182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e/export").mock(
+            return_value=httpx.Response(200, json={"foo": "bar"})
+        )
+        document = client.document.retrieve_export(
+            document_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+        assert document.is_closed
+        assert document.json() == {"foo": "bar"}
+        assert cast(Any, document.is_closed) is True
+        assert isinstance(document, BinaryAPIResponse)
+
+    @parametrize
+    @pytest.mark.respx(base_url=base_url)
+    def test_method_retrieve_export_with_all_params(self, client: Morta, respx_mock: MockRouter) -> None:
+        respx_mock.get("/v1/document/182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e/export").mock(
+            return_value=httpx.Response(200, json={"foo": "bar"})
+        )
+        document = client.document.retrieve_export(
+            document_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            page_format="A2",
+            page_orientation="portrait",
+            table_links=True,
+        )
+        assert document.is_closed
+        assert document.json() == {"foo": "bar"}
+        assert cast(Any, document.is_closed) is True
+        assert isinstance(document, BinaryAPIResponse)
+
+    @parametrize
+    @pytest.mark.respx(base_url=base_url)
+    def test_raw_response_retrieve_export(self, client: Morta, respx_mock: MockRouter) -> None:
+        respx_mock.get("/v1/document/182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e/export").mock(
+            return_value=httpx.Response(200, json={"foo": "bar"})
+        )
+
+        document = client.document.with_raw_response.retrieve_export(
+            document_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+
+        assert document.is_closed is True
+        assert document.http_request.headers.get("X-Stainless-Lang") == "python"
+        assert document.json() == {"foo": "bar"}
+        assert isinstance(document, BinaryAPIResponse)
+
+    @parametrize
+    @pytest.mark.respx(base_url=base_url)
+    def test_streaming_response_retrieve_export(self, client: Morta, respx_mock: MockRouter) -> None:
+        respx_mock.get("/v1/document/182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e/export").mock(
+            return_value=httpx.Response(200, json={"foo": "bar"})
+        )
+        with client.document.with_streaming_response.retrieve_export(
+            document_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        ) as document:
+            assert not document.is_closed
+            assert document.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            assert document.json() == {"foo": "bar"}
+            assert cast(Any, document.is_closed) is True
+            assert isinstance(document, StreamedBinaryAPIResponse)
+
+        assert cast(Any, document.is_closed) is True
+
+    @parametrize
+    @pytest.mark.respx(base_url=base_url)
+    def test_path_params_retrieve_export(self, client: Morta) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `document_id` but received ''"):
+            client.document.with_raw_response.retrieve_export(
+                document_id="",
+            )
+
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_method_update_multiple_sections(self, client: Morta) -> None:
@@ -850,6 +923,15 @@ class TestDocument:
     def test_method_update_views_permissions(self, client: Morta) -> None:
         document = client.document.update_views_permissions(
             resource_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+        assert_matches_type(DocumentUpdateViewsPermissionsResponse, document, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_update_views_permissions_with_all_params(self, client: Morta) -> None:
+        document = client.document.update_views_permissions(
+            resource_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            viewer_project_permission_for_selects=True,
         )
         assert_matches_type(DocumentUpdateViewsPermissionsResponse, document, path=["response"])
 
@@ -1527,6 +1609,81 @@ class TestAsyncDocument:
                 "",
             )
 
+    @parametrize
+    @pytest.mark.respx(base_url=base_url)
+    async def test_method_retrieve_export(self, async_client: AsyncMorta, respx_mock: MockRouter) -> None:
+        respx_mock.get("/v1/document/182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e/export").mock(
+            return_value=httpx.Response(200, json={"foo": "bar"})
+        )
+        document = await async_client.document.retrieve_export(
+            document_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+        assert document.is_closed
+        assert await document.json() == {"foo": "bar"}
+        assert cast(Any, document.is_closed) is True
+        assert isinstance(document, AsyncBinaryAPIResponse)
+
+    @parametrize
+    @pytest.mark.respx(base_url=base_url)
+    async def test_method_retrieve_export_with_all_params(
+        self, async_client: AsyncMorta, respx_mock: MockRouter
+    ) -> None:
+        respx_mock.get("/v1/document/182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e/export").mock(
+            return_value=httpx.Response(200, json={"foo": "bar"})
+        )
+        document = await async_client.document.retrieve_export(
+            document_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            page_format="A2",
+            page_orientation="portrait",
+            table_links=True,
+        )
+        assert document.is_closed
+        assert await document.json() == {"foo": "bar"}
+        assert cast(Any, document.is_closed) is True
+        assert isinstance(document, AsyncBinaryAPIResponse)
+
+    @parametrize
+    @pytest.mark.respx(base_url=base_url)
+    async def test_raw_response_retrieve_export(self, async_client: AsyncMorta, respx_mock: MockRouter) -> None:
+        respx_mock.get("/v1/document/182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e/export").mock(
+            return_value=httpx.Response(200, json={"foo": "bar"})
+        )
+
+        document = await async_client.document.with_raw_response.retrieve_export(
+            document_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+
+        assert document.is_closed is True
+        assert document.http_request.headers.get("X-Stainless-Lang") == "python"
+        assert await document.json() == {"foo": "bar"}
+        assert isinstance(document, AsyncBinaryAPIResponse)
+
+    @parametrize
+    @pytest.mark.respx(base_url=base_url)
+    async def test_streaming_response_retrieve_export(self, async_client: AsyncMorta, respx_mock: MockRouter) -> None:
+        respx_mock.get("/v1/document/182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e/export").mock(
+            return_value=httpx.Response(200, json={"foo": "bar"})
+        )
+        async with async_client.document.with_streaming_response.retrieve_export(
+            document_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        ) as document:
+            assert not document.is_closed
+            assert document.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            assert await document.json() == {"foo": "bar"}
+            assert cast(Any, document.is_closed) is True
+            assert isinstance(document, AsyncStreamedBinaryAPIResponse)
+
+        assert cast(Any, document.is_closed) is True
+
+    @parametrize
+    @pytest.mark.respx(base_url=base_url)
+    async def test_path_params_retrieve_export(self, async_client: AsyncMorta) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `document_id` but received ''"):
+            await async_client.document.with_raw_response.retrieve_export(
+                document_id="",
+            )
+
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_method_update_multiple_sections(self, async_client: AsyncMorta) -> None:
@@ -1697,6 +1854,15 @@ class TestAsyncDocument:
     async def test_method_update_views_permissions(self, async_client: AsyncMorta) -> None:
         document = await async_client.document.update_views_permissions(
             resource_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+        assert_matches_type(DocumentUpdateViewsPermissionsResponse, document, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_update_views_permissions_with_all_params(self, async_client: AsyncMorta) -> None:
+        document = await async_client.document.update_views_permissions(
+            resource_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            viewer_project_permission_for_selects=True,
         )
         assert_matches_type(DocumentUpdateViewsPermissionsResponse, document, path=["response"])
 
