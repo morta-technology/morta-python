@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
-from typing_extensions import Required, TypedDict
+from typing_extensions import Required, Annotated, TypedDict
+
+from .._utils import PropertyInfo
 
 __all__ = ["TableGetFileParams"]
 
 
 class TableGetFileParams(TypedDict, total=False):
-    column_id: Required[str]
+    column_id: Required[Annotated[str, PropertyInfo(alias="columnId")]]
     """UUID of the column containing the cell."""
 
     filename: Required[str]

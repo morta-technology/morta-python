@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
-from typing_extensions import Required, TypedDict
+from typing_extensions import Required, Annotated, TypedDict
 
 from ..._types import SequenceNotStr
+from ..._utils import PropertyInfo
 
 __all__ = ["ColumnGetDistinctValuesParams"]
 
@@ -15,5 +16,5 @@ class ColumnGetDistinctValuesParams(TypedDict, total=False):
     filter: str
     """Filter criteria for the distinct values"""
 
-    group_columns: SequenceNotStr[str]
+    group_columns: Annotated[SequenceNotStr[str], PropertyInfo(alias="groupColumns")]
     """Specify columns for grouping values"""

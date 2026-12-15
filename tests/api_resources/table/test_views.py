@@ -1153,9 +1153,13 @@ class TestViews:
     def test_method_stats_with_all_params(self, client: Morta) -> None:
         view = client.table.views.stats(
             view_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            avg=["string"],
+            count=["string"],
             filter="filter",
+            max=["string"],
+            min=["string"],
             process_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            sum_avg_max_min_count=["string"],
+            sum=["string"],
         )
         assert_matches_type(ViewStatsResponse, view, path=["response"])
 
@@ -2483,9 +2487,13 @@ class TestAsyncViews:
     async def test_method_stats_with_all_params(self, async_client: AsyncMorta) -> None:
         view = await async_client.table.views.stats(
             view_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            avg=["string"],
+            count=["string"],
             filter="filter",
+            max=["string"],
+            min=["string"],
             process_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            sum_avg_max_min_count=["string"],
+            sum=["string"],
         )
         assert_matches_type(ViewStatsResponse, view, path=["response"])
 

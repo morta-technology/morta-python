@@ -142,6 +142,7 @@ class TestTable:
                 {
                     "data_columns": [
                         {
+                            "aggregate": "aggregate",
                             "source_column_id": "sourceColumnId",
                             "source_column_name": "sourceColumnName",
                             "target_column_id": "targetColumnId",
@@ -212,7 +213,7 @@ class TestTable:
             include_total=True,
             last_created_at=parse_datetime("2019-12-27T18:11:19.117Z"),
             last_updated_at=parse_datetime("2019-12-27T18:11:19.117Z"),
-            next_page_token="next_page_token",
+            next_page_token="nextPageToken",
             page=1,
             size=1,
             sort="sort",
@@ -276,6 +277,7 @@ class TestTable:
                 {
                     "data_columns": [
                         {
+                            "aggregate": "aggregate",
                             "source_column_id": "sourceColumnId",
                             "source_column_name": "sourceColumnName",
                             "target_column_id": "targetColumnId",
@@ -804,8 +806,12 @@ class TestTable:
     def test_method_get_statistics_with_all_params(self, client: Morta) -> None:
         table = client.table.get_statistics(
             table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            aggregation={"foo": "string"},
+            avg=["string"],
+            count=["string"],
             filter="filter",
+            max=["string"],
+            min=["string"],
+            sum=["string"],
         )
         assert_matches_type(TableGetStatisticsResponse, table, path=["response"])
 
@@ -1286,6 +1292,7 @@ class TestAsyncTable:
                 {
                     "data_columns": [
                         {
+                            "aggregate": "aggregate",
                             "source_column_id": "sourceColumnId",
                             "source_column_name": "sourceColumnName",
                             "target_column_id": "targetColumnId",
@@ -1356,7 +1363,7 @@ class TestAsyncTable:
             include_total=True,
             last_created_at=parse_datetime("2019-12-27T18:11:19.117Z"),
             last_updated_at=parse_datetime("2019-12-27T18:11:19.117Z"),
-            next_page_token="next_page_token",
+            next_page_token="nextPageToken",
             page=1,
             size=1,
             sort="sort",
@@ -1420,6 +1427,7 @@ class TestAsyncTable:
                 {
                     "data_columns": [
                         {
+                            "aggregate": "aggregate",
                             "source_column_id": "sourceColumnId",
                             "source_column_name": "sourceColumnName",
                             "target_column_id": "targetColumnId",
@@ -1948,8 +1956,12 @@ class TestAsyncTable:
     async def test_method_get_statistics_with_all_params(self, async_client: AsyncMorta) -> None:
         table = await async_client.table.get_statistics(
             table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            aggregation={"foo": "string"},
+            avg=["string"],
+            count=["string"],
             filter="filter",
+            max=["string"],
+            min=["string"],
+            sum=["string"],
         )
         assert_matches_type(TableGetStatisticsResponse, table, path=["response"])
 

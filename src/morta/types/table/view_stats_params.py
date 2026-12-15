@@ -11,11 +11,43 @@ __all__ = ["ViewStatsParams"]
 
 
 class ViewStatsParams(TypedDict, total=False):
+    avg: SequenceNotStr[str]
+    """Names of the columns to take the average of.
+
+    Repeat the parameter for several columns (avg=Cost&avg=Tax). A column the view
+    doesn't show is refused.
+    """
+
+    count: SequenceNotStr[str]
+    """Names of the columns to take the count of.
+
+    Repeat the parameter for several columns (count=Cost&count=Tax). A column the
+    view doesn't show is refused.
+    """
+
     filter: str
     """Filters to apply to the statistical data retrieval."""
 
-    process_id: str
+    max: SequenceNotStr[str]
+    """Names of the columns to take the maximum of.
+
+    Repeat the parameter for several columns (max=Cost&max=Tax). A column the view
+    doesn't show is refused.
+    """
+
+    min: SequenceNotStr[str]
+    """Names of the columns to take the minimum of.
+
+    Repeat the parameter for several columns (min=Cost&min=Tax). A column the view
+    doesn't show is refused.
+    """
+
+    process_id: Annotated[str, PropertyInfo(alias="processId")]
     """Optional UUID of a process to filter the data."""
 
-    sum_avg_max_min_count: Annotated[SequenceNotStr[str], PropertyInfo(alias="sum, avg, max, min, count")]
-    """Specify columns to perform sum, average, max, min, or count operations."""
+    sum: SequenceNotStr[str]
+    """Names of the columns to take the sum of.
+
+    Repeat the parameter for several columns (sum=Cost&sum=Tax). A column the view
+    doesn't show is refused.
+    """

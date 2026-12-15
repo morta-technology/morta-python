@@ -345,7 +345,7 @@ class TestPermissions:
     @parametrize
     def test_method_retrieve_tag(self, client: Morta) -> None:
         permission = client.permissions.retrieve_tag(
-            tag_id="tag_id",
+            tag_id="tagId",
         )
         assert_matches_type(PermissionRetrieveTagResponse, permission, path=["response"])
 
@@ -353,7 +353,7 @@ class TestPermissions:
     @parametrize
     def test_raw_response_retrieve_tag(self, client: Morta) -> None:
         response = client.permissions.with_raw_response.retrieve_tag(
-            tag_id="tag_id",
+            tag_id="tagId",
         )
 
         assert response.is_closed is True
@@ -365,7 +365,7 @@ class TestPermissions:
     @parametrize
     def test_streaming_response_retrieve_tag(self, client: Morta) -> None:
         with client.permissions.with_streaming_response.retrieve_tag(
-            tag_id="tag_id",
+            tag_id="tagId",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -703,7 +703,7 @@ class TestAsyncPermissions:
     @parametrize
     async def test_method_retrieve_tag(self, async_client: AsyncMorta) -> None:
         permission = await async_client.permissions.retrieve_tag(
-            tag_id="tag_id",
+            tag_id="tagId",
         )
         assert_matches_type(PermissionRetrieveTagResponse, permission, path=["response"])
 
@@ -711,7 +711,7 @@ class TestAsyncPermissions:
     @parametrize
     async def test_raw_response_retrieve_tag(self, async_client: AsyncMorta) -> None:
         response = await async_client.permissions.with_raw_response.retrieve_tag(
-            tag_id="tag_id",
+            tag_id="tagId",
         )
 
         assert response.is_closed is True
@@ -723,7 +723,7 @@ class TestAsyncPermissions:
     @parametrize
     async def test_streaming_response_retrieve_tag(self, async_client: AsyncMorta) -> None:
         async with async_client.permissions.with_streaming_response.retrieve_tag(
-            tag_id="tag_id",
+            tag_id="tagId",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"

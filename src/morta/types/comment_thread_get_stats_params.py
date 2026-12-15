@@ -2,17 +2,21 @@
 
 from __future__ import annotations
 
-from typing_extensions import Literal, Required, TypedDict
+from typing_extensions import Literal, Required, Annotated, TypedDict
+
+from .._utils import PropertyInfo
 
 __all__ = ["CommentThreadGetStatsParams"]
 
 
 class CommentThreadGetStatsParams(TypedDict, total=False):
-    reference_type: Required[Literal["process_section", "table", "table_view"]]
+    reference_type: Required[
+        Annotated[Literal["process_section", "table", "table_view"], PropertyInfo(alias="referenceType")]
+    ]
     """
     Type of the reference (process_section, table, or table_view) for which to
     gather statistics
     """
 
-    main_reference_id: str
+    main_reference_id: Annotated[str, PropertyInfo(alias="mainReferenceId")]
     """UUID of the main reference for which to gather statistics"""

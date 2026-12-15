@@ -13,6 +13,7 @@ from ...types import (
     document_update_params,
     document_retrieve_params,
     document_create_sections_params,
+    document_retrieve_export_params,
     document_get_deleted_sections_params,
     document_update_section_order_params,
     document_create_multiple_sections_params,
@@ -533,6 +534,63 @@ class DocumentResource(SyncAPIResource):
             cast_to=DocumentRestoreResponse,
         )
 
+    def retrieve_export(
+        self,
+        document_id: str,
+        *,
+        page_format: Literal["A2", "A3", "A4", "letter", "legal"] | Omit = omit,
+        page_orientation: Literal["portrait", "landscape"] | Omit = omit,
+        table_links: bool | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BinaryAPIResponse:
+        """
+        Export a specific document by its UUID
+
+        Args:
+          page_format: Page format for the export
+
+          page_orientation: Page orientation for the export
+
+          table_links: Include table links in the export
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not document_id:
+            raise ValueError(f"Expected a non-empty value for `document_id` but received {document_id!r}")
+        extra_headers = {
+            "Accept": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            **(extra_headers or {}),
+        }
+        return self._get(
+            path_template("/v1/document/{document_id}/export", document_id=document_id),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "page_format": page_format,
+                        "page_orientation": page_orientation,
+                        "table_links": table_links,
+                    },
+                    document_retrieve_export_params.DocumentRetrieveExportParams,
+                ),
+            ),
+            cast_to=BinaryAPIResponse,
+        )
+
     def update_multiple_sections(
         self,
         document_id: str,
@@ -631,6 +689,7 @@ class DocumentResource(SyncAPIResource):
         self,
         *,
         resource_id: str,
+        viewer_project_permission_for_selects: bool | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -643,7 +702,9 @@ class DocumentResource(SyncAPIResource):
         document.
 
         Args:
-          resource_id: UUID of the document for which to retrieve permissions.
+          resource_id: UUID of the document whose permissions the views follow.
+
+          viewer_project_permission_for_selects: Whether Viewers of the Hub can read the options of the views' select columns.
 
           extra_headers: Send extra headers
 
@@ -655,15 +716,15 @@ class DocumentResource(SyncAPIResource):
         """
         return self._put(
             "/v1/document/sync-views-permissions",
+            body=maybe_transform(
+                {
+                    "resource_id": resource_id,
+                    "viewer_project_permission_for_selects": viewer_project_permission_for_selects,
+                },
+                document_update_views_permissions_params.DocumentUpdateViewsPermissionsParams,
+            ),
             options=make_request_options(
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                query=maybe_transform(
-                    {"resource_id": resource_id},
-                    document_update_views_permissions_params.DocumentUpdateViewsPermissionsParams,
-                ),
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
             cast_to=DocumentUpdateViewsPermissionsResponse,
         )
@@ -1130,6 +1191,63 @@ class AsyncDocumentResource(AsyncAPIResource):
             cast_to=DocumentRestoreResponse,
         )
 
+    async def retrieve_export(
+        self,
+        document_id: str,
+        *,
+        page_format: Literal["A2", "A3", "A4", "letter", "legal"] | Omit = omit,
+        page_orientation: Literal["portrait", "landscape"] | Omit = omit,
+        table_links: bool | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AsyncBinaryAPIResponse:
+        """
+        Export a specific document by its UUID
+
+        Args:
+          page_format: Page format for the export
+
+          page_orientation: Page orientation for the export
+
+          table_links: Include table links in the export
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not document_id:
+            raise ValueError(f"Expected a non-empty value for `document_id` but received {document_id!r}")
+        extra_headers = {
+            "Accept": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            **(extra_headers or {}),
+        }
+        return await self._get(
+            path_template("/v1/document/{document_id}/export", document_id=document_id),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "page_format": page_format,
+                        "page_orientation": page_orientation,
+                        "table_links": table_links,
+                    },
+                    document_retrieve_export_params.DocumentRetrieveExportParams,
+                ),
+            ),
+            cast_to=AsyncBinaryAPIResponse,
+        )
+
     async def update_multiple_sections(
         self,
         document_id: str,
@@ -1228,6 +1346,7 @@ class AsyncDocumentResource(AsyncAPIResource):
         self,
         *,
         resource_id: str,
+        viewer_project_permission_for_selects: bool | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1240,7 +1359,9 @@ class AsyncDocumentResource(AsyncAPIResource):
         document.
 
         Args:
-          resource_id: UUID of the document for which to retrieve permissions.
+          resource_id: UUID of the document whose permissions the views follow.
+
+          viewer_project_permission_for_selects: Whether Viewers of the Hub can read the options of the views' select columns.
 
           extra_headers: Send extra headers
 
@@ -1252,15 +1373,15 @@ class AsyncDocumentResource(AsyncAPIResource):
         """
         return await self._put(
             "/v1/document/sync-views-permissions",
+            body=await async_maybe_transform(
+                {
+                    "resource_id": resource_id,
+                    "viewer_project_permission_for_selects": viewer_project_permission_for_selects,
+                },
+                document_update_views_permissions_params.DocumentUpdateViewsPermissionsParams,
+            ),
             options=make_request_options(
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                query=await async_maybe_transform(
-                    {"resource_id": resource_id},
-                    document_update_views_permissions_params.DocumentUpdateViewsPermissionsParams,
-                ),
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
             cast_to=DocumentUpdateViewsPermissionsResponse,
         )
@@ -1300,6 +1421,10 @@ class DocumentResourceWithRawResponse:
         )
         self.restore = to_raw_response_wrapper(
             document.restore,
+        )
+        self.retrieve_export = to_custom_raw_response_wrapper(
+            document.retrieve_export,
+            BinaryAPIResponse,
         )
         self.update_multiple_sections = to_raw_response_wrapper(
             document.update_multiple_sections,
@@ -1355,6 +1480,10 @@ class AsyncDocumentResourceWithRawResponse:
         self.restore = async_to_raw_response_wrapper(
             document.restore,
         )
+        self.retrieve_export = async_to_custom_raw_response_wrapper(
+            document.retrieve_export,
+            AsyncBinaryAPIResponse,
+        )
         self.update_multiple_sections = async_to_raw_response_wrapper(
             document.update_multiple_sections,
         )
@@ -1409,6 +1538,10 @@ class DocumentResourceWithStreamingResponse:
         self.restore = to_streamed_response_wrapper(
             document.restore,
         )
+        self.retrieve_export = to_custom_streamed_response_wrapper(
+            document.retrieve_export,
+            StreamedBinaryAPIResponse,
+        )
         self.update_multiple_sections = to_streamed_response_wrapper(
             document.update_multiple_sections,
         )
@@ -1462,6 +1595,10 @@ class AsyncDocumentResourceWithStreamingResponse:
         )
         self.restore = async_to_streamed_response_wrapper(
             document.restore,
+        )
+        self.retrieve_export = async_to_custom_streamed_response_wrapper(
+            document.retrieve_export,
+            AsyncStreamedBinaryAPIResponse,
         )
         self.update_multiple_sections = async_to_streamed_response_wrapper(
             document.update_multiple_sections,
