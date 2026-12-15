@@ -63,6 +63,7 @@ class TestTable:
                     "alter_options": {"date_conversion_format": "DD/MM/YYYY"},
                     "auto_fill": {
                         "type": "created_time",
+                        "allow_override": True,
                         "columns": ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
                         "fill_gaps": True,
                     },
@@ -268,6 +269,7 @@ class TestTable:
         table = client.table.update(
             table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             allow_comments=True,
+            colours_from_view_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             context={
                 "process_public_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 "process_section_public_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -1213,6 +1215,7 @@ class TestAsyncTable:
                     "alter_options": {"date_conversion_format": "DD/MM/YYYY"},
                     "auto_fill": {
                         "type": "created_time",
+                        "allow_override": True,
                         "columns": ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
                         "fill_gaps": True,
                     },
@@ -1418,6 +1421,7 @@ class TestAsyncTable:
         table = await async_client.table.update(
             table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             allow_comments=True,
+            colours_from_view_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             context={
                 "process_public_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 "process_section_public_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",

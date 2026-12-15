@@ -787,8 +787,10 @@ class ViewsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ViewSetDefaultResponse:
-        """
-        Designate a specific table view as the default view for the table.
+        """Designate a specific table view as the default view for the table.
+
+        A personal
+        view can't be the default.
 
         Args:
           extra_headers: Send extra headers
@@ -1683,8 +1685,10 @@ class AsyncViewsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ViewSetDefaultResponse:
-        """
-        Designate a specific table view as the default view for the table.
+        """Designate a specific table view as the default view for the table.
+
+        A personal
+        view can't be the default.
 
         Args:
           extra_headers: Send extra headers

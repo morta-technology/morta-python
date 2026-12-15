@@ -280,6 +280,7 @@ class TableResource(SyncAPIResource):
         table_id: str,
         *,
         allow_comments: bool | Omit = omit,
+        colours_from_view_id: Optional[str] | Omit = omit,
         context: BaseRequestContextParam | Omit = omit,
         joins: Iterable[table_update_params.Join] | Omit = omit,
         keep_colours_in_sync: bool | Omit = omit,
@@ -312,6 +313,7 @@ class TableResource(SyncAPIResource):
             body=maybe_transform(
                 {
                     "allow_comments": allow_comments,
+                    "colours_from_view_id": colours_from_view_id,
                     "context": context,
                     "joins": joins,
                     "keep_colours_in_sync": keep_colours_in_sync,
@@ -1178,6 +1180,7 @@ class AsyncTableResource(AsyncAPIResource):
         table_id: str,
         *,
         allow_comments: bool | Omit = omit,
+        colours_from_view_id: Optional[str] | Omit = omit,
         context: BaseRequestContextParam | Omit = omit,
         joins: Iterable[table_update_params.Join] | Omit = omit,
         keep_colours_in_sync: bool | Omit = omit,
@@ -1210,6 +1213,7 @@ class AsyncTableResource(AsyncAPIResource):
             body=await async_maybe_transform(
                 {
                     "allow_comments": allow_comments,
+                    "colours_from_view_id": colours_from_view_id,
                     "context": context,
                     "joins": joins,
                     "keep_colours_in_sync": keep_colours_in_sync,

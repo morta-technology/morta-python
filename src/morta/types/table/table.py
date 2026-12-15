@@ -25,6 +25,8 @@ class Table(BaseModel):
 
     default_view_id: Optional[str] = FieldInfo(alias="defaultViewId", default=None)
 
+    default_view_is_personal: Optional[bool] = FieldInfo(alias="defaultViewIsPersonal", default=None)
+
     deleted_at: Optional[datetime] = FieldInfo(alias="deletedAt", default=None)
 
     failed_sync_attempts: Optional[int] = FieldInfo(alias="failedSyncAttempts", default=None)
