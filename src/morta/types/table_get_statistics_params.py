@@ -22,7 +22,7 @@ class TableGetStatisticsParams(TypedDict, total=False):
     Repeat the parameter for several columns (count=Cost&count=Tax).
     """
 
-    filter: str
+    filter: SequenceNotStr[str]
     """Filter criteria for the columns"""
 
     max: SequenceNotStr[str]

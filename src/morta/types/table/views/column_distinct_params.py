@@ -13,7 +13,7 @@ __all__ = ["ColumnDistinctParams"]
 class ColumnDistinctParams(TypedDict, total=False):
     view_id: Required[str]
 
-    filter: str
+    filter: SequenceNotStr[str]
     """Filters to apply to the data retrieval."""
 
     group_columns: Annotated[SequenceNotStr[str], PropertyInfo(alias="groupColumns")]

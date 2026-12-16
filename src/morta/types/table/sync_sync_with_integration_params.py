@@ -54,4 +54,11 @@ class SyncSyncWithIntegrationParams(TypedDict, total=False):
         "projects",
         "activities",
         "wbs",
+        "review_documents",
+        "transmittals",
+        "assets",
+        "field_issues",
+        "field_areas",
+        "form_messages",
+        "file_rows",
     ]

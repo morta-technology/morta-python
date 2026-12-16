@@ -2,4 +2,12 @@
 
 from __future__ import annotations
 
+from .file_list_params import FileListParams as FileListParams
+from .integration_file import IntegrationFile as IntegrationFile
+from .file_list_response import FileListResponse as FileListResponse
+from .file_retrieve_response import FileRetrieveResponse as FileRetrieveResponse
+from .file_retrieve_search_params import FileRetrieveSearchParams as FileRetrieveSearchParams
+from .file_retrieve_download_params import FileRetrieveDownloadParams as FileRetrieveDownloadParams
+from .file_retrieve_search_response import FileRetrieveSearchResponse as FileRetrieveSearchResponse
+from .file_spreadsheet_preview_params import FileSpreadsheetPreviewParams as FileSpreadsheetPreviewParams
 from .api_key_field_retrieve_options_params import APIKeyFieldRetrieveOptionsParams as APIKeyFieldRetrieveOptionsParams

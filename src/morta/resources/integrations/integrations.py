@@ -7,6 +7,14 @@ from typing_extensions import Literal
 
 import httpx
 
+from .files import (
+    FilesResource,
+    AsyncFilesResource,
+    FilesResourceWithRawResponse,
+    AsyncFilesResourceWithRawResponse,
+    FilesResourceWithStreamingResponse,
+    AsyncFilesResourceWithStreamingResponse,
+)
 from .fields import (
     FieldsResource,
     AsyncFieldsResource,
@@ -60,6 +68,10 @@ class IntegrationsResource(SyncAPIResource):
     @cached_property
     def api_key_fields(self) -> APIKeyFieldsResource:
         return APIKeyFieldsResource(self._client)
+
+    @cached_property
+    def files(self) -> FilesResource:
+        return FilesResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> IntegrationsResourceWithRawResponse:
@@ -259,6 +271,10 @@ class AsyncIntegrationsResource(AsyncAPIResource):
     @cached_property
     def api_key_fields(self) -> AsyncAPIKeyFieldsResource:
         return AsyncAPIKeyFieldsResource(self._client)
+
+    @cached_property
+    def files(self) -> AsyncFilesResource:
+        return AsyncFilesResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> AsyncIntegrationsResourceWithRawResponse:
@@ -473,6 +489,10 @@ class IntegrationsResourceWithRawResponse:
     def api_key_fields(self) -> APIKeyFieldsResourceWithRawResponse:
         return APIKeyFieldsResourceWithRawResponse(self._integrations.api_key_fields)
 
+    @cached_property
+    def files(self) -> FilesResourceWithRawResponse:
+        return FilesResourceWithRawResponse(self._integrations.files)
+
 
 class AsyncIntegrationsResourceWithRawResponse:
     def __init__(self, integrations: AsyncIntegrationsResource) -> None:
@@ -496,6 +516,10 @@ class AsyncIntegrationsResourceWithRawResponse:
     @cached_property
     def api_key_fields(self) -> AsyncAPIKeyFieldsResourceWithRawResponse:
         return AsyncAPIKeyFieldsResourceWithRawResponse(self._integrations.api_key_fields)
+
+    @cached_property
+    def files(self) -> AsyncFilesResourceWithRawResponse:
+        return AsyncFilesResourceWithRawResponse(self._integrations.files)
 
 
 class IntegrationsResourceWithStreamingResponse:
@@ -521,6 +545,10 @@ class IntegrationsResourceWithStreamingResponse:
     def api_key_fields(self) -> APIKeyFieldsResourceWithStreamingResponse:
         return APIKeyFieldsResourceWithStreamingResponse(self._integrations.api_key_fields)
 
+    @cached_property
+    def files(self) -> FilesResourceWithStreamingResponse:
+        return FilesResourceWithStreamingResponse(self._integrations.files)
+
 
 class AsyncIntegrationsResourceWithStreamingResponse:
     def __init__(self, integrations: AsyncIntegrationsResource) -> None:
@@ -544,3 +572,7 @@ class AsyncIntegrationsResourceWithStreamingResponse:
     @cached_property
     def api_key_fields(self) -> AsyncAPIKeyFieldsResourceWithStreamingResponse:
         return AsyncAPIKeyFieldsResourceWithStreamingResponse(self._integrations.api_key_fields)
+
+    @cached_property
+    def files(self) -> AsyncFilesResourceWithStreamingResponse:
+        return AsyncFilesResourceWithStreamingResponse(self._integrations.files)

@@ -129,11 +129,11 @@ class TestRows:
         row = client.table.views.rows.list(
             view_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             alphabetical_column_sort=True,
-            filter="filter",
+            filter=["string"],
             include_total=True,
             page=0,
             size=0,
-            sort="sort",
+            sort=["string"],
         )
         assert_matches_type(RowListResponse, row, path=["response"])
 
@@ -490,11 +490,11 @@ class TestAsyncRows:
         row = await async_client.table.views.rows.list(
             view_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             alphabetical_column_sort=True,
-            filter="filter",
+            filter=["string"],
             include_total=True,
             page=0,
             size=0,
-            sort="sort",
+            sort=["string"],
         )
         assert_matches_type(RowListResponse, row, path=["response"])
 

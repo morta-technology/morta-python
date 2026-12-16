@@ -4,25 +4,26 @@ from __future__ import annotations
 
 from typing_extensions import Literal, Annotated, TypedDict
 
+from ...._types import SequenceNotStr
 from ...._utils import PropertyInfo
 
 __all__ = ["ExportListParams"]
 
 
 class ExportListParams(TypedDict, total=False):
-    colour: str
+    colour: SequenceNotStr[str]
     """
     URL encoded JSON colour rule to use instead of the view's saved rules (xlsx
     only). Repeat for more rules.
     """
 
-    filter: str
+    filter: SequenceNotStr[str]
     """URL encoded JSON filter, as for the CSV download. Repeat for more filters."""
 
     format: Literal["csv", "xlsx"]
     """The file format."""
 
-    hidden: str
+    hidden: SequenceNotStr[str]
     """The UUID of a column to leave out. Repeat for more columns."""
 
     process_id: Annotated[str, PropertyInfo(alias="processId")]
@@ -31,7 +32,7 @@ class ExportListParams(TypedDict, total=False):
     filters.
     """
 
-    sort: str
+    sort: SequenceNotStr[str]
     """Sort as `ColumnName:asc` or `ColumnName:desc`. Repeat for more sorts."""
 
     timezone: str

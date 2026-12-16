@@ -25,7 +25,7 @@ class ViewStatsParams(TypedDict, total=False):
     view doesn't show is refused.
     """
 
-    filter: str
+    filter: SequenceNotStr[str]
     """Filters to apply to the statistical data retrieval."""
 
     max: SequenceNotStr[str]

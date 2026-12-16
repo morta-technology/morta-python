@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing_extensions import Annotated, TypedDict
 
+from ...._types import SequenceNotStr
 from ...._utils import PropertyInfo
 
 __all__ = ["RowListParams"]
@@ -16,7 +17,7 @@ class RowListParams(TypedDict, total=False):
     data follows their order in the view.
     """
 
-    filter: str
+    filter: SequenceNotStr[str]
     """URL encoded JSON string of filter criteria (e.g.
 
     'filter=%7B%22columnName%22%3A%22Price%22%2C%22value%22%3A%22100%22%2C%22filterType%22%3A%22gt%22%7D')
@@ -34,7 +35,7 @@ class RowListParams(TypedDict, total=False):
     size: int
     """Number of items per page for pagination."""
 
-    sort: str
+    sort: SequenceNotStr[str]
     """
     Sort the results by a field, this parameter takes the form
     `ColumnName:SortDirection`, for example to sort by price ascending

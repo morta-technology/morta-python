@@ -8,7 +8,11 @@ from typing import Any, cast
 import pytest
 
 from morta import Morta, AsyncMorta
-from morta.types import OrganisationRetrieveHubsResponse, OrganisationRetrieveSitesResponse
+from morta.types import (
+    OrganisationPreviewResponse,
+    OrganisationRetrieveHubsResponse,
+    OrganisationRetrieveSitesResponse,
+)
 from tests.utils import assert_matches_type
 from morta.types.organisation import Organisation
 
@@ -132,6 +136,54 @@ class TestOrganisation:
         ):
             client.organisation.with_raw_response.update(
                 organisation_public_id="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_preview(self, client: Morta) -> None:
+        organisation = client.organisation.preview(
+            organisation_public_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            user_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+        assert_matches_type(OrganisationPreviewResponse, organisation, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_preview(self, client: Morta) -> None:
+        response = client.organisation.with_raw_response.preview(
+            organisation_public_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            user_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        organisation = response.parse()
+        assert_matches_type(OrganisationPreviewResponse, organisation, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_preview(self, client: Morta) -> None:
+        with client.organisation.with_streaming_response.preview(
+            organisation_public_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            user_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            organisation = response.parse()
+            assert_matches_type(OrganisationPreviewResponse, organisation, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_preview(self, client: Morta) -> None:
+        with pytest.raises(
+            ValueError, match=r"Expected a non-empty value for `organisation_public_id` but received ''"
+        ):
+            client.organisation.with_raw_response.preview(
+                organisation_public_id="",
+                user_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
@@ -342,6 +394,54 @@ class TestAsyncOrganisation:
         ):
             await async_client.organisation.with_raw_response.update(
                 organisation_public_id="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_preview(self, async_client: AsyncMorta) -> None:
+        organisation = await async_client.organisation.preview(
+            organisation_public_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            user_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+        assert_matches_type(OrganisationPreviewResponse, organisation, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_preview(self, async_client: AsyncMorta) -> None:
+        response = await async_client.organisation.with_raw_response.preview(
+            organisation_public_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            user_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        organisation = await response.parse()
+        assert_matches_type(OrganisationPreviewResponse, organisation, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_preview(self, async_client: AsyncMorta) -> None:
+        async with async_client.organisation.with_streaming_response.preview(
+            organisation_public_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            user_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            organisation = await response.parse()
+            assert_matches_type(OrganisationPreviewResponse, organisation, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_preview(self, async_client: AsyncMorta) -> None:
+        with pytest.raises(
+            ValueError, match=r"Expected a non-empty value for `organisation_public_id` but received ''"
+        ):
+            await async_client.organisation.with_raw_response.preview(
+                organisation_public_id="",
+                user_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")

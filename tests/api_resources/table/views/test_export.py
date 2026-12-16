@@ -123,12 +123,12 @@ class TestExport:
         )
         export = client.table.views.export.list(
             view_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            colour="colour",
-            filter="filter",
+            colour=["string"],
+            filter=["string"],
             format="csv",
-            hidden="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            hidden=["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
             process_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            sort="sort",
+            sort=["string"],
             timezone="timezone",
         )
         assert export.is_closed
@@ -284,12 +284,12 @@ class TestAsyncExport:
         )
         export = await async_client.table.views.export.list(
             view_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            colour="colour",
-            filter="filter",
+            colour=["string"],
+            filter=["string"],
             format="csv",
-            hidden="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            hidden=["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
             process_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            sort="sort",
+            sort=["string"],
             timezone="timezone",
         )
         assert export.is_closed

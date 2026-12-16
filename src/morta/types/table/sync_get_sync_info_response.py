@@ -33,6 +33,8 @@ class Data(BaseModel):
 
     public_id: Optional[str] = FieldInfo(alias="publicId", default=None)
 
+    sync_fields: Optional[object] = FieldInfo(alias="syncFields", default=None)
+
     sync_hourly_frequency: Optional[int] = FieldInfo(alias="syncHourlyFrequency", default=None)
 
     sync_provider: Optional[
@@ -88,6 +90,13 @@ class Data(BaseModel):
             "projects",
             "activities",
             "wbs",
+            "review_documents",
+            "transmittals",
+            "assets",
+            "field_issues",
+            "field_areas",
+            "form_messages",
+            "file_rows",
         ]
     ] = FieldInfo(alias="syncType", default=None)
 

@@ -121,6 +121,13 @@ class Table(BaseModel):
             "projects",
             "activities",
             "wbs",
+            "review_documents",
+            "transmittals",
+            "assets",
+            "field_issues",
+            "field_areas",
+            "form_messages",
+            "file_rows",
         ]
     ] = FieldInfo(alias="syncType", default=None)
 

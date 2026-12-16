@@ -6,12 +6,12 @@ from typing_extensions import TypeAlias
 
 from pydantic import Field as FieldInfo
 
-from .user5 import User5
+from .user4 import User4
 from ...._models import BaseModel
 
 __all__ = ["CustomViewVersion", "CreatedBy"]
 
-CreatedBy: TypeAlias = Union[User5, Optional[object]]
+CreatedBy: TypeAlias = Union[User4, Optional[object]]
 
 
 class CustomViewVersion(BaseModel):

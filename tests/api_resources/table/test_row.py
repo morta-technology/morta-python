@@ -201,14 +201,14 @@ class TestRow:
             table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             columns=["string"],
             distinct_columns=["string"],
-            filter="filter",
+            filter=["string"],
             include_total=True,
             last_created_at=parse_datetime("2019-12-27T18:11:19.117Z"),
             last_updated_at=parse_datetime("2019-12-27T18:11:19.117Z"),
             next_page_token="nextPageToken",
             page=1,
             size=1,
-            sort="sort",
+            sort=["string"],
         )
         assert_matches_type(RowGetRowsResponse, row, path=["response"])
 
@@ -506,14 +506,14 @@ class TestAsyncRow:
             table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             columns=["string"],
             distinct_columns=["string"],
-            filter="filter",
+            filter=["string"],
             include_total=True,
             last_created_at=parse_datetime("2019-12-27T18:11:19.117Z"),
             last_updated_at=parse_datetime("2019-12-27T18:11:19.117Z"),
             next_page_token="nextPageToken",
             page=1,
             size=1,
-            sort="sort",
+            sort=["string"],
         )
         assert_matches_type(RowGetRowsResponse, row, path=["response"])
 

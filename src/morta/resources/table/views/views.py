@@ -522,9 +522,9 @@ class ViewsResource(SyncAPIResource):
         self,
         view_id: str,
         *,
-        filter: str | Omit = omit,
+        filter: SequenceNotStr[str] | Omit = omit,
         process_id: str | Omit = omit,
-        sort: str | Omit = omit,
+        sort: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -817,7 +817,7 @@ class ViewsResource(SyncAPIResource):
         *,
         avg: SequenceNotStr[str] | Omit = omit,
         count: SequenceNotStr[str] | Omit = omit,
-        filter: str | Omit = omit,
+        filter: SequenceNotStr[str] | Omit = omit,
         max: SequenceNotStr[str] | Omit = omit,
         min: SequenceNotStr[str] | Omit = omit,
         process_id: str | Omit = omit,
@@ -889,12 +889,12 @@ class ViewsResource(SyncAPIResource):
         self,
         view_id: str,
         *,
-        filter: str | Omit = omit,
+        filter: SequenceNotStr[str] | Omit = omit,
         format: Literal["rows", "columnar"] | Omit = omit,
         page: int | Omit = omit,
         process_id: str | Omit = omit,
         size: int | Omit = omit,
-        sort: str | Omit = omit,
+        sort: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1420,9 +1420,9 @@ class AsyncViewsResource(AsyncAPIResource):
         self,
         view_id: str,
         *,
-        filter: str | Omit = omit,
+        filter: SequenceNotStr[str] | Omit = omit,
         process_id: str | Omit = omit,
-        sort: str | Omit = omit,
+        sort: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1715,7 +1715,7 @@ class AsyncViewsResource(AsyncAPIResource):
         *,
         avg: SequenceNotStr[str] | Omit = omit,
         count: SequenceNotStr[str] | Omit = omit,
-        filter: str | Omit = omit,
+        filter: SequenceNotStr[str] | Omit = omit,
         max: SequenceNotStr[str] | Omit = omit,
         min: SequenceNotStr[str] | Omit = omit,
         process_id: str | Omit = omit,
@@ -1787,12 +1787,12 @@ class AsyncViewsResource(AsyncAPIResource):
         self,
         view_id: str,
         *,
-        filter: str | Omit = omit,
+        filter: SequenceNotStr[str] | Omit = omit,
         format: Literal["rows", "columnar"] | Omit = omit,
         page: int | Omit = omit,
         process_id: str | Omit = omit,
         size: int | Omit = omit,
-        sort: str | Omit = omit,
+        sort: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
