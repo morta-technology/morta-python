@@ -14,8 +14,8 @@ class CommentThreadGetStatsParams(TypedDict, total=False):
         Annotated[Literal["process_section", "table", "table_view"], PropertyInfo(alias="referenceType")]
     ]
     """
-    Type of the reference (process_section, table, or table_view) for which to
-    gather statistics
+    Type of the reference (table or table_view) for which to gather statistics;
+    process_section is not supported for statistics and returns a 422
     """
 
     main_reference_id: Annotated[str, PropertyInfo(alias="mainReferenceId")]
