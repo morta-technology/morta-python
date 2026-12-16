@@ -405,7 +405,7 @@ class TestColumn:
         column = client.table.column.get_distinct_values(
             column_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            filter="filter",
+            filter=["string"],
             group_columns=["string"],
         )
         assert_matches_type(ColumnGetDistinctValuesResponse, column, path=["response"])
@@ -943,7 +943,7 @@ class TestAsyncColumn:
         column = await async_client.table.column.get_distinct_values(
             column_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            filter="filter",
+            filter=["string"],
             group_columns=["string"],
         )
         assert_matches_type(ColumnGetDistinctValuesResponse, column, path=["response"])

@@ -805,9 +805,9 @@ class TestViews:
     def test_method_download_csv_with_all_params(self, client: Morta) -> None:
         view = client.table.views.download_csv(
             view_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            filter="filter",
+            filter=["string"],
             process_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            sort="sort",
+            sort=["string"],
         )
         assert_matches_type(str, view, path=["response"])
 
@@ -1156,7 +1156,7 @@ class TestViews:
             view_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             avg=["string"],
             count=["string"],
-            filter="filter",
+            filter=["string"],
             max=["string"],
             min=["string"],
             process_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -1220,12 +1220,12 @@ class TestViews:
         )
         view = client.table.views.stream_rows(
             view_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            filter="filter",
+            filter=["string"],
             format="rows",
             page=1,
             process_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             size=1,
-            sort="sort",
+            sort=["string"],
         )
         assert view.is_closed
         assert view.json() == {"foo": "bar"}
@@ -2140,9 +2140,9 @@ class TestAsyncViews:
     async def test_method_download_csv_with_all_params(self, async_client: AsyncMorta) -> None:
         view = await async_client.table.views.download_csv(
             view_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            filter="filter",
+            filter=["string"],
             process_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            sort="sort",
+            sort=["string"],
         )
         assert_matches_type(str, view, path=["response"])
 
@@ -2491,7 +2491,7 @@ class TestAsyncViews:
             view_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             avg=["string"],
             count=["string"],
-            filter="filter",
+            filter=["string"],
             max=["string"],
             min=["string"],
             process_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -2555,12 +2555,12 @@ class TestAsyncViews:
         )
         view = await async_client.table.views.stream_rows(
             view_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            filter="filter",
+            filter=["string"],
             format="rows",
             page=1,
             process_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             size=1,
-            sort="sort",
+            sort=["string"],
         )
         assert view.is_closed
         assert await view.json() == {"foo": "bar"}

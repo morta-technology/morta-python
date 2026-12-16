@@ -195,7 +195,7 @@ class TableResource(SyncAPIResource):
         *,
         columns: SequenceNotStr[str] | Omit = omit,
         distinct_columns: SequenceNotStr[str] | Omit = omit,
-        filter: str | Omit = omit,
+        filter: SequenceNotStr[str] | Omit = omit,
         ignore_cached_options: bool | Omit = omit,
         include_total: bool | Omit = omit,
         last_created_at: Union[str, datetime] | Omit = omit,
@@ -203,7 +203,7 @@ class TableResource(SyncAPIResource):
         next_page_token: str | Omit = omit,
         page: int | Omit = omit,
         size: int | Omit = omit,
-        sort: str | Omit = omit,
+        sort: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -477,8 +477,8 @@ class TableResource(SyncAPIResource):
         self,
         table_id: str,
         *,
-        filter: str | Omit = omit,
-        sort: str | Omit = omit,
+        filter: SequenceNotStr[str] | Omit = omit,
+        sort: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -699,7 +699,7 @@ class TableResource(SyncAPIResource):
         *,
         avg: SequenceNotStr[str] | Omit = omit,
         count: SequenceNotStr[str] | Omit = omit,
-        filter: str | Omit = omit,
+        filter: SequenceNotStr[str] | Omit = omit,
         max: SequenceNotStr[str] | Omit = omit,
         min: SequenceNotStr[str] | Omit = omit,
         sum: SequenceNotStr[str] | Omit = omit,
@@ -866,11 +866,11 @@ class TableResource(SyncAPIResource):
         self,
         table_id: str,
         *,
-        filter: str | Omit = omit,
+        filter: SequenceNotStr[str] | Omit = omit,
         format: Literal["rows", "columnar"] | Omit = omit,
         page: int | Omit = omit,
         size: int | Omit = omit,
-        sort: str | Omit = omit,
+        sort: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1095,7 +1095,7 @@ class AsyncTableResource(AsyncAPIResource):
         *,
         columns: SequenceNotStr[str] | Omit = omit,
         distinct_columns: SequenceNotStr[str] | Omit = omit,
-        filter: str | Omit = omit,
+        filter: SequenceNotStr[str] | Omit = omit,
         ignore_cached_options: bool | Omit = omit,
         include_total: bool | Omit = omit,
         last_created_at: Union[str, datetime] | Omit = omit,
@@ -1103,7 +1103,7 @@ class AsyncTableResource(AsyncAPIResource):
         next_page_token: str | Omit = omit,
         page: int | Omit = omit,
         size: int | Omit = omit,
-        sort: str | Omit = omit,
+        sort: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1377,8 +1377,8 @@ class AsyncTableResource(AsyncAPIResource):
         self,
         table_id: str,
         *,
-        filter: str | Omit = omit,
-        sort: str | Omit = omit,
+        filter: SequenceNotStr[str] | Omit = omit,
+        sort: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1599,7 +1599,7 @@ class AsyncTableResource(AsyncAPIResource):
         *,
         avg: SequenceNotStr[str] | Omit = omit,
         count: SequenceNotStr[str] | Omit = omit,
-        filter: str | Omit = omit,
+        filter: SequenceNotStr[str] | Omit = omit,
         max: SequenceNotStr[str] | Omit = omit,
         min: SequenceNotStr[str] | Omit = omit,
         sum: SequenceNotStr[str] | Omit = omit,
@@ -1766,11 +1766,11 @@ class AsyncTableResource(AsyncAPIResource):
         self,
         table_id: str,
         *,
-        filter: str | Omit = omit,
+        filter: SequenceNotStr[str] | Omit = omit,
         format: Literal["rows", "columnar"] | Omit = omit,
         page: int | Omit = omit,
         size: int | Omit = omit,
-        sort: str | Omit = omit,
+        sort: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,

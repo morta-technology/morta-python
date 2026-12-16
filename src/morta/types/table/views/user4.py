@@ -6,10 +6,10 @@ from pydantic import Field as FieldInfo
 
 from ...._models import BaseModel
 
-__all__ = ["User5"]
+__all__ = ["User4"]
 
 
-class User5(BaseModel):
+class User4(BaseModel):
     name: Optional[str] = None
 
     public_id: Optional[str] = FieldInfo(alias="publicId", default=None)

@@ -11,6 +11,8 @@ __all__ = ["HubGetMembersResponse", "Data", "DataUser"]
 
 
 class DataUser(BaseModel):
+    can_be_previewed: Optional[bool] = FieldInfo(alias="canBePreviewed", default=None)
+
     email: Optional[str] = None
 
     firebase_user_id: Optional[str] = FieldInfo(alias="firebaseUserId", default=None)

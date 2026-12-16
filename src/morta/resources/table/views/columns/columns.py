@@ -329,7 +329,7 @@ class ColumnsResource(SyncAPIResource):
         column_id: str,
         *,
         view_id: str,
-        filter: str | Omit = omit,
+        filter: SequenceNotStr[str] | Omit = omit,
         group_columns: SequenceNotStr[str] | Omit = omit,
         size: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -751,7 +751,7 @@ class AsyncColumnsResource(AsyncAPIResource):
         column_id: str,
         *,
         view_id: str,
-        filter: str | Omit = omit,
+        filter: SequenceNotStr[str] | Omit = omit,
         group_columns: SequenceNotStr[str] | Omit = omit,
         size: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.

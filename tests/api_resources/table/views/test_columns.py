@@ -329,7 +329,7 @@ class TestColumns:
         column = client.table.views.columns.distinct(
             column_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             view_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            filter="filter",
+            filter=["string"],
             group_columns=["string"],
             size=1,
         )
@@ -799,7 +799,7 @@ class TestAsyncColumns:
         column = await async_client.table.views.columns.distinct(
             column_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             view_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            filter="filter",
+            filter=["string"],
             group_columns=["string"],
             size=1,
         )

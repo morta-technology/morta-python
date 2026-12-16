@@ -4,13 +4,14 @@ from __future__ import annotations
 
 from typing_extensions import Literal, Annotated, TypedDict
 
+from ..._types import SequenceNotStr
 from ..._utils import PropertyInfo
 
 __all__ = ["ViewStreamRowsParams"]
 
 
 class ViewStreamRowsParams(TypedDict, total=False):
-    filter: str
+    filter: SequenceNotStr[str]
     """Filters to apply to the streaming data."""
 
     format: Literal["rows", "columnar"]
@@ -30,5 +31,5 @@ class ViewStreamRowsParams(TypedDict, total=False):
     size: int
     """Number of items per page for pagination"""
 
-    sort: str
+    sort: SequenceNotStr[str]
     """Sorting parameters for the streaming data."""

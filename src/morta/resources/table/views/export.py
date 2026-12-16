@@ -112,12 +112,12 @@ class ExportResource(SyncAPIResource):
         self,
         view_id: str,
         *,
-        colour: str | Omit = omit,
-        filter: str | Omit = omit,
+        colour: SequenceNotStr[str] | Omit = omit,
+        filter: SequenceNotStr[str] | Omit = omit,
         format: Literal["csv", "xlsx"] | Omit = omit,
-        hidden: str | Omit = omit,
+        hidden: SequenceNotStr[str] | Omit = omit,
         process_id: str | Omit = omit,
-        sort: str | Omit = omit,
+        sort: SequenceNotStr[str] | Omit = omit,
         timezone: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -276,12 +276,12 @@ class AsyncExportResource(AsyncAPIResource):
         self,
         view_id: str,
         *,
-        colour: str | Omit = omit,
-        filter: str | Omit = omit,
+        colour: SequenceNotStr[str] | Omit = omit,
+        filter: SequenceNotStr[str] | Omit = omit,
         format: Literal["csv", "xlsx"] | Omit = omit,
-        hidden: str | Omit = omit,
+        hidden: SequenceNotStr[str] | Omit = omit,
         process_id: str | Omit = omit,
-        sort: str | Omit = omit,
+        sort: SequenceNotStr[str] | Omit = omit,
         timezone: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.

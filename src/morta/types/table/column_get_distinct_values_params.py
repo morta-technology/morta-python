@@ -13,7 +13,7 @@ __all__ = ["ColumnGetDistinctValuesParams"]
 class ColumnGetDistinctValuesParams(TypedDict, total=False):
     table_id: Required[str]
 
-    filter: str
+    filter: SequenceNotStr[str]
     """Filter criteria for the distinct values"""
 
     group_columns: Annotated[SequenceNotStr[str], PropertyInfo(alias="groupColumns")]

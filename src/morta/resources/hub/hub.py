@@ -18,6 +18,7 @@ from .invite import (
 from ...types import (
     hub_create_params,
     hub_update_params,
+    hub_preview_params,
     hub_duplicate_params,
     hub_get_resources_params,
     hub_upload_template_params,
@@ -85,6 +86,7 @@ from ..._base_client import make_request_options
 from ...types.hub_create_response import HubCreateResponse
 from ...types.hub_delete_response import HubDeleteResponse
 from ...types.hub_update_response import HubUpdateResponse
+from ...types.hub_preview_response import HubPreviewResponse
 from ...types.hub_restore_response import HubRestoreResponse
 from ...types.hub_get_tags_response import HubGetTagsResponse
 from ...types.hub_retrieve_response import HubRetrieveResponse
@@ -1013,6 +1015,43 @@ class HubResource(SyncAPIResource):
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
             cast_to=HubPermanentlyDeleteResponse,
+        )
+
+    def preview(
+        self,
+        hub_id: str,
+        *,
+        user_id: str,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> HubPreviewResponse:
+        """
+        Get a token that shows the hub as one of its members sees it, for an hour.
+        Requests made with it, as `Authorization: BearerPreview <token>`, have the
+        member's access to this hub only, and change nothing.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not hub_id:
+            raise ValueError(f"Expected a non-empty value for `hub_id` but received {hub_id!r}")
+        return self._post(
+            path_template("/v1/hub/{hub_id}/preview", hub_id=hub_id),
+            body=maybe_transform({"user_id": user_id}, hub_preview_params.HubPreviewParams),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=HubPreviewResponse,
         )
 
     def remove_user(
@@ -2246,6 +2285,43 @@ class AsyncHubResource(AsyncAPIResource):
             cast_to=HubPermanentlyDeleteResponse,
         )
 
+    async def preview(
+        self,
+        hub_id: str,
+        *,
+        user_id: str,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> HubPreviewResponse:
+        """
+        Get a token that shows the hub as one of its members sees it, for an hour.
+        Requests made with it, as `Authorization: BearerPreview <token>`, have the
+        member's access to this hub only, and change nothing.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not hub_id:
+            raise ValueError(f"Expected a non-empty value for `hub_id` but received {hub_id!r}")
+        return await self._post(
+            path_template("/v1/hub/{hub_id}/preview", hub_id=hub_id),
+            body=await async_maybe_transform({"user_id": user_id}, hub_preview_params.HubPreviewParams),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=HubPreviewResponse,
+        )
+
     async def remove_user(
         self,
         firebase_id: str,
@@ -2645,6 +2721,9 @@ class HubResourceWithRawResponse:
         self.permanently_delete = to_raw_response_wrapper(
             hub.permanently_delete,
         )
+        self.preview = to_raw_response_wrapper(
+            hub.preview,
+        )
         self.remove_user = to_raw_response_wrapper(
             hub.remove_user,
         )
@@ -2760,6 +2839,9 @@ class AsyncHubResourceWithRawResponse:
         )
         self.permanently_delete = async_to_raw_response_wrapper(
             hub.permanently_delete,
+        )
+        self.preview = async_to_raw_response_wrapper(
+            hub.preview,
         )
         self.remove_user = async_to_raw_response_wrapper(
             hub.remove_user,
@@ -2877,6 +2959,9 @@ class HubResourceWithStreamingResponse:
         self.permanently_delete = to_streamed_response_wrapper(
             hub.permanently_delete,
         )
+        self.preview = to_streamed_response_wrapper(
+            hub.preview,
+        )
         self.remove_user = to_streamed_response_wrapper(
             hub.remove_user,
         )
@@ -2992,6 +3077,9 @@ class AsyncHubResourceWithStreamingResponse:
         )
         self.permanently_delete = async_to_streamed_response_wrapper(
             hub.permanently_delete,
+        )
+        self.preview = async_to_streamed_response_wrapper(
+            hub.preview,
         )
         self.remove_user = async_to_streamed_response_wrapper(
             hub.remove_user,

@@ -138,6 +138,7 @@ from morta.types import (
     SidebarResource,
     SimpleHub,
     SiteSchemaWithOrg,
+    StartPreview,
     UserHub,
     HubCreateResponse,
     HubRetrieveResponse,
@@ -160,6 +161,7 @@ from morta.types import (
     HubGetVariablesResponse,
     HubInviteMultipleUsersResponse,
     HubPermanentlyDeleteResponse,
+    HubPreviewResponse,
     HubRemoveUserResponse,
     HubRestoreResponse,
     HubSearchResourcesResponse,
@@ -192,6 +194,7 @@ Methods:
 - <code title="get /v1/hub/{hub_id}/variables">client.hub.<a href="./src/morta/resources/hub/hub.py">get_variables</a>(hub_id) -> <a href="./src/morta/types/hub_get_variables_response.py">HubGetVariablesResponse</a></code>
 - <code title="post /v1/hub/{hub_id}/invite-multiple">client.hub.<a href="./src/morta/resources/hub/hub.py">invite_multiple_users</a>(hub_id, \*\*<a href="src/morta/types/hub_invite_multiple_users_params.py">params</a>) -> <a href="./src/morta/types/hub_invite_multiple_users_response.py">HubInviteMultipleUsersResponse</a></code>
 - <code title="delete /v1/hub/{hub_id}/permanent">client.hub.<a href="./src/morta/resources/hub/hub.py">permanently_delete</a>(hub_id) -> <a href="./src/morta/types/hub_permanently_delete_response.py">HubPermanentlyDeleteResponse</a></code>
+- <code title="post /v1/hub/{hub_id}/preview">client.hub.<a href="./src/morta/resources/hub/hub.py">preview</a>(hub_id, \*\*<a href="src/morta/types/hub_preview_params.py">params</a>) -> <a href="./src/morta/types/hub_preview_response.py">HubPreviewResponse</a></code>
 - <code title="delete /v1/hub/{hub_id}/remove-user/{firebase_id}">client.hub.<a href="./src/morta/resources/hub/hub.py">remove_user</a>(firebase_id, \*, hub_id) -> <a href="./src/morta/types/hub_remove_user_response.py">HubRemoveUserResponse</a></code>
 - <code title="put /v1/hub/{hub_id}/restore">client.hub.<a href="./src/morta/resources/hub/hub.py">restore</a>(hub_id) -> <a href="./src/morta/types/hub_restore_response.py">HubRestoreResponse</a></code>
 - <code title="get /v1/hub/{hub_id}/limited-api-keys">client.hub.<a href="./src/morta/resources/hub/hub.py">retrieve_limited_api_keys</a>(hub_id) -> None</code>
@@ -568,7 +571,7 @@ Types:
 from morta.types.table.views import (
     CustomViewVersion,
     CustomViewVersionWithHTML,
-    User5,
+    User4,
     VersionCreateResponse,
     VersionRetrieveResponse,
     VersionUpdateResponse,
@@ -816,6 +819,27 @@ Methods:
 
 - <code title="get /v1/integrations/{provider}/api-key-fields/{field_key}/options">client.integrations.api_key_fields.<a href="./src/morta/resources/integrations/api_key_fields.py">retrieve_options</a>(field_key, \*, provider, \*\*<a href="src/morta/types/integrations/api_key_field_retrieve_options_params.py">params</a>) -> None</code>
 
+## Files
+
+Types:
+
+```python
+from morta.types.integrations import (
+    IntegrationFile,
+    FileRetrieveResponse,
+    FileListResponse,
+    FileRetrieveSearchResponse,
+)
+```
+
+Methods:
+
+- <code title="get /v1/integrations/files/{ref}">client.integrations.files.<a href="./src/morta/resources/integrations/files.py">retrieve</a>(ref) -> <a href="./src/morta/types/integrations/file_retrieve_response.py">FileRetrieveResponse</a></code>
+- <code title="get /v1/integrations/files">client.integrations.files.<a href="./src/morta/resources/integrations/files.py">list</a>(\*\*<a href="src/morta/types/integrations/file_list_params.py">params</a>) -> <a href="./src/morta/types/integrations/file_list_response.py">FileListResponse</a></code>
+- <code title="get /v1/integrations/files/{ref}/download">client.integrations.files.<a href="./src/morta/resources/integrations/files.py">retrieve_download</a>(ref, \*\*<a href="src/morta/types/integrations/file_retrieve_download_params.py">params</a>) -> BinaryAPIResponse</code>
+- <code title="get /v1/integrations/files/search">client.integrations.files.<a href="./src/morta/resources/integrations/files.py">retrieve_search</a>(\*\*<a href="src/morta/types/integrations/file_retrieve_search_params.py">params</a>) -> <a href="./src/morta/types/integrations/file_retrieve_search_response.py">FileRetrieveSearchResponse</a></code>
+- <code title="post /v1/integrations/files/{ref}/spreadsheet-preview">client.integrations.files.<a href="./src/morta/resources/integrations/files.py">spreadsheet_preview</a>(ref, \*\*<a href="src/morta/types/integrations/file_spreadsheet_preview_params.py">params</a>) -> None</code>
+
 # AI
 
 ## Chat
@@ -851,6 +875,7 @@ Types:
 from morta.types import (
     CreateOrganisationUser,
     Organisation,
+    OrganisationPreviewResponse,
     OrganisationRetrieveHubsResponse,
     OrganisationRetrieveSitesResponse,
 )
@@ -860,6 +885,7 @@ Methods:
 
 - <code title="get /v1/organisation/{organisation_public_id}">client.organisation.<a href="./src/morta/resources/organisation/organisation.py">retrieve</a>(organisation_public_id) -> <a href="./src/morta/types/organisation/organisation.py">Organisation</a></code>
 - <code title="put /v1/organisation/{organisation_public_id}">client.organisation.<a href="./src/morta/resources/organisation/organisation.py">update</a>(organisation_public_id, \*\*<a href="src/morta/types/organisation_update_params.py">params</a>) -> <a href="./src/morta/types/organisation/organisation.py">Organisation</a></code>
+- <code title="post /v1/organisation/{organisation_public_id}/preview">client.organisation.<a href="./src/morta/resources/organisation/organisation.py">preview</a>(organisation_public_id, \*\*<a href="src/morta/types/organisation_preview_params.py">params</a>) -> <a href="./src/morta/types/organisation_preview_response.py">OrganisationPreviewResponse</a></code>
 - <code title="get /v1/organisation/{organisation_public_id}/hubs">client.organisation.<a href="./src/morta/resources/organisation/organisation.py">retrieve_hubs</a>(organisation_public_id) -> <a href="./src/morta/types/organisation_retrieve_hubs_response.py">OrganisationRetrieveHubsResponse</a></code>
 - <code title="get /v1/organisation/{organisation_public_id}/sites">client.organisation.<a href="./src/morta/resources/organisation/organisation.py">retrieve_sites</a>(organisation_public_id) -> <a href="./src/morta/types/organisation_retrieve_sites_response.py">OrganisationRetrieveSitesResponse</a></code>
 

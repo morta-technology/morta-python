@@ -209,7 +209,7 @@ class TestTable:
             table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             columns=["string"],
             distinct_columns=["string"],
-            filter="filter",
+            filter=["string"],
             ignore_cached_options=True,
             include_total=True,
             last_created_at=parse_datetime("2019-12-27T18:11:19.117Z"),
@@ -217,7 +217,7 @@ class TestTable:
             next_page_token="nextPageToken",
             page=1,
             size=1,
-            sort="sort",
+            sort=["string"],
         )
         assert_matches_type(TableRetrieveResponse, table, path=["response"])
 
@@ -542,8 +542,8 @@ class TestTable:
     def test_method_download_csv_with_all_params(self, client: Morta) -> None:
         table = client.table.download_csv(
             table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            filter="filter",
-            sort="sort",
+            filter=["string"],
+            sort=["string"],
         )
         assert_matches_type(str, table, path=["response"])
 
@@ -810,7 +810,7 @@ class TestTable:
             table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             avg=["string"],
             count=["string"],
-            filter="filter",
+            filter=["string"],
             max=["string"],
             min=["string"],
             sum=["string"],
@@ -999,11 +999,11 @@ class TestTable:
         )
         table = client.table.stream_rows(
             table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            filter="filter",
+            filter=["string"],
             format="rows",
             page=1,
             size=1,
-            sort="sort",
+            sort=["string"],
         )
         assert table.is_closed
         assert table.json() == {"foo": "bar"}
@@ -1361,7 +1361,7 @@ class TestAsyncTable:
             table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             columns=["string"],
             distinct_columns=["string"],
-            filter="filter",
+            filter=["string"],
             ignore_cached_options=True,
             include_total=True,
             last_created_at=parse_datetime("2019-12-27T18:11:19.117Z"),
@@ -1369,7 +1369,7 @@ class TestAsyncTable:
             next_page_token="nextPageToken",
             page=1,
             size=1,
-            sort="sort",
+            sort=["string"],
         )
         assert_matches_type(TableRetrieveResponse, table, path=["response"])
 
@@ -1694,8 +1694,8 @@ class TestAsyncTable:
     async def test_method_download_csv_with_all_params(self, async_client: AsyncMorta) -> None:
         table = await async_client.table.download_csv(
             table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            filter="filter",
-            sort="sort",
+            filter=["string"],
+            sort=["string"],
         )
         assert_matches_type(str, table, path=["response"])
 
@@ -1962,7 +1962,7 @@ class TestAsyncTable:
             table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             avg=["string"],
             count=["string"],
-            filter="filter",
+            filter=["string"],
             max=["string"],
             min=["string"],
             sum=["string"],
@@ -2151,11 +2151,11 @@ class TestAsyncTable:
         )
         table = await async_client.table.stream_rows(
             table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            filter="filter",
+            filter=["string"],
             format="rows",
             page=1,
             size=1,
-            sort="sort",
+            sort=["string"],
         )
         assert table.is_closed
         assert await table.json() == {"foo": "bar"}

@@ -19,7 +19,7 @@ class RowGetRowsParams(TypedDict, total=False):
     distinct_columns: Annotated[SequenceNotStr[str], PropertyInfo(alias="distinctColumns")]
     """Columns to apply distinct filtering"""
 
-    filter: str
+    filter: SequenceNotStr[str]
     """Filter criteria for the table rows"""
 
     include_total: Annotated[bool, PropertyInfo(alias="includeTotal")]
@@ -47,5 +47,5 @@ class RowGetRowsParams(TypedDict, total=False):
     size: int
     """Number of items per page for pagination"""
 
-    sort: str
+    sort: SequenceNotStr[str]
     """Sorting criteria for the table rows"""

@@ -30,7 +30,7 @@ from .teams import (
     TeamsResourceWithStreamingResponse,
     AsyncTeamsResourceWithStreamingResponse,
 )
-from ...types import organisation_update_params
+from ...types import organisation_update_params, organisation_preview_params
 from .api_key import (
     APIKeyResource,
     AsyncAPIKeyResource,
@@ -51,6 +51,7 @@ from ..._response import (
 )
 from ..._base_client import make_request_options
 from ...types.organisation.organisation import Organisation
+from ...types.organisation_preview_response import OrganisationPreviewResponse
 from ...types.create_organisation_user_param import CreateOrganisationUserParam
 from ...types.organisation_retrieve_hubs_response import OrganisationRetrieveHubsResponse
 from ...types.organisation_retrieve_sites_response import OrganisationRetrieveSitesResponse
@@ -187,6 +188,48 @@ class OrganisationResource(SyncAPIResource):
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
             cast_to=Organisation,
+        )
+
+    def preview(
+        self,
+        organisation_public_id: str,
+        *,
+        user_id: str,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> OrganisationPreviewResponse:
+        """
+        Get a token that shows Morta as a member of the organisation sees it, for an
+        hour. Requests made with it, as `Authorization: BearerPreview <token>`, have the
+        member's access to the hubs in the organisation's sites only, and change
+        nothing.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not organisation_public_id:
+            raise ValueError(
+                f"Expected a non-empty value for `organisation_public_id` but received {organisation_public_id!r}"
+            )
+        return self._post(
+            path_template(
+                "/v1/organisation/{organisation_public_id}/preview", organisation_public_id=organisation_public_id
+            ),
+            body=maybe_transform({"user_id": user_id}, organisation_preview_params.OrganisationPreviewParams),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=OrganisationPreviewResponse,
         )
 
     def retrieve_hubs(
@@ -395,6 +438,50 @@ class AsyncOrganisationResource(AsyncAPIResource):
             cast_to=Organisation,
         )
 
+    async def preview(
+        self,
+        organisation_public_id: str,
+        *,
+        user_id: str,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> OrganisationPreviewResponse:
+        """
+        Get a token that shows Morta as a member of the organisation sees it, for an
+        hour. Requests made with it, as `Authorization: BearerPreview <token>`, have the
+        member's access to the hubs in the organisation's sites only, and change
+        nothing.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not organisation_public_id:
+            raise ValueError(
+                f"Expected a non-empty value for `organisation_public_id` but received {organisation_public_id!r}"
+            )
+        return await self._post(
+            path_template(
+                "/v1/organisation/{organisation_public_id}/preview", organisation_public_id=organisation_public_id
+            ),
+            body=await async_maybe_transform(
+                {"user_id": user_id}, organisation_preview_params.OrganisationPreviewParams
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=OrganisationPreviewResponse,
+        )
+
     async def retrieve_hubs(
         self,
         organisation_public_id: str,
@@ -480,6 +567,9 @@ class OrganisationResourceWithRawResponse:
         self.update = to_raw_response_wrapper(
             organisation.update,
         )
+        self.preview = to_raw_response_wrapper(
+            organisation.preview,
+        )
         self.retrieve_hubs = to_raw_response_wrapper(
             organisation.retrieve_hubs,
         )
@@ -513,6 +603,9 @@ class AsyncOrganisationResourceWithRawResponse:
         )
         self.update = async_to_raw_response_wrapper(
             organisation.update,
+        )
+        self.preview = async_to_raw_response_wrapper(
+            organisation.preview,
         )
         self.retrieve_hubs = async_to_raw_response_wrapper(
             organisation.retrieve_hubs,
@@ -548,6 +641,9 @@ class OrganisationResourceWithStreamingResponse:
         self.update = to_streamed_response_wrapper(
             organisation.update,
         )
+        self.preview = to_streamed_response_wrapper(
+            organisation.preview,
+        )
         self.retrieve_hubs = to_streamed_response_wrapper(
             organisation.retrieve_hubs,
         )
@@ -581,6 +677,9 @@ class AsyncOrganisationResourceWithStreamingResponse:
         )
         self.update = async_to_streamed_response_wrapper(
             organisation.update,
+        )
+        self.preview = async_to_streamed_response_wrapper(
+            organisation.preview,
         )
         self.retrieve_hubs = async_to_streamed_response_wrapper(
             organisation.retrieve_hubs,

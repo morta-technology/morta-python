@@ -19,7 +19,7 @@ class TableRetrieveParams(TypedDict, total=False):
     distinct_columns: Annotated[SequenceNotStr[str], PropertyInfo(alias="distinctColumns")]
     """Columns to apply distinct filtering"""
 
-    filter: str
+    filter: SequenceNotStr[str]
     """Filter criteria for the table rows"""
 
     ignore_cached_options: Annotated[bool, PropertyInfo(alias="ignoreCachedOptions")]
@@ -46,5 +46,5 @@ class TableRetrieveParams(TypedDict, total=False):
     size: int
     """Number of items per page for pagination"""
 
-    sort: str
+    sort: SequenceNotStr[str]
     """Sorting criteria for the table rows"""
