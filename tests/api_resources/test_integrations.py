@@ -29,6 +29,58 @@ class TestIntegrations:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
+    def test_method_update(self, client: Morta) -> None:
+        integration = client.integrations.update(
+            subscription_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            provider="provider",
+        )
+        assert integration is None
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_update(self, client: Morta) -> None:
+        response = client.integrations.with_raw_response.update(
+            subscription_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            provider="provider",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        integration = response.parse()
+        assert integration is None
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_update(self, client: Morta) -> None:
+        with client.integrations.with_streaming_response.update(
+            subscription_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            provider="provider",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            integration = response.parse()
+            assert integration is None
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_update(self, client: Morta) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `provider` but received ''"):
+            client.integrations.with_raw_response.update(
+                subscription_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                provider="",
+            )
+
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `subscription_id` but received ''"):
+            client.integrations.with_raw_response.update(
+                subscription_id="",
+                provider="provider",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
     def test_method_create_passthrough(self, client: Morta) -> None:
         integration = client.integrations.create_passthrough(
             method="GET",
@@ -212,6 +264,58 @@ class TestAsyncIntegrations:
     parametrize = pytest.mark.parametrize(
         "async_client", [False, True, {"http_client": "aiohttp"}], indirect=True, ids=["loose", "strict", "aiohttp"]
     )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_update(self, async_client: AsyncMorta) -> None:
+        integration = await async_client.integrations.update(
+            subscription_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            provider="provider",
+        )
+        assert integration is None
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_update(self, async_client: AsyncMorta) -> None:
+        response = await async_client.integrations.with_raw_response.update(
+            subscription_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            provider="provider",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        integration = await response.parse()
+        assert integration is None
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_update(self, async_client: AsyncMorta) -> None:
+        async with async_client.integrations.with_streaming_response.update(
+            subscription_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            provider="provider",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            integration = await response.parse()
+            assert integration is None
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_update(self, async_client: AsyncMorta) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `provider` but received ''"):
+            await async_client.integrations.with_raw_response.update(
+                subscription_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                provider="",
+            )
+
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `subscription_id` but received ''"):
+            await async_client.integrations.with_raw_response.update(
+                subscription_id="",
+                provider="provider",
+            )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize

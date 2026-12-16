@@ -72,6 +72,7 @@ class SyncResource(SyncAPIResource):
             "reviews",
             "members",
             "models",
+            "clashes",
             "tasks",
             "forms_headers",
             "forms_fields",
@@ -95,6 +96,7 @@ class SyncResource(SyncAPIResource):
             "field_areas",
             "form_messages",
             "file_rows",
+            "documents_live",
         ],
         context: BaseRequestContextParam | Omit = omit,
         sync_all_hubs: bool | Omit = omit,
@@ -273,6 +275,7 @@ class SyncResource(SyncAPIResource):
             "reviews",
             "members",
             "models",
+            "clashes",
             "tasks",
             "forms_headers",
             "forms_fields",
@@ -296,6 +299,7 @@ class SyncResource(SyncAPIResource):
             "field_areas",
             "form_messages",
             "file_rows",
+            "documents_live",
         ]
         | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -384,6 +388,7 @@ class AsyncSyncResource(AsyncAPIResource):
             "reviews",
             "members",
             "models",
+            "clashes",
             "tasks",
             "forms_headers",
             "forms_fields",
@@ -407,6 +412,7 @@ class AsyncSyncResource(AsyncAPIResource):
             "field_areas",
             "form_messages",
             "file_rows",
+            "documents_live",
         ],
         context: BaseRequestContextParam | Omit = omit,
         sync_all_hubs: bool | Omit = omit,
@@ -585,6 +591,7 @@ class AsyncSyncResource(AsyncAPIResource):
             "reviews",
             "members",
             "models",
+            "clashes",
             "tasks",
             "forms_headers",
             "forms_fields",
@@ -608,6 +615,7 @@ class AsyncSyncResource(AsyncAPIResource):
             "field_areas",
             "form_messages",
             "file_rows",
+            "documents_live",
         ]
         | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.

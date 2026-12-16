@@ -92,6 +92,54 @@ class IntegrationsResource(SyncAPIResource):
         """
         return IntegrationsResourceWithStreamingResponse(self)
 
+    def update(
+        self,
+        subscription_id: str,
+        *,
+        provider: str,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> None:
+        """The address a provider (e.g.
+
+        Egnyte) calls when something changes in data that a
+        webhook-driven sync covers. Each subscribed table has its own address. There is
+        no session: the callback carries the subscription's secret (as a signature of
+        the body, or a header, as the provider does it), which is checked here. A
+        verified event is queued and applied to the table in the background. A callback
+        for a subscription that has ended is acknowledged and dropped, so the provider
+        doesn't keep retrying it.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not provider:
+            raise ValueError(f"Expected a non-empty value for `provider` but received {provider!r}")
+        if not subscription_id:
+            raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
+        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
+        return self._post(
+            path_template(
+                "/v1/integrations/{provider}/events/{subscription_id}",
+                provider=provider,
+                subscription_id=subscription_id,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=NoneType,
+        )
+
     def create_passthrough(
         self,
         *,
@@ -295,6 +343,54 @@ class AsyncIntegrationsResource(AsyncAPIResource):
         """
         return AsyncIntegrationsResourceWithStreamingResponse(self)
 
+    async def update(
+        self,
+        subscription_id: str,
+        *,
+        provider: str,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> None:
+        """The address a provider (e.g.
+
+        Egnyte) calls when something changes in data that a
+        webhook-driven sync covers. Each subscribed table has its own address. There is
+        no session: the callback carries the subscription's secret (as a signature of
+        the body, or a header, as the provider does it), which is checked here. A
+        verified event is queued and applied to the table in the background. A callback
+        for a subscription that has ended is acknowledged and dropped, so the provider
+        doesn't keep retrying it.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not provider:
+            raise ValueError(f"Expected a non-empty value for `provider` but received {provider!r}")
+        if not subscription_id:
+            raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
+        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
+        return await self._post(
+            path_template(
+                "/v1/integrations/{provider}/events/{subscription_id}",
+                provider=provider,
+                subscription_id=subscription_id,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=NoneType,
+        )
+
     async def create_passthrough(
         self,
         *,
@@ -470,6 +566,9 @@ class IntegrationsResourceWithRawResponse:
     def __init__(self, integrations: IntegrationsResource) -> None:
         self._integrations = integrations
 
+        self.update = to_raw_response_wrapper(
+            integrations.update,
+        )
         self.create_passthrough = to_raw_response_wrapper(
             integrations.create_passthrough,
         )
@@ -498,6 +597,9 @@ class AsyncIntegrationsResourceWithRawResponse:
     def __init__(self, integrations: AsyncIntegrationsResource) -> None:
         self._integrations = integrations
 
+        self.update = async_to_raw_response_wrapper(
+            integrations.update,
+        )
         self.create_passthrough = async_to_raw_response_wrapper(
             integrations.create_passthrough,
         )
@@ -526,6 +628,9 @@ class IntegrationsResourceWithStreamingResponse:
     def __init__(self, integrations: IntegrationsResource) -> None:
         self._integrations = integrations
 
+        self.update = to_streamed_response_wrapper(
+            integrations.update,
+        )
         self.create_passthrough = to_streamed_response_wrapper(
             integrations.create_passthrough,
         )
@@ -554,6 +659,9 @@ class AsyncIntegrationsResourceWithStreamingResponse:
     def __init__(self, integrations: AsyncIntegrationsResource) -> None:
         self._integrations = integrations
 
+        self.update = async_to_streamed_response_wrapper(
+            integrations.update,
+        )
         self.create_passthrough = async_to_streamed_response_wrapper(
             integrations.create_passthrough,
         )

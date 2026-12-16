@@ -803,6 +803,7 @@ from morta.types import PassthroughAPICall, IntegrationCreatePassthroughResponse
 
 Methods:
 
+- <code title="post /v1/integrations/{provider}/events/{subscription_id}">client.integrations.<a href="./src/morta/resources/integrations/integrations.py">update</a>(subscription_id, \*, provider) -> None</code>
 - <code title="post /v1/integrations/passthrough">client.integrations.<a href="./src/morta/resources/integrations/integrations.py">create_passthrough</a>(\*\*<a href="src/morta/types/integration_create_passthrough_params.py">params</a>) -> <a href="./src/morta/types/integration_create_passthrough_response.py">IntegrationCreatePassthroughResponse</a></code>
 - <code title="post /v1/integrations/passthrough-download">client.integrations.<a href="./src/morta/resources/integrations/integrations.py">create_passthrough_download</a>(\*\*<a href="src/morta/types/integration_create_passthrough_download_params.py">params</a>) -> BinaryAPIResponse</code>
 - <code title="post /v1/integrations/{integration_name}/save-api-key">client.integrations.<a href="./src/morta/resources/integrations/integrations.py">save_api_key</a>(integration_name) -> None</code>

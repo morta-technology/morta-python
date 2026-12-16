@@ -33,6 +33,7 @@ class SyncUpdateParams(TypedDict, total=False):
             "reviews",
             "members",
             "models",
+            "clashes",
             "tasks",
             "forms_headers",
             "forms_fields",
@@ -56,6 +57,7 @@ class SyncUpdateParams(TypedDict, total=False):
             "field_areas",
             "form_messages",
             "file_rows",
+            "documents_live",
         ]
     ]
 
