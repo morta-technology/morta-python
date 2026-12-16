@@ -41,6 +41,12 @@ class HomeHub(BaseModel):
 
     public_id: Optional[str] = FieldInfo(alias="publicId", default=None)
 
+    role: Optional[str] = None
+    """
+    The user's role in the hub, as GET /hub/{id} gives it; null when the hub's MFA
+    requirement blocks them
+    """
+
     site: Optional[Site] = None
 
     word_table_style: Optional[str] = FieldInfo(alias="wordTableStyle", default=None)

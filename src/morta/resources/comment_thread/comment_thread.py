@@ -245,8 +245,8 @@ class CommentThreadResource(SyncAPIResource):
         reference ID
 
         Args:
-          reference_type: Type of the reference (process_section, table, or table_view) for which to
-              gather statistics
+          reference_type: Type of the reference (table or table_view) for which to gather statistics;
+              process_section is not supported for statistics and returns a 422
 
           main_reference_id: UUID of the main reference for which to gather statistics
 
@@ -546,8 +546,8 @@ class AsyncCommentThreadResource(AsyncAPIResource):
         reference ID
 
         Args:
-          reference_type: Type of the reference (process_section, table, or table_view) for which to
-              gather statistics
+          reference_type: Type of the reference (table or table_view) for which to gather statistics;
+              process_section is not supported for statistics and returns a 422
 
           main_reference_id: UUID of the main reference for which to gather statistics
 
