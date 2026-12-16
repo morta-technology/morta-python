@@ -105,6 +105,7 @@ class Table(BaseModel):
             "reviews",
             "members",
             "models",
+            "clashes",
             "tasks",
             "forms_headers",
             "forms_fields",
@@ -128,6 +129,7 @@ class Table(BaseModel):
             "field_areas",
             "form_messages",
             "file_rows",
+            "documents_live",
         ]
     ] = FieldInfo(alias="syncType", default=None)
 

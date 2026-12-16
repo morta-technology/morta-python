@@ -1,6 +1,6 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
-from typing import Optional
+from typing import List, Optional
 from datetime import datetime
 from typing_extensions import Literal
 
@@ -36,6 +36,9 @@ class Data(BaseModel):
     sync_fields: Optional[object] = FieldInfo(alias="syncFields", default=None)
 
     sync_hourly_frequency: Optional[int] = FieldInfo(alias="syncHourlyFrequency", default=None)
+
+    sync_notices: Optional[List[str]] = FieldInfo(alias="syncNotices", default=None)
+    """What the table's last successful sync left out, and what to do about it."""
 
     sync_provider: Optional[
         Literal[
@@ -74,6 +77,7 @@ class Data(BaseModel):
             "reviews",
             "members",
             "models",
+            "clashes",
             "tasks",
             "forms_headers",
             "forms_fields",
@@ -97,6 +101,7 @@ class Data(BaseModel):
             "field_areas",
             "form_messages",
             "file_rows",
+            "documents_live",
         ]
     ] = FieldInfo(alias="syncType", default=None)
 

@@ -189,8 +189,8 @@ class InviteResource(SyncAPIResource):
         """Resend an invitation to a user for a hub.
 
         This is applicable for both new users
-        and existing users who have previously been invited. Requires owner or admin
-        permissions.
+        and existing users who have previously been invited. Requires the Owner or
+        Builder role in the hub, and the invite must belong to the hub.
 
         Args:
           extra_headers: Send extra headers
@@ -377,8 +377,8 @@ class AsyncInviteResource(AsyncAPIResource):
         """Resend an invitation to a user for a hub.
 
         This is applicable for both new users
-        and existing users who have previously been invited. Requires owner or admin
-        permissions.
+        and existing users who have previously been invited. Requires the Owner or
+        Builder role in the hub, and the invite must belong to the hub.
 
         Args:
           extra_headers: Send extra headers

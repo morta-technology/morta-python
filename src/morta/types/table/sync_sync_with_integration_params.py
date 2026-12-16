@@ -38,6 +38,7 @@ class SyncSyncWithIntegrationParams(TypedDict, total=False):
         "reviews",
         "members",
         "models",
+        "clashes",
         "tasks",
         "forms_headers",
         "forms_fields",
@@ -61,4 +62,5 @@ class SyncSyncWithIntegrationParams(TypedDict, total=False):
         "field_areas",
         "form_messages",
         "file_rows",
+        "documents_live",
     ]
