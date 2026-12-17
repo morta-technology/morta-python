@@ -83,6 +83,7 @@ class Table(BaseModel):
             "viewpointfieldview",
             "primavera_p6",
             "projectwise",
+            "egnyte",
         ]
     ] = FieldInfo(alias="syncProvider", default=None)
 

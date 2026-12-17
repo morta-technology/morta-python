@@ -32,6 +32,7 @@ class IntegrationCreatePassthroughDownloadParams(TypedDict, total=False):
                 "viewpointfieldview",
                 "primavera_p6",
                 "projectwise",
+                "egnyte",
             ],
             PropertyInfo(alias="sourceSystem"),
         ]
