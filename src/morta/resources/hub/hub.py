@@ -205,8 +205,12 @@ class HubResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> HubRetrieveResponse:
-        """
-        Retrieve detailed information about a specific hub identified by its UUID
+        """Retrieve detailed information about a specific hub identified by its UUID.
+
+        Its
+        members (`projectList`) are sent only to the hub's own members, and left out
+        when `excludeMembers` is true: someone who opens a public hub only because it is
+        public doesn't get them.
 
         Args:
           extra_headers: Send extra headers
@@ -1475,8 +1479,12 @@ class AsyncHubResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> HubRetrieveResponse:
-        """
-        Retrieve detailed information about a specific hub identified by its UUID
+        """Retrieve detailed information about a specific hub identified by its UUID.
+
+        Its
+        members (`projectList`) are sent only to the hub's own members, and left out
+        when `excludeMembers` is true: someone who opens a public hub only because it is
+        public doesn't get them.
 
         Args:
           extra_headers: Send extra headers
