@@ -138,7 +138,6 @@ from morta.types import (
     SidebarResource,
     SimpleHub,
     SiteSchemaWithOrg,
-    StartPreview,
     UserHub,
     HubCreateResponse,
     HubRetrieveResponse,
@@ -740,7 +739,7 @@ from morta.types import (
 Methods:
 
 - <code title="post /v1/comment_thread">client.comment_thread.<a href="./src/morta/resources/comment_thread/comment_thread.py">create</a>(\*\*<a href="src/morta/types/comment_thread_create_params.py">params</a>) -> <a href="./src/morta/types/comment_thread_create_response.py">CommentThreadCreateResponse</a></code>
-- <code title="get /v1/comment_thread/{comment_thread_id}">client.comment_thread.<a href="./src/morta/resources/comment_thread/comment_thread.py">retrieve</a>(comment_thread_id) -> <a href="./src/morta/types/comment_thread_retrieve_response.py">CommentThreadRetrieveResponse</a></code>
+- <code title="get /v1/comment_thread/{comment_thread_id}">client.comment_thread.<a href="./src/morta/resources/comment_thread/comment_thread.py">retrieve</a>(comment_thread_id, \*\*<a href="src/morta/types/comment_thread_retrieve_params.py">params</a>) -> <a href="./src/morta/types/comment_thread_retrieve_response.py">CommentThreadRetrieveResponse</a></code>
 - <code title="get /v1/comment_thread">client.comment_thread.<a href="./src/morta/resources/comment_thread/comment_thread.py">list</a>(\*\*<a href="src/morta/types/comment_thread_list_params.py">params</a>) -> <a href="./src/morta/types/comment_thread_list_response.py">CommentThreadListResponse</a></code>
 - <code title="delete /v1/comment_thread/{comment_thread_id}">client.comment_thread.<a href="./src/morta/resources/comment_thread/comment_thread.py">delete</a>(comment_thread_id) -> <a href="./src/morta/types/comment_thread_delete_response.py">CommentThreadDeleteResponse</a></code>
 - <code title="get /v1/comment_thread/stats">client.comment_thread.<a href="./src/morta/resources/comment_thread/comment_thread.py">get_stats</a>(\*\*<a href="src/morta/types/comment_thread_get_stats_params.py">params</a>) -> <a href="./src/morta/types/comment_thread_get_stats_response.py">CommentThreadGetStatsResponse</a></code>

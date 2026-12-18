@@ -12,6 +12,8 @@ __all__ = ["NotificationListResponse", "Metadata", "MetadataInProgress"]
 
 
 class MetadataInProgress(BaseModel):
+    backup_at: Optional[datetime] = FieldInfo(alias="backupAt", default=None)
+
     kind: Optional[str] = None
 
     percent: Optional[int] = None
@@ -35,7 +37,7 @@ class MetadataInProgress(BaseModel):
 
 class Metadata(BaseModel):
     in_progress: Optional[List[MetadataInProgress]] = None
-    """The user's own duplications that are running, oldest first"""
+    """The user's own duplications and CSV backups that are running, oldest first"""
 
     next_page_token: Optional[str] = None
 

@@ -33,6 +33,7 @@ class IntegrationCreatePassthroughParams(TypedDict, total=False):
                 "primavera_p6",
                 "projectwise",
                 "egnyte",
+                "bimcollab",
             ],
             PropertyInfo(alias="sourceSystem"),
         ]

@@ -35,6 +35,12 @@ class HomeHub(BaseModel):
 
     name: Optional[str] = None
 
+    organisation: Optional[object] = None
+    """The organisation the hub belongs to: its own, or its site's (#11835).
+
+    Null for a hub in no organisation
+    """
+
     primary_colour: Optional[str] = FieldInfo(alias="primaryColour", default=None)
 
     public: Optional[bool] = None
