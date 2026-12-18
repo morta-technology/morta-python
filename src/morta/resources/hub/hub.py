@@ -1021,7 +1021,7 @@ class HubResource(SyncAPIResource):
         self,
         hub_id: str,
         *,
-        user_id: str,
+        user_id: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1032,7 +1032,9 @@ class HubResource(SyncAPIResource):
         """
         Get a token that shows the hub as one of its members sees it, for an hour.
         Requests made with it, as `Authorization: BearerPreview <token>`, have the
-        member's access to this hub only, and change nothing.
+        member's access to this hub only, and change nothing. `userId` is optional:
+        leave it out to preview the hub as a signed-out visitor, who sees only what the
+        hub shows the public.
 
         Args:
           extra_headers: Send extra headers
@@ -2289,7 +2291,7 @@ class AsyncHubResource(AsyncAPIResource):
         self,
         hub_id: str,
         *,
-        user_id: str,
+        user_id: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -2300,7 +2302,9 @@ class AsyncHubResource(AsyncAPIResource):
         """
         Get a token that shows the hub as one of its members sees it, for an hour.
         Requests made with it, as `Authorization: BearerPreview <token>`, have the
-        member's access to this hub only, and change nothing.
+        member's access to this hub only, and change nothing. `userId` is optional:
+        leave it out to preview the hub as a signed-out visitor, who sees only what the
+        hub shows the public.
 
         Args:
           extra_headers: Send extra headers

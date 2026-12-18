@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from typing_extensions import Required, Annotated, TypedDict
+from typing import Optional
+from typing_extensions import Annotated, TypedDict
 
 from .._utils import PropertyInfo
 
@@ -10,4 +11,4 @@ __all__ = ["HubPreviewParams"]
 
 
 class HubPreviewParams(TypedDict, total=False):
-    user_id: Required[Annotated[str, PropertyInfo(alias="userId")]]
+    user_id: Annotated[Optional[str], PropertyInfo(alias="userId")]

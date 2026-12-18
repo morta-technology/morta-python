@@ -9,6 +9,7 @@ import httpx
 from ...types import (
     comment_thread_list_params,
     comment_thread_create_params,
+    comment_thread_retrieve_params,
     comment_thread_get_stats_params,
 )
 from .comment import (
@@ -115,6 +116,7 @@ class CommentThreadResource(SyncAPIResource):
         self,
         comment_thread_id: str,
         *,
+        process_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -126,6 +128,10 @@ class CommentThreadResource(SyncAPIResource):
         Retrieve a specific comment thread by its ID
 
         Args:
+          process_id: UUID of the document a table's view is open in. A view filtered by the
+              document's tags or variables shows different rows in each document, and only
+              comments on rows you can see are returned.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -139,7 +145,13 @@ class CommentThreadResource(SyncAPIResource):
         return self._get(
             path_template("/v1/comment_thread/{comment_thread_id}", comment_thread_id=comment_thread_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {"process_id": process_id}, comment_thread_retrieve_params.CommentThreadRetrieveParams
+                ),
             ),
             cast_to=CommentThreadRetrieveResponse,
         )
@@ -150,6 +162,7 @@ class CommentThreadResource(SyncAPIResource):
         reference_id: str,
         reference_type: Literal["process_section", "table", "table_view"],
         main_reference: str | Omit = omit,
+        process_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -167,6 +180,10 @@ class CommentThreadResource(SyncAPIResource):
               the comment threads
 
           main_reference: Optional main reference for additional filtering
+
+          process_id: UUID of the document a table's view is open in. A view filtered by the
+              document's tags or variables shows different rows in each document, and only
+              comments on rows you can see are returned.
 
           extra_headers: Send extra headers
 
@@ -188,6 +205,7 @@ class CommentThreadResource(SyncAPIResource):
                         "reference_id": reference_id,
                         "reference_type": reference_type,
                         "main_reference": main_reference,
+                        "process_id": process_id,
                     },
                     comment_thread_list_params.CommentThreadListParams,
                 ),
@@ -233,6 +251,7 @@ class CommentThreadResource(SyncAPIResource):
         *,
         reference_type: Literal["process_section", "table", "table_view"],
         main_reference_id: str | Omit = omit,
+        process_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -249,6 +268,10 @@ class CommentThreadResource(SyncAPIResource):
               process_section is not supported for statistics and returns a 422
 
           main_reference_id: UUID of the main reference for which to gather statistics
+
+          process_id: UUID of the document a table's view is open in. A view filtered by the
+              document's tags or variables shows different rows in each document, and only
+              comments on rows you can see are returned.
 
           extra_headers: Send extra headers
 
@@ -269,6 +292,7 @@ class CommentThreadResource(SyncAPIResource):
                     {
                         "reference_type": reference_type,
                         "main_reference_id": main_reference_id,
+                        "process_id": process_id,
                     },
                     comment_thread_get_stats_params.CommentThreadGetStatsParams,
                 ),
@@ -416,6 +440,7 @@ class AsyncCommentThreadResource(AsyncAPIResource):
         self,
         comment_thread_id: str,
         *,
+        process_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -427,6 +452,10 @@ class AsyncCommentThreadResource(AsyncAPIResource):
         Retrieve a specific comment thread by its ID
 
         Args:
+          process_id: UUID of the document a table's view is open in. A view filtered by the
+              document's tags or variables shows different rows in each document, and only
+              comments on rows you can see are returned.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -440,7 +469,13 @@ class AsyncCommentThreadResource(AsyncAPIResource):
         return await self._get(
             path_template("/v1/comment_thread/{comment_thread_id}", comment_thread_id=comment_thread_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {"process_id": process_id}, comment_thread_retrieve_params.CommentThreadRetrieveParams
+                ),
             ),
             cast_to=CommentThreadRetrieveResponse,
         )
@@ -451,6 +486,7 @@ class AsyncCommentThreadResource(AsyncAPIResource):
         reference_id: str,
         reference_type: Literal["process_section", "table", "table_view"],
         main_reference: str | Omit = omit,
+        process_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -468,6 +504,10 @@ class AsyncCommentThreadResource(AsyncAPIResource):
               the comment threads
 
           main_reference: Optional main reference for additional filtering
+
+          process_id: UUID of the document a table's view is open in. A view filtered by the
+              document's tags or variables shows different rows in each document, and only
+              comments on rows you can see are returned.
 
           extra_headers: Send extra headers
 
@@ -489,6 +529,7 @@ class AsyncCommentThreadResource(AsyncAPIResource):
                         "reference_id": reference_id,
                         "reference_type": reference_type,
                         "main_reference": main_reference,
+                        "process_id": process_id,
                     },
                     comment_thread_list_params.CommentThreadListParams,
                 ),
@@ -534,6 +575,7 @@ class AsyncCommentThreadResource(AsyncAPIResource):
         *,
         reference_type: Literal["process_section", "table", "table_view"],
         main_reference_id: str | Omit = omit,
+        process_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -550,6 +592,10 @@ class AsyncCommentThreadResource(AsyncAPIResource):
               process_section is not supported for statistics and returns a 422
 
           main_reference_id: UUID of the main reference for which to gather statistics
+
+          process_id: UUID of the document a table's view is open in. A view filtered by the
+              document's tags or variables shows different rows in each document, and only
+              comments on rows you can see are returned.
 
           extra_headers: Send extra headers
 
@@ -570,6 +616,7 @@ class AsyncCommentThreadResource(AsyncAPIResource):
                     {
                         "reference_type": reference_type,
                         "main_reference_id": main_reference_id,
+                        "process_id": process_id,
                     },
                     comment_thread_get_stats_params.CommentThreadGetStatsParams,
                 ),

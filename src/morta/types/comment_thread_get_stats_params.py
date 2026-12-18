@@ -20,3 +20,10 @@ class CommentThreadGetStatsParams(TypedDict, total=False):
 
     main_reference_id: Annotated[str, PropertyInfo(alias="mainReferenceId")]
     """UUID of the main reference for which to gather statistics"""
+
+    process_id: Annotated[str, PropertyInfo(alias="processId")]
+    """UUID of the document a table's view is open in.
+
+    A view filtered by the document's tags or variables shows different rows in each
+    document, and only comments on rows you can see are returned.
+    """

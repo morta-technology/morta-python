@@ -85,7 +85,16 @@ class TestCommentThread:
     @parametrize
     def test_method_retrieve(self, client: Morta) -> None:
         comment_thread = client.comment_thread.retrieve(
-            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            comment_thread_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+        assert_matches_type(CommentThreadRetrieveResponse, comment_thread, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_retrieve_with_all_params(self, client: Morta) -> None:
+        comment_thread = client.comment_thread.retrieve(
+            comment_thread_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            process_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         )
         assert_matches_type(CommentThreadRetrieveResponse, comment_thread, path=["response"])
 
@@ -93,7 +102,7 @@ class TestCommentThread:
     @parametrize
     def test_raw_response_retrieve(self, client: Morta) -> None:
         response = client.comment_thread.with_raw_response.retrieve(
-            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            comment_thread_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         )
 
         assert response.is_closed is True
@@ -105,7 +114,7 @@ class TestCommentThread:
     @parametrize
     def test_streaming_response_retrieve(self, client: Morta) -> None:
         with client.comment_thread.with_streaming_response.retrieve(
-            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            comment_thread_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -120,7 +129,7 @@ class TestCommentThread:
     def test_path_params_retrieve(self, client: Morta) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `comment_thread_id` but received ''"):
             client.comment_thread.with_raw_response.retrieve(
-                "",
+                comment_thread_id="",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
@@ -139,6 +148,7 @@ class TestCommentThread:
             reference_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             reference_type="process_section",
             main_reference="mainReference",
+            process_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         )
         assert_matches_type(CommentThreadListResponse, comment_thread, path=["response"])
 
@@ -226,6 +236,7 @@ class TestCommentThread:
         comment_thread = client.comment_thread.get_stats(
             reference_type="process_section",
             main_reference_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            process_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         )
         assert_matches_type(CommentThreadGetStatsResponse, comment_thread, path=["response"])
 
@@ -405,7 +416,16 @@ class TestAsyncCommentThread:
     @parametrize
     async def test_method_retrieve(self, async_client: AsyncMorta) -> None:
         comment_thread = await async_client.comment_thread.retrieve(
-            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            comment_thread_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+        assert_matches_type(CommentThreadRetrieveResponse, comment_thread, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_retrieve_with_all_params(self, async_client: AsyncMorta) -> None:
+        comment_thread = await async_client.comment_thread.retrieve(
+            comment_thread_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            process_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         )
         assert_matches_type(CommentThreadRetrieveResponse, comment_thread, path=["response"])
 
@@ -413,7 +433,7 @@ class TestAsyncCommentThread:
     @parametrize
     async def test_raw_response_retrieve(self, async_client: AsyncMorta) -> None:
         response = await async_client.comment_thread.with_raw_response.retrieve(
-            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            comment_thread_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         )
 
         assert response.is_closed is True
@@ -425,7 +445,7 @@ class TestAsyncCommentThread:
     @parametrize
     async def test_streaming_response_retrieve(self, async_client: AsyncMorta) -> None:
         async with async_client.comment_thread.with_streaming_response.retrieve(
-            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            comment_thread_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -440,7 +460,7 @@ class TestAsyncCommentThread:
     async def test_path_params_retrieve(self, async_client: AsyncMorta) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `comment_thread_id` but received ''"):
             await async_client.comment_thread.with_raw_response.retrieve(
-                "",
+                comment_thread_id="",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
@@ -459,6 +479,7 @@ class TestAsyncCommentThread:
             reference_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             reference_type="process_section",
             main_reference="mainReference",
+            process_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         )
         assert_matches_type(CommentThreadListResponse, comment_thread, path=["response"])
 
@@ -546,6 +567,7 @@ class TestAsyncCommentThread:
         comment_thread = await async_client.comment_thread.get_stats(
             reference_type="process_section",
             main_reference_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            process_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         )
         assert_matches_type(CommentThreadGetStatsResponse, comment_thread, path=["response"])
 

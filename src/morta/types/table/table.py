@@ -84,6 +84,7 @@ class Table(BaseModel):
             "primavera_p6",
             "projectwise",
             "egnyte",
+            "bimcollab",
         ]
     ] = FieldInfo(alias="syncProvider", default=None)
 
@@ -126,6 +127,7 @@ class Table(BaseModel):
             "review_documents",
             "transmittals",
             "assets",
+            "companies",
             "field_issues",
             "field_areas",
             "form_messages",

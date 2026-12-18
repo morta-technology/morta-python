@@ -53,6 +53,7 @@ class SyncUpdateParams(TypedDict, total=False):
             "review_documents",
             "transmittals",
             "assets",
+            "companies",
             "field_issues",
             "field_areas",
             "form_messages",
