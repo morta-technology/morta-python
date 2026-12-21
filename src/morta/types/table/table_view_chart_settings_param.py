@@ -12,7 +12,7 @@ __all__ = ["TableViewChartSettingsParam"]
 
 
 class TableViewChartSettingsParam(TypedDict, total=False):
-    aggregate: Optional[Literal["sum", "count", "avg", "earliest", "latest"]]
+    aggregate: Optional[Literal["sum", "count", "avg", "earliest", "latest", "min", "max", "first", "last"]]
 
     chart_type: Annotated[
         Literal[

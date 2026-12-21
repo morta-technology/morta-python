@@ -755,6 +755,371 @@ class TestDocument:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
+    def test_method_update_move_text(self, client: Morta) -> None:
+        document = client.document.update_move_text(
+            document_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            destination={
+                "description": {
+                    "content": {
+                        "blocks": [
+                            {
+                                "data": {"foo": "bar"},
+                                "depth": 0,
+                                "entity_ranges": [
+                                    {
+                                        "key": 0,
+                                        "length": 0,
+                                        "offset": 0,
+                                    }
+                                ],
+                                "inline_style_ranges": [
+                                    {
+                                        "length": 0,
+                                        "offset": 0,
+                                        "style": "style",
+                                    }
+                                ],
+                                "key": "key",
+                                "text": "text",
+                                "type": "type",
+                            }
+                        ],
+                        "entity_map": {"foo": "bar"},
+                    }
+                },
+                "section_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
+            source={
+                "description": {
+                    "content": {
+                        "blocks": [
+                            {
+                                "data": {"foo": "bar"},
+                                "depth": 0,
+                                "entity_ranges": [
+                                    {
+                                        "key": 0,
+                                        "length": 0,
+                                        "offset": 0,
+                                    }
+                                ],
+                                "inline_style_ranges": [
+                                    {
+                                        "length": 0,
+                                        "offset": 0,
+                                        "style": "style",
+                                    }
+                                ],
+                                "key": "key",
+                                "text": "text",
+                                "type": "type",
+                            }
+                        ],
+                        "entity_map": {"foo": "bar"},
+                    }
+                },
+                "section_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
+        )
+        assert document is None
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_update_move_text_with_all_params(self, client: Morta) -> None:
+        document = client.document.update_move_text(
+            document_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            destination={
+                "description": {
+                    "content": {
+                        "blocks": [
+                            {
+                                "data": {"foo": "bar"},
+                                "depth": 0,
+                                "entity_ranges": [
+                                    {
+                                        "key": 0,
+                                        "length": 0,
+                                        "offset": 0,
+                                    }
+                                ],
+                                "inline_style_ranges": [
+                                    {
+                                        "length": 0,
+                                        "offset": 0,
+                                        "style": "style",
+                                    }
+                                ],
+                                "key": "key",
+                                "text": "text",
+                                "type": "type",
+                            }
+                        ],
+                        "entity_map": {"foo": "bar"},
+                    }
+                },
+                "section_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
+            source={
+                "description": {
+                    "content": {
+                        "blocks": [
+                            {
+                                "data": {"foo": "bar"},
+                                "depth": 0,
+                                "entity_ranges": [
+                                    {
+                                        "key": 0,
+                                        "length": 0,
+                                        "offset": 0,
+                                    }
+                                ],
+                                "inline_style_ranges": [
+                                    {
+                                        "length": 0,
+                                        "offset": 0,
+                                        "style": "style",
+                                    }
+                                ],
+                                "key": "key",
+                                "text": "text",
+                                "type": "type",
+                            }
+                        ],
+                        "entity_map": {"foo": "bar"},
+                    }
+                },
+                "section_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
+            context={
+                "process_public_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                "process_section_public_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                "project_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
+        )
+        assert document is None
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_update_move_text(self, client: Morta) -> None:
+        response = client.document.with_raw_response.update_move_text(
+            document_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            destination={
+                "description": {
+                    "content": {
+                        "blocks": [
+                            {
+                                "data": {"foo": "bar"},
+                                "depth": 0,
+                                "entity_ranges": [
+                                    {
+                                        "key": 0,
+                                        "length": 0,
+                                        "offset": 0,
+                                    }
+                                ],
+                                "inline_style_ranges": [
+                                    {
+                                        "length": 0,
+                                        "offset": 0,
+                                        "style": "style",
+                                    }
+                                ],
+                                "key": "key",
+                                "text": "text",
+                                "type": "type",
+                            }
+                        ],
+                        "entity_map": {"foo": "bar"},
+                    }
+                },
+                "section_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
+            source={
+                "description": {
+                    "content": {
+                        "blocks": [
+                            {
+                                "data": {"foo": "bar"},
+                                "depth": 0,
+                                "entity_ranges": [
+                                    {
+                                        "key": 0,
+                                        "length": 0,
+                                        "offset": 0,
+                                    }
+                                ],
+                                "inline_style_ranges": [
+                                    {
+                                        "length": 0,
+                                        "offset": 0,
+                                        "style": "style",
+                                    }
+                                ],
+                                "key": "key",
+                                "text": "text",
+                                "type": "type",
+                            }
+                        ],
+                        "entity_map": {"foo": "bar"},
+                    }
+                },
+                "section_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        document = response.parse()
+        assert document is None
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_update_move_text(self, client: Morta) -> None:
+        with client.document.with_streaming_response.update_move_text(
+            document_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            destination={
+                "description": {
+                    "content": {
+                        "blocks": [
+                            {
+                                "data": {"foo": "bar"},
+                                "depth": 0,
+                                "entity_ranges": [
+                                    {
+                                        "key": 0,
+                                        "length": 0,
+                                        "offset": 0,
+                                    }
+                                ],
+                                "inline_style_ranges": [
+                                    {
+                                        "length": 0,
+                                        "offset": 0,
+                                        "style": "style",
+                                    }
+                                ],
+                                "key": "key",
+                                "text": "text",
+                                "type": "type",
+                            }
+                        ],
+                        "entity_map": {"foo": "bar"},
+                    }
+                },
+                "section_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
+            source={
+                "description": {
+                    "content": {
+                        "blocks": [
+                            {
+                                "data": {"foo": "bar"},
+                                "depth": 0,
+                                "entity_ranges": [
+                                    {
+                                        "key": 0,
+                                        "length": 0,
+                                        "offset": 0,
+                                    }
+                                ],
+                                "inline_style_ranges": [
+                                    {
+                                        "length": 0,
+                                        "offset": 0,
+                                        "style": "style",
+                                    }
+                                ],
+                                "key": "key",
+                                "text": "text",
+                                "type": "type",
+                            }
+                        ],
+                        "entity_map": {"foo": "bar"},
+                    }
+                },
+                "section_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            document = response.parse()
+            assert document is None
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_update_move_text(self, client: Morta) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `document_id` but received ''"):
+            client.document.with_raw_response.update_move_text(
+                document_id="",
+                destination={
+                    "description": {
+                        "content": {
+                            "blocks": [
+                                {
+                                    "data": {"foo": "bar"},
+                                    "depth": 0,
+                                    "entity_ranges": [
+                                        {
+                                            "key": 0,
+                                            "length": 0,
+                                            "offset": 0,
+                                        }
+                                    ],
+                                    "inline_style_ranges": [
+                                        {
+                                            "length": 0,
+                                            "offset": 0,
+                                            "style": "style",
+                                        }
+                                    ],
+                                    "key": "key",
+                                    "text": "text",
+                                    "type": "type",
+                                }
+                            ],
+                            "entity_map": {"foo": "bar"},
+                        }
+                    },
+                    "section_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
+                source={
+                    "description": {
+                        "content": {
+                            "blocks": [
+                                {
+                                    "data": {"foo": "bar"},
+                                    "depth": 0,
+                                    "entity_ranges": [
+                                        {
+                                            "key": 0,
+                                            "length": 0,
+                                            "offset": 0,
+                                        }
+                                    ],
+                                    "inline_style_ranges": [
+                                        {
+                                            "length": 0,
+                                            "offset": 0,
+                                            "style": "style",
+                                        }
+                                    ],
+                                    "key": "key",
+                                    "text": "text",
+                                    "type": "type",
+                                }
+                            ],
+                            "entity_map": {"foo": "bar"},
+                        }
+                    },
+                    "section_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
     def test_method_update_multiple_sections(self, client: Morta) -> None:
         document = client.document.update_multiple_sections(
             document_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -1682,6 +2047,371 @@ class TestAsyncDocument:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `document_id` but received ''"):
             await async_client.document.with_raw_response.retrieve_export(
                 document_id="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_update_move_text(self, async_client: AsyncMorta) -> None:
+        document = await async_client.document.update_move_text(
+            document_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            destination={
+                "description": {
+                    "content": {
+                        "blocks": [
+                            {
+                                "data": {"foo": "bar"},
+                                "depth": 0,
+                                "entity_ranges": [
+                                    {
+                                        "key": 0,
+                                        "length": 0,
+                                        "offset": 0,
+                                    }
+                                ],
+                                "inline_style_ranges": [
+                                    {
+                                        "length": 0,
+                                        "offset": 0,
+                                        "style": "style",
+                                    }
+                                ],
+                                "key": "key",
+                                "text": "text",
+                                "type": "type",
+                            }
+                        ],
+                        "entity_map": {"foo": "bar"},
+                    }
+                },
+                "section_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
+            source={
+                "description": {
+                    "content": {
+                        "blocks": [
+                            {
+                                "data": {"foo": "bar"},
+                                "depth": 0,
+                                "entity_ranges": [
+                                    {
+                                        "key": 0,
+                                        "length": 0,
+                                        "offset": 0,
+                                    }
+                                ],
+                                "inline_style_ranges": [
+                                    {
+                                        "length": 0,
+                                        "offset": 0,
+                                        "style": "style",
+                                    }
+                                ],
+                                "key": "key",
+                                "text": "text",
+                                "type": "type",
+                            }
+                        ],
+                        "entity_map": {"foo": "bar"},
+                    }
+                },
+                "section_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
+        )
+        assert document is None
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_update_move_text_with_all_params(self, async_client: AsyncMorta) -> None:
+        document = await async_client.document.update_move_text(
+            document_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            destination={
+                "description": {
+                    "content": {
+                        "blocks": [
+                            {
+                                "data": {"foo": "bar"},
+                                "depth": 0,
+                                "entity_ranges": [
+                                    {
+                                        "key": 0,
+                                        "length": 0,
+                                        "offset": 0,
+                                    }
+                                ],
+                                "inline_style_ranges": [
+                                    {
+                                        "length": 0,
+                                        "offset": 0,
+                                        "style": "style",
+                                    }
+                                ],
+                                "key": "key",
+                                "text": "text",
+                                "type": "type",
+                            }
+                        ],
+                        "entity_map": {"foo": "bar"},
+                    }
+                },
+                "section_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
+            source={
+                "description": {
+                    "content": {
+                        "blocks": [
+                            {
+                                "data": {"foo": "bar"},
+                                "depth": 0,
+                                "entity_ranges": [
+                                    {
+                                        "key": 0,
+                                        "length": 0,
+                                        "offset": 0,
+                                    }
+                                ],
+                                "inline_style_ranges": [
+                                    {
+                                        "length": 0,
+                                        "offset": 0,
+                                        "style": "style",
+                                    }
+                                ],
+                                "key": "key",
+                                "text": "text",
+                                "type": "type",
+                            }
+                        ],
+                        "entity_map": {"foo": "bar"},
+                    }
+                },
+                "section_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
+            context={
+                "process_public_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                "process_section_public_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                "project_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
+        )
+        assert document is None
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_update_move_text(self, async_client: AsyncMorta) -> None:
+        response = await async_client.document.with_raw_response.update_move_text(
+            document_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            destination={
+                "description": {
+                    "content": {
+                        "blocks": [
+                            {
+                                "data": {"foo": "bar"},
+                                "depth": 0,
+                                "entity_ranges": [
+                                    {
+                                        "key": 0,
+                                        "length": 0,
+                                        "offset": 0,
+                                    }
+                                ],
+                                "inline_style_ranges": [
+                                    {
+                                        "length": 0,
+                                        "offset": 0,
+                                        "style": "style",
+                                    }
+                                ],
+                                "key": "key",
+                                "text": "text",
+                                "type": "type",
+                            }
+                        ],
+                        "entity_map": {"foo": "bar"},
+                    }
+                },
+                "section_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
+            source={
+                "description": {
+                    "content": {
+                        "blocks": [
+                            {
+                                "data": {"foo": "bar"},
+                                "depth": 0,
+                                "entity_ranges": [
+                                    {
+                                        "key": 0,
+                                        "length": 0,
+                                        "offset": 0,
+                                    }
+                                ],
+                                "inline_style_ranges": [
+                                    {
+                                        "length": 0,
+                                        "offset": 0,
+                                        "style": "style",
+                                    }
+                                ],
+                                "key": "key",
+                                "text": "text",
+                                "type": "type",
+                            }
+                        ],
+                        "entity_map": {"foo": "bar"},
+                    }
+                },
+                "section_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        document = await response.parse()
+        assert document is None
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_update_move_text(self, async_client: AsyncMorta) -> None:
+        async with async_client.document.with_streaming_response.update_move_text(
+            document_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            destination={
+                "description": {
+                    "content": {
+                        "blocks": [
+                            {
+                                "data": {"foo": "bar"},
+                                "depth": 0,
+                                "entity_ranges": [
+                                    {
+                                        "key": 0,
+                                        "length": 0,
+                                        "offset": 0,
+                                    }
+                                ],
+                                "inline_style_ranges": [
+                                    {
+                                        "length": 0,
+                                        "offset": 0,
+                                        "style": "style",
+                                    }
+                                ],
+                                "key": "key",
+                                "text": "text",
+                                "type": "type",
+                            }
+                        ],
+                        "entity_map": {"foo": "bar"},
+                    }
+                },
+                "section_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
+            source={
+                "description": {
+                    "content": {
+                        "blocks": [
+                            {
+                                "data": {"foo": "bar"},
+                                "depth": 0,
+                                "entity_ranges": [
+                                    {
+                                        "key": 0,
+                                        "length": 0,
+                                        "offset": 0,
+                                    }
+                                ],
+                                "inline_style_ranges": [
+                                    {
+                                        "length": 0,
+                                        "offset": 0,
+                                        "style": "style",
+                                    }
+                                ],
+                                "key": "key",
+                                "text": "text",
+                                "type": "type",
+                            }
+                        ],
+                        "entity_map": {"foo": "bar"},
+                    }
+                },
+                "section_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            document = await response.parse()
+            assert document is None
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_update_move_text(self, async_client: AsyncMorta) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `document_id` but received ''"):
+            await async_client.document.with_raw_response.update_move_text(
+                document_id="",
+                destination={
+                    "description": {
+                        "content": {
+                            "blocks": [
+                                {
+                                    "data": {"foo": "bar"},
+                                    "depth": 0,
+                                    "entity_ranges": [
+                                        {
+                                            "key": 0,
+                                            "length": 0,
+                                            "offset": 0,
+                                        }
+                                    ],
+                                    "inline_style_ranges": [
+                                        {
+                                            "length": 0,
+                                            "offset": 0,
+                                            "style": "style",
+                                        }
+                                    ],
+                                    "key": "key",
+                                    "text": "text",
+                                    "type": "type",
+                                }
+                            ],
+                            "entity_map": {"foo": "bar"},
+                        }
+                    },
+                    "section_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
+                source={
+                    "description": {
+                        "content": {
+                            "blocks": [
+                                {
+                                    "data": {"foo": "bar"},
+                                    "depth": 0,
+                                    "entity_ranges": [
+                                        {
+                                            "key": 0,
+                                            "length": 0,
+                                            "offset": 0,
+                                        }
+                                    ],
+                                    "inline_style_ranges": [
+                                        {
+                                            "length": 0,
+                                            "offset": 0,
+                                            "style": "style",
+                                        }
+                                    ],
+                                    "key": "key",
+                                    "text": "text",
+                                    "type": "type",
+                                }
+                            ],
+                            "entity_map": {"foo": "bar"},
+                        }
+                    },
+                    "section_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                },
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")

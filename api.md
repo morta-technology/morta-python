@@ -603,6 +603,7 @@ from morta.types import (
     DuplicatedChildren,
     MortaDocument,
     MortaDocumentSection,
+    MovedText,
     SimpleDocument,
     DocumentCreateResponse,
     DocumentRetrieveResponse,
@@ -632,6 +633,7 @@ Methods:
 - <code title="get /v1/document/{document_id}/duplicated-children">client.document.<a href="./src/morta/resources/document/document.py">get_duplicated_children</a>(document_id) -> <a href="./src/morta/types/document_get_duplicated_children_response.py">DocumentGetDuplicatedChildrenResponse</a></code>
 - <code title="put /v1/document/{document_id}/restore">client.document.<a href="./src/morta/resources/document/document.py">restore</a>(document_id) -> <a href="./src/morta/types/document_restore_response.py">DocumentRestoreResponse</a></code>
 - <code title="get /v1/document/{document_id}/export">client.document.<a href="./src/morta/resources/document/document.py">retrieve_export</a>(document_id, \*\*<a href="src/morta/types/document_retrieve_export_params.py">params</a>) -> BinaryAPIResponse</code>
+- <code title="put /v1/document/{document_id}/move-text">client.document.<a href="./src/morta/resources/document/document.py">update_move_text</a>(document_id, \*\*<a href="src/morta/types/document_update_move_text_params.py">params</a>) -> None</code>
 - <code title="put /v1/document/{document_id}/update-multiple-section">client.document.<a href="./src/morta/resources/document/document.py">update_multiple_sections</a>(document_id, \*\*<a href="src/morta/types/document_update_multiple_sections_params.py">params</a>) -> <a href="./src/morta/types/document_update_multiple_sections_response.py">DocumentUpdateMultipleSectionsResponse</a></code>
 - <code title="put /v1/document/{document_id}/changesectionorder">client.document.<a href="./src/morta/resources/document/document.py">update_section_order</a>(document_id, \*\*<a href="src/morta/types/document_update_section_order_params.py">params</a>) -> <a href="./src/morta/types/document_update_section_order_response.py">DocumentUpdateSectionOrderResponse</a></code>
 - <code title="put /v1/document/sync-views-permissions">client.document.<a href="./src/morta/resources/document/document.py">update_views_permissions</a>(\*\*<a href="src/morta/types/document_update_views_permissions_params.py">params</a>) -> <a href="./src/morta/types/document_update_views_permissions_response.py">DocumentUpdateViewsPermissionsResponse</a></code>

@@ -14,13 +14,14 @@ from ...types import (
     document_retrieve_params,
     document_create_sections_params,
     document_retrieve_export_params,
+    document_update_move_text_params,
     document_get_deleted_sections_params,
     document_update_section_order_params,
     document_create_multiple_sections_params,
     document_update_multiple_sections_params,
     document_update_views_permissions_params,
 )
-from ..._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
+from ..._types import Body, Omit, Query, Headers, NoneType, NotGiven, SequenceNotStr, omit, not_given
 from ..._utils import path_template, maybe_transform, async_maybe_transform
 from ..._compat import cached_property
 from .duplicate import (
@@ -55,6 +56,7 @@ from .section.section import (
     SectionResourceWithStreamingResponse,
     AsyncSectionResourceWithStreamingResponse,
 )
+from ...types.moved_text_param import MovedTextParam
 from ...types.document_create_response import DocumentCreateResponse
 from ...types.document_delete_response import DocumentDeleteResponse
 from ...types.document_update_response import DocumentUpdateResponse
@@ -589,6 +591,53 @@ class DocumentResource(SyncAPIResource):
                 ),
             ),
             cast_to=BinaryAPIResponse,
+        )
+
+    def update_move_text(
+        self,
+        document_id: str,
+        *,
+        destination: MovedTextParam,
+        source: MovedTextParam,
+        context: BaseRequestContextParam | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> None:
+        """
+        Save the text of two sections of a document together, after moving a paragraph,
+        table or other block from one to the other. A null sectionId is the document's
+        own description, above its sections.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not document_id:
+            raise ValueError(f"Expected a non-empty value for `document_id` but received {document_id!r}")
+        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
+        return self._put(
+            path_template("/v1/document/{document_id}/move-text", document_id=document_id),
+            body=maybe_transform(
+                {
+                    "destination": destination,
+                    "source": source,
+                    "context": context,
+                },
+                document_update_move_text_params.DocumentUpdateMoveTextParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=NoneType,
         )
 
     def update_multiple_sections(
@@ -1248,6 +1297,53 @@ class AsyncDocumentResource(AsyncAPIResource):
             cast_to=AsyncBinaryAPIResponse,
         )
 
+    async def update_move_text(
+        self,
+        document_id: str,
+        *,
+        destination: MovedTextParam,
+        source: MovedTextParam,
+        context: BaseRequestContextParam | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> None:
+        """
+        Save the text of two sections of a document together, after moving a paragraph,
+        table or other block from one to the other. A null sectionId is the document's
+        own description, above its sections.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not document_id:
+            raise ValueError(f"Expected a non-empty value for `document_id` but received {document_id!r}")
+        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
+        return await self._put(
+            path_template("/v1/document/{document_id}/move-text", document_id=document_id),
+            body=await async_maybe_transform(
+                {
+                    "destination": destination,
+                    "source": source,
+                    "context": context,
+                },
+                document_update_move_text_params.DocumentUpdateMoveTextParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=NoneType,
+        )
+
     async def update_multiple_sections(
         self,
         document_id: str,
@@ -1426,6 +1522,9 @@ class DocumentResourceWithRawResponse:
             document.retrieve_export,
             BinaryAPIResponse,
         )
+        self.update_move_text = to_raw_response_wrapper(
+            document.update_move_text,
+        )
         self.update_multiple_sections = to_raw_response_wrapper(
             document.update_multiple_sections,
         )
@@ -1483,6 +1582,9 @@ class AsyncDocumentResourceWithRawResponse:
         self.retrieve_export = async_to_custom_raw_response_wrapper(
             document.retrieve_export,
             AsyncBinaryAPIResponse,
+        )
+        self.update_move_text = async_to_raw_response_wrapper(
+            document.update_move_text,
         )
         self.update_multiple_sections = async_to_raw_response_wrapper(
             document.update_multiple_sections,
@@ -1542,6 +1644,9 @@ class DocumentResourceWithStreamingResponse:
             document.retrieve_export,
             StreamedBinaryAPIResponse,
         )
+        self.update_move_text = to_streamed_response_wrapper(
+            document.update_move_text,
+        )
         self.update_multiple_sections = to_streamed_response_wrapper(
             document.update_multiple_sections,
         )
@@ -1599,6 +1704,9 @@ class AsyncDocumentResourceWithStreamingResponse:
         self.retrieve_export = async_to_custom_streamed_response_wrapper(
             document.retrieve_export,
             AsyncStreamedBinaryAPIResponse,
+        )
+        self.update_move_text = async_to_streamed_response_wrapper(
+            document.update_move_text,
         )
         self.update_multiple_sections = async_to_streamed_response_wrapper(
             document.update_multiple_sections,
