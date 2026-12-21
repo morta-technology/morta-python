@@ -39,6 +39,7 @@ from .heading_style import HeadingStyle as HeadingStyle
 from .comment_thread import CommentThread as CommentThread
 from .morta_document import MortaDocument as MortaDocument
 from .simple_document import SimpleDocument as SimpleDocument
+from .moved_text_param import MovedTextParam as MovedTextParam
 from .sidebar_resource import SidebarResource as SidebarResource
 from .hub_create_params import HubCreateParams as HubCreateParams
 from .hub_update_params import HubUpdateParams as HubUpdateParams
@@ -157,6 +158,7 @@ from .hub_permanently_delete_response import HubPermanentlyDeleteResponse as Hub
 from .notification_list_events_params import NotificationListEventsParams as NotificationListEventsParams
 from .user_list_achievements_response import UserListAchievementsResponse as UserListAchievementsResponse
 from .comment_thread_retrieve_response import CommentThreadRetrieveResponse as CommentThreadRetrieveResponse
+from .document_update_move_text_params import DocumentUpdateMoveTextParams as DocumentUpdateMoveTextParams
 from .hub_get_invited_members_response import HubGetInvitedMembersResponse as HubGetInvitedMembersResponse
 from .hub_invite_multiple_users_params import HubInviteMultipleUsersParams as HubInviteMultipleUsersParams
 from .permission_retrieve_tag_response import PermissionRetrieveTagResponse as PermissionRetrieveTagResponse

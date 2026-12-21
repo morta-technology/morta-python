@@ -958,8 +958,9 @@ class HubResource(SyncAPIResource):
         """Invite multiple users to join a hub, by email.
 
         If users already exist, they are
-        added directly, otherwise, an invite is sent. Requires owner or admin
-        permissions.
+        added directly, otherwise, an invite is sent. Every address is checked first; if
+        any can't be added or invited, the request is refused and nobody is added,
+        invited or emailed. Requires owner or admin permissions.
 
         Args:
           extra_headers: Send extra headers
@@ -2232,8 +2233,9 @@ class AsyncHubResource(AsyncAPIResource):
         """Invite multiple users to join a hub, by email.
 
         If users already exist, they are
-        added directly, otherwise, an invite is sent. Requires owner or admin
-        permissions.
+        added directly, otherwise, an invite is sent. Every address is checked first; if
+        any can't be added or invited, the request is refused and nobody is added,
+        invited or emailed. Requires owner or admin permissions.
 
         Args:
           extra_headers: Send extra headers
