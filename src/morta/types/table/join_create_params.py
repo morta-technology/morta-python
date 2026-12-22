@@ -28,7 +28,7 @@ class JoinCreateParams(TypedDict, total=False):
 class DataColumnUnionMember1(TypedDict, total=False):
     source_column_id: Required[Annotated[str, PropertyInfo(alias="sourceColumnId")]]
 
-    aggregate: Optional[Literal["count", "count_distinct", "sum", "average", "min", "max"]]
+    aggregate: Optional[Literal["count", "count_distinct", "sum", "average", "min", "max", "first"]]
 
 
 DataColumn: TypeAlias = Union[str, DataColumnUnionMember1]
