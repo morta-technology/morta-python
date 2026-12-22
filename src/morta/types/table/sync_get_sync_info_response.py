@@ -105,6 +105,7 @@ class Data(BaseModel):
             "form_messages",
             "file_rows",
             "documents_live",
+            "vendors",
         ]
     ] = FieldInfo(alias="syncType", default=None)
 

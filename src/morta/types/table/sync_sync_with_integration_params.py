@@ -64,4 +64,5 @@ class SyncSyncWithIntegrationParams(TypedDict, total=False):
         "form_messages",
         "file_rows",
         "documents_live",
+        "vendors",
     ]

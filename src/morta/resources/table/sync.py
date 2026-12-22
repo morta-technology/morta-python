@@ -98,6 +98,7 @@ class SyncResource(SyncAPIResource):
             "form_messages",
             "file_rows",
             "documents_live",
+            "vendors",
         ],
         context: BaseRequestContextParam | Omit = omit,
         sync_all_hubs: bool | Omit = omit,
@@ -302,6 +303,7 @@ class SyncResource(SyncAPIResource):
             "form_messages",
             "file_rows",
             "documents_live",
+            "vendors",
         ]
         | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -416,6 +418,7 @@ class AsyncSyncResource(AsyncAPIResource):
             "form_messages",
             "file_rows",
             "documents_live",
+            "vendors",
         ],
         context: BaseRequestContextParam | Omit = omit,
         sync_all_hubs: bool | Omit = omit,
@@ -620,6 +623,7 @@ class AsyncSyncResource(AsyncAPIResource):
             "form_messages",
             "file_rows",
             "documents_live",
+            "vendors",
         ]
         | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
