@@ -87,8 +87,9 @@ class ChatResource(SyncAPIResource):
         """Send a message to Morta AI.
 
         Returns a stream of SSE events. Accepts either
-        application/json or multipart/form-data (for file uploads). For multipart, send
-        JSON fields in a 'data' form field and files in 'files'.
+        application/json or multipart/form-data (for file uploads: PNG, JPEG and WebP
+        images, plain text files and .xlsx workbooks). For multipart, send JSON fields
+        in a 'data' form field and files in 'files'.
 
         Args:
           resume: Carry on after the user accepted every change proposed in the conversation's
@@ -179,8 +180,9 @@ class AsyncChatResource(AsyncAPIResource):
         """Send a message to Morta AI.
 
         Returns a stream of SSE events. Accepts either
-        application/json or multipart/form-data (for file uploads). For multipart, send
-        JSON fields in a 'data' form field and files in 'files'.
+        application/json or multipart/form-data (for file uploads: PNG, JPEG and WebP
+        images, plain text files and .xlsx workbooks). For multipart, send JSON fields
+        in a 'data' form field and files in 'files'.
 
         Args:
           resume: Carry on after the user accepted every change proposed in the conversation's

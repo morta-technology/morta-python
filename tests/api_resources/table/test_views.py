@@ -1220,6 +1220,7 @@ class TestViews:
         )
         view = client.table.views.stream_rows(
             view_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            column_ids=["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
             filter=["string"],
             format="rows",
             page=1,
@@ -2555,6 +2556,7 @@ class TestAsyncViews:
         )
         view = await async_client.table.views.stream_rows(
             view_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            column_ids=["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
             filter=["string"],
             format="rows",
             page=1,

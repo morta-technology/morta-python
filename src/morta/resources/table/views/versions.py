@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import Union, Optional
+from datetime import datetime
 
 import httpx
 
@@ -25,7 +26,12 @@ from ...._response import (
     async_to_custom_streamed_response_wrapper,
 )
 from ...._base_client import make_request_options
-from ....types.table.views import version_create_params, version_update_params, version_restore_params
+from ....types.table.views import (
+    version_list_params,
+    version_create_params,
+    version_update_params,
+    version_restore_params,
+)
 from ....types.table.views.version_list_response import VersionListResponse
 from ....types.table.views.version_create_response import VersionCreateResponse
 from ....types.table.views.version_update_response import VersionUpdateResponse
@@ -202,6 +208,9 @@ class VersionsResource(SyncAPIResource):
         self,
         view_id: str,
         *,
+        before_created_at: Union[str, datetime] | Omit = omit,
+        before_id: str | Omit = omit,
+        limit: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -209,12 +218,25 @@ class VersionsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> VersionListResponse:
-        """
-        Every version of a Custom View's page kept, newest first, without their HTML.
-        Every save of the page adds one; the newest 50 are kept, plus the published one
-        if it's older. Only Owners of the table can list them.
+        """The versions of a Custom View's page, newest first, without their HTML.
+
+        Every
+        save of the page adds one, and they're all kept until someone deletes them. With
+        no parameters, lists the newest 50, then the published one if it's older than
+        those. For older ones, send beforeCreatedAt and beforeId, the createdAt and id
+        of the 50th version of that list, and then of the last version of each page
+        after it, until a page has fewer than limit. Versions saved meanwhile don't
+        repeat or skip any. Only Owners of the table can list them.
 
         Args:
+          before_created_at: List the versions older than this one, by its createdAt as the API gave it. Send
+              it with beforeId.
+
+          before_id: The id of the version beforeCreatedAt is from.
+
+          limit: The most versions to return, 50 unless sent. When it's sent, the published
+              version is listed only in its own place.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -228,7 +250,18 @@ class VersionsResource(SyncAPIResource):
         return self._get(
             path_template("/v1/table/views/{view_id}/versions", view_id=view_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "before_created_at": before_created_at,
+                        "before_id": before_id,
+                        "limit": limit,
+                    },
+                    version_list_params.VersionListParams,
+                ),
             ),
             cast_to=VersionListResponse,
         )
@@ -566,6 +599,9 @@ class AsyncVersionsResource(AsyncAPIResource):
         self,
         view_id: str,
         *,
+        before_created_at: Union[str, datetime] | Omit = omit,
+        before_id: str | Omit = omit,
+        limit: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -573,12 +609,25 @@ class AsyncVersionsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> VersionListResponse:
-        """
-        Every version of a Custom View's page kept, newest first, without their HTML.
-        Every save of the page adds one; the newest 50 are kept, plus the published one
-        if it's older. Only Owners of the table can list them.
+        """The versions of a Custom View's page, newest first, without their HTML.
+
+        Every
+        save of the page adds one, and they're all kept until someone deletes them. With
+        no parameters, lists the newest 50, then the published one if it's older than
+        those. For older ones, send beforeCreatedAt and beforeId, the createdAt and id
+        of the 50th version of that list, and then of the last version of each page
+        after it, until a page has fewer than limit. Versions saved meanwhile don't
+        repeat or skip any. Only Owners of the table can list them.
 
         Args:
+          before_created_at: List the versions older than this one, by its createdAt as the API gave it. Send
+              it with beforeId.
+
+          before_id: The id of the version beforeCreatedAt is from.
+
+          limit: The most versions to return, 50 unless sent. When it's sent, the published
+              version is listed only in its own place.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -592,7 +641,18 @@ class AsyncVersionsResource(AsyncAPIResource):
         return await self._get(
             path_template("/v1/table/views/{view_id}/versions", view_id=view_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "before_created_at": before_created_at,
+                        "before_id": before_id,
+                        "limit": limit,
+                    },
+                    version_list_params.VersionListParams,
+                ),
             ),
             cast_to=VersionListResponse,
         )

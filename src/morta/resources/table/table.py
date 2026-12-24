@@ -866,6 +866,7 @@ class TableResource(SyncAPIResource):
         self,
         table_id: str,
         *,
+        column_ids: SequenceNotStr[str] | Omit = omit,
         filter: SequenceNotStr[str] | Omit = omit,
         format: Literal["rows", "columnar"] | Omit = omit,
         page: int | Omit = omit,
@@ -882,6 +883,10 @@ class TableResource(SyncAPIResource):
         Stream the data of all rows for a specific table.
 
         Args:
+          column_ids: Stream only these columns of the table, by id (repeat the parameter for each
+              column). Every row is still sent, with its id and sort order. Leave it out to
+              stream every column. An id that isn't one of the table's columns is ignored.
+
           filter: Filters to apply to the streaming data.
 
           format: Wire format of the stream. `rows` (default) sends each row as an array;
@@ -914,6 +919,7 @@ class TableResource(SyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "column_ids": column_ids,
                         "filter": filter,
                         "format": format,
                         "page": page,
@@ -1766,6 +1772,7 @@ class AsyncTableResource(AsyncAPIResource):
         self,
         table_id: str,
         *,
+        column_ids: SequenceNotStr[str] | Omit = omit,
         filter: SequenceNotStr[str] | Omit = omit,
         format: Literal["rows", "columnar"] | Omit = omit,
         page: int | Omit = omit,
@@ -1782,6 +1789,10 @@ class AsyncTableResource(AsyncAPIResource):
         Stream the data of all rows for a specific table.
 
         Args:
+          column_ids: Stream only these columns of the table, by id (repeat the parameter for each
+              column). Every row is still sent, with its id and sort order. Leave it out to
+              stream every column. An id that isn't one of the table's columns is ignored.
+
           filter: Filters to apply to the streaming data.
 
           format: Wire format of the stream. `rows` (default) sends each row as an array;
@@ -1814,6 +1825,7 @@ class AsyncTableResource(AsyncAPIResource):
                 timeout=timeout,
                 query=await async_maybe_transform(
                     {
+                        "column_ids": column_ids,
                         "filter": filter,
                         "format": format,
                         "page": page,
