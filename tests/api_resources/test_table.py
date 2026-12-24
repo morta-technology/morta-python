@@ -999,6 +999,7 @@ class TestTable:
         )
         table = client.table.stream_rows(
             table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            column_ids=["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
             filter=["string"],
             format="rows",
             page=1,
@@ -2151,6 +2152,7 @@ class TestAsyncTable:
         )
         table = await async_client.table.stream_rows(
             table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            column_ids=["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
             filter=["string"],
             format="rows",
             page=1,

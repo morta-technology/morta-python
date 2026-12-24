@@ -20,6 +20,7 @@ from .custom_view_version import CustomViewVersion as CustomViewVersion
 from .row_delete_response import RowDeleteResponse as RowDeleteResponse
 from .row_update_response import RowUpdateResponse as RowUpdateResponse
 from .row_upsert_response import RowUpsertResponse as RowUpsertResponse
+from .version_list_params import VersionListParams as VersionListParams
 from .column_update_params import ColumnUpdateParams as ColumnUpdateParams
 from .export_create_params import ExportCreateParams as ExportCreateParams
 from .version_create_params import VersionCreateParams as VersionCreateParams

@@ -2,14 +2,22 @@
 
 from __future__ import annotations
 
-from typing_extensions import Literal, TypedDict
+from typing_extensions import Literal, Annotated, TypedDict
 
 from .._types import SequenceNotStr
+from .._utils import PropertyInfo
 
 __all__ = ["TableStreamRowsParams"]
 
 
 class TableStreamRowsParams(TypedDict, total=False):
+    column_ids: Annotated[SequenceNotStr[str], PropertyInfo(alias="columnIds")]
+    """
+    Stream only these columns of the table, by id (repeat the parameter for each
+    column). Every row is still sent, with its id and sort order. Leave it out to
+    stream every column. An id that isn't one of the table's columns is ignored.
+    """
+
     filter: SequenceNotStr[str]
     """Filters to apply to the streaming data."""
 

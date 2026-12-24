@@ -11,6 +11,14 @@ __all__ = ["ViewStreamRowsParams"]
 
 
 class ViewStreamRowsParams(TypedDict, total=False):
+    column_ids: Annotated[SequenceNotStr[str], PropertyInfo(alias="columnIds")]
+    """
+    Stream only these columns of the view, by id (repeat the parameter for each
+    column). Every row is still sent, with its id and sort order. Leave it out to
+    stream every column of the view. An id that isn't one of the view's columns is
+    ignored.
+    """
+
     filter: SequenceNotStr[str]
     """Filters to apply to the streaming data."""
 

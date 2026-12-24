@@ -889,6 +889,7 @@ class ViewsResource(SyncAPIResource):
         self,
         view_id: str,
         *,
+        column_ids: SequenceNotStr[str] | Omit = omit,
         filter: SequenceNotStr[str] | Omit = omit,
         format: Literal["rows", "columnar"] | Omit = omit,
         page: int | Omit = omit,
@@ -906,6 +907,11 @@ class ViewsResource(SyncAPIResource):
         Stream the data of all rows for a specific table view.
 
         Args:
+          column_ids: Stream only these columns of the view, by id (repeat the parameter for each
+              column). Every row is still sent, with its id and sort order. Leave it out to
+              stream every column of the view. An id that isn't one of the view's columns is
+              ignored.
+
           filter: Filters to apply to the streaming data.
 
           format: Wire format of the stream. `rows` (default) sends each row as an array;
@@ -940,6 +946,7 @@ class ViewsResource(SyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "column_ids": column_ids,
                         "filter": filter,
                         "format": format,
                         "page": page,
@@ -1787,6 +1794,7 @@ class AsyncViewsResource(AsyncAPIResource):
         self,
         view_id: str,
         *,
+        column_ids: SequenceNotStr[str] | Omit = omit,
         filter: SequenceNotStr[str] | Omit = omit,
         format: Literal["rows", "columnar"] | Omit = omit,
         page: int | Omit = omit,
@@ -1804,6 +1812,11 @@ class AsyncViewsResource(AsyncAPIResource):
         Stream the data of all rows for a specific table view.
 
         Args:
+          column_ids: Stream only these columns of the view, by id (repeat the parameter for each
+              column). Every row is still sent, with its id and sort order. Leave it out to
+              stream every column of the view. An id that isn't one of the view's columns is
+              ignored.
+
           filter: Filters to apply to the streaming data.
 
           format: Wire format of the stream. `rows` (default) sends each row as an array;
@@ -1838,6 +1851,7 @@ class AsyncViewsResource(AsyncAPIResource):
                 timeout=timeout,
                 query=await async_maybe_transform(
                     {
+                        "column_ids": column_ids,
                         "filter": filter,
                         "format": format,
                         "page": page,
