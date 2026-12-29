@@ -38,7 +38,10 @@ class Data(BaseModel):
     sync_hourly_frequency: Optional[int] = FieldInfo(alias="syncHourlyFrequency", default=None)
 
     sync_notices: Optional[List[str]] = FieldInfo(alias="syncNotices", default=None)
-    """What the table's last successful sync left out, and what to do about it."""
+    """
+    What the table's last successful sync left out, or that its first import isn't
+    finished, and what to do about it.
+    """
 
     sync_provider: Optional[
         Literal[

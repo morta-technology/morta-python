@@ -38,6 +38,7 @@ from .draftjs_param import DraftjsParam as DraftjsParam
 from .heading_style import HeadingStyle as HeadingStyle
 from .comment_thread import CommentThread as CommentThread
 from .morta_document import MortaDocument as MortaDocument
+from .named_resource import NamedResource as NamedResource
 from .simple_document import SimpleDocument as SimpleDocument
 from .moved_text_param import MovedTextParam as MovedTextParam
 from .sidebar_resource import SidebarResource as SidebarResource
@@ -91,6 +92,7 @@ from .table_duplicate_response import TableDuplicateResponse as TableDuplicateRe
 from .table_stream_rows_params import TableStreamRowsParams as TableStreamRowsParams
 from .document_restore_response import DocumentRestoreResponse as DocumentRestoreResponse
 from .table_create_index_params import TableCreateIndexParams as TableCreateIndexParams
+from .table_delete_check_params import TableDeleteCheckParams as TableDeleteCheckParams
 from .table_download_csv_params import TableDownloadCsvParams as TableDownloadCsvParams
 from .table_list_joins_response import TableListJoinsResponse as TableListJoinsResponse
 from .table_update_cells_params import TableUpdateCellsParams as TableUpdateCellsParams
@@ -116,6 +118,8 @@ from .hub_change_user_role_params import HubChangeUserRoleParams as HubChangeUse
 from .hub_search_resources_params import HubSearchResourcesParams as HubSearchResourcesParams
 from .organisation_preview_params import OrganisationPreviewParams as OrganisationPreviewParams
 from .table_create_index_response import TableCreateIndexResponse as TableCreateIndexResponse
+from .table_delete_check_response import TableDeleteCheckResponse as TableDeleteCheckResponse
+from .table_delete_columns_params import TableDeleteColumnsParams as TableDeleteColumnsParams
 from .table_download_csv_response import TableDownloadCsvResponse as TableDownloadCsvResponse
 from .table_get_csv_backup_params import TableGetCsvBackupParams as TableGetCsvBackupParams
 from .table_get_statistics_params import TableGetStatisticsParams as TableGetStatisticsParams
@@ -138,6 +142,7 @@ from .hub_change_user_role_response import HubChangeUserRoleResponse as HubChang
 from .hub_search_resources_response import HubSearchResourcesResponse as HubSearchResourcesResponse
 from .organisation_preview_response import OrganisationPreviewResponse as OrganisationPreviewResponse
 from .table_column_with_aggregation import TableColumnWithAggregation as TableColumnWithAggregation
+from .table_delete_columns_response import TableDeleteColumnsResponse as TableDeleteColumnsResponse
 from .table_get_csv_backup_response import TableGetCsvBackupResponse as TableGetCsvBackupResponse
 from .table_get_statistics_response import TableGetStatisticsResponse as TableGetStatisticsResponse
 from .user_list_owner_hubs_response import UserListOwnerHubsResponse as UserListOwnerHubsResponse

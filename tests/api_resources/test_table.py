@@ -22,9 +22,11 @@ from morta.types import (
     TableCheckUsageResponse,
     TableDeleteRowsResponse,
     TableCreateIndexResponse,
+    TableDeleteCheckResponse,
     TableListColumnsResponse,
     TableUpdateCellsResponse,
     TableGetCsvBackupResponse,
+    TableDeleteColumnsResponse,
     TableGetStatisticsResponse,
     TableGetDuplicatedChildrenResponse,
 )
@@ -467,6 +469,112 @@ class TestTable:
             client.table.with_raw_response.create_index(
                 table_id="",
                 columns=[{"public_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"}],
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_delete_check(self, client: Morta) -> None:
+        table = client.table.delete_check(
+            table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            column_ids=["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+        )
+        assert_matches_type(TableDeleteCheckResponse, table, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_delete_check(self, client: Morta) -> None:
+        response = client.table.with_raw_response.delete_check(
+            table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            column_ids=["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        table = response.parse()
+        assert_matches_type(TableDeleteCheckResponse, table, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_delete_check(self, client: Morta) -> None:
+        with client.table.with_streaming_response.delete_check(
+            table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            column_ids=["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            table = response.parse()
+            assert_matches_type(TableDeleteCheckResponse, table, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_delete_check(self, client: Morta) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `table_id` but received ''"):
+            client.table.with_raw_response.delete_check(
+                table_id="",
+                column_ids=["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_delete_columns(self, client: Morta) -> None:
+        table = client.table.delete_columns(
+            table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            column_ids=["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+        )
+        assert_matches_type(TableDeleteColumnsResponse, table, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_delete_columns_with_all_params(self, client: Morta) -> None:
+        table = client.table.delete_columns(
+            table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            column_ids=["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+            context={
+                "process_public_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                "process_section_public_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                "project_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
+        )
+        assert_matches_type(TableDeleteColumnsResponse, table, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_delete_columns(self, client: Morta) -> None:
+        response = client.table.with_raw_response.delete_columns(
+            table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            column_ids=["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        table = response.parse()
+        assert_matches_type(TableDeleteColumnsResponse, table, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_delete_columns(self, client: Morta) -> None:
+        with client.table.with_streaming_response.delete_columns(
+            table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            column_ids=["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            table = response.parse()
+            assert_matches_type(TableDeleteColumnsResponse, table, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_delete_columns(self, client: Morta) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `table_id` but received ''"):
+            client.table.with_raw_response.delete_columns(
+                table_id="",
+                column_ids=["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
@@ -1620,6 +1728,112 @@ class TestAsyncTable:
             await async_client.table.with_raw_response.create_index(
                 table_id="",
                 columns=[{"public_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"}],
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_delete_check(self, async_client: AsyncMorta) -> None:
+        table = await async_client.table.delete_check(
+            table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            column_ids=["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+        )
+        assert_matches_type(TableDeleteCheckResponse, table, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_delete_check(self, async_client: AsyncMorta) -> None:
+        response = await async_client.table.with_raw_response.delete_check(
+            table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            column_ids=["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        table = await response.parse()
+        assert_matches_type(TableDeleteCheckResponse, table, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_delete_check(self, async_client: AsyncMorta) -> None:
+        async with async_client.table.with_streaming_response.delete_check(
+            table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            column_ids=["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            table = await response.parse()
+            assert_matches_type(TableDeleteCheckResponse, table, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_delete_check(self, async_client: AsyncMorta) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `table_id` but received ''"):
+            await async_client.table.with_raw_response.delete_check(
+                table_id="",
+                column_ids=["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_delete_columns(self, async_client: AsyncMorta) -> None:
+        table = await async_client.table.delete_columns(
+            table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            column_ids=["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+        )
+        assert_matches_type(TableDeleteColumnsResponse, table, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_delete_columns_with_all_params(self, async_client: AsyncMorta) -> None:
+        table = await async_client.table.delete_columns(
+            table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            column_ids=["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+            context={
+                "process_public_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                "process_section_public_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                "project_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            },
+        )
+        assert_matches_type(TableDeleteColumnsResponse, table, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_delete_columns(self, async_client: AsyncMorta) -> None:
+        response = await async_client.table.with_raw_response.delete_columns(
+            table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            column_ids=["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        table = await response.parse()
+        assert_matches_type(TableDeleteColumnsResponse, table, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_delete_columns(self, async_client: AsyncMorta) -> None:
+        async with async_client.table.with_streaming_response.delete_columns(
+            table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            column_ids=["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            table = await response.parse()
+            assert_matches_type(TableDeleteColumnsResponse, table, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_delete_columns(self, async_client: AsyncMorta) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `table_id` but received ''"):
+            await async_client.table.with_raw_response.delete_columns(
+                table_id="",
+                column_ids=["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
