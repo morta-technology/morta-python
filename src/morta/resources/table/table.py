@@ -49,8 +49,10 @@ from ...types import (
     table_delete_rows_params,
     table_stream_rows_params,
     table_create_index_params,
+    table_delete_check_params,
     table_download_csv_params,
     table_update_cells_params,
+    table_delete_columns_params,
     table_get_csv_backup_params,
     table_get_statistics_params,
 )
@@ -93,8 +95,10 @@ from ...types.base_request_context_param import BaseRequestContextParam
 from ...types.table_check_usage_response import TableCheckUsageResponse
 from ...types.table_delete_rows_response import TableDeleteRowsResponse
 from ...types.table_create_index_response import TableCreateIndexResponse
+from ...types.table_delete_check_response import TableDeleteCheckResponse
 from ...types.table_list_columns_response import TableListColumnsResponse
 from ...types.table_update_cells_response import TableUpdateCellsResponse
+from ...types.table_delete_columns_response import TableDeleteColumnsResponse
 from ...types.table_get_csv_backup_response import TableGetCsvBackupResponse
 from ...types.table_get_statistics_response import TableGetStatisticsResponse
 from ...types.table_get_duplicated_children_response import TableGetDuplicatedChildrenResponse
@@ -429,6 +433,88 @@ class TableResource(SyncAPIResource):
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
             cast_to=TableCreateIndexResponse,
+        )
+
+    def delete_check(
+        self,
+        table_id: str,
+        *,
+        column_ids: SequenceNotStr[str],
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> TableDeleteCheckResponse:
+        """Whether the columns can be deleted together, and if not, why.
+
+        When they can,
+        also the views that use them and the formula columns that would read them as
+        blank. Nothing is changed.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not table_id:
+            raise ValueError(f"Expected a non-empty value for `table_id` but received {table_id!r}")
+        return self._post(
+            path_template("/v1/table/{table_id}/columns/delete-check", table_id=table_id),
+            body=maybe_transform({"column_ids": column_ids}, table_delete_check_params.TableDeleteCheckParams),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=TableDeleteCheckResponse,
+        )
+
+    def delete_columns(
+        self,
+        table_id: str,
+        *,
+        column_ids: SequenceNotStr[str],
+        context: BaseRequestContextParam | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> TableDeleteColumnsResponse:
+        """Delete several columns from a table together.
+
+        If one of them can't be deleted,
+        none are.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not table_id:
+            raise ValueError(f"Expected a non-empty value for `table_id` but received {table_id!r}")
+        return self._delete(
+            path_template("/v1/table/{table_id}/columns", table_id=table_id),
+            body=maybe_transform(
+                {
+                    "column_ids": column_ids,
+                    "context": context,
+                },
+                table_delete_columns_params.TableDeleteColumnsParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=TableDeleteColumnsResponse,
         )
 
     def delete_rows(
@@ -1337,6 +1423,90 @@ class AsyncTableResource(AsyncAPIResource):
             cast_to=TableCreateIndexResponse,
         )
 
+    async def delete_check(
+        self,
+        table_id: str,
+        *,
+        column_ids: SequenceNotStr[str],
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> TableDeleteCheckResponse:
+        """Whether the columns can be deleted together, and if not, why.
+
+        When they can,
+        also the views that use them and the formula columns that would read them as
+        blank. Nothing is changed.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not table_id:
+            raise ValueError(f"Expected a non-empty value for `table_id` but received {table_id!r}")
+        return await self._post(
+            path_template("/v1/table/{table_id}/columns/delete-check", table_id=table_id),
+            body=await async_maybe_transform(
+                {"column_ids": column_ids}, table_delete_check_params.TableDeleteCheckParams
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=TableDeleteCheckResponse,
+        )
+
+    async def delete_columns(
+        self,
+        table_id: str,
+        *,
+        column_ids: SequenceNotStr[str],
+        context: BaseRequestContextParam | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> TableDeleteColumnsResponse:
+        """Delete several columns from a table together.
+
+        If one of them can't be deleted,
+        none are.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not table_id:
+            raise ValueError(f"Expected a non-empty value for `table_id` but received {table_id!r}")
+        return await self._delete(
+            path_template("/v1/table/{table_id}/columns", table_id=table_id),
+            body=await async_maybe_transform(
+                {
+                    "column_ids": column_ids,
+                    "context": context,
+                },
+                table_delete_columns_params.TableDeleteColumnsParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=TableDeleteColumnsResponse,
+        )
+
     async def delete_rows(
         self,
         table_id: str,
@@ -1936,6 +2106,12 @@ class TableResourceWithRawResponse:
         self.create_index = to_raw_response_wrapper(
             table.create_index,
         )
+        self.delete_check = to_raw_response_wrapper(
+            table.delete_check,
+        )
+        self.delete_columns = to_raw_response_wrapper(
+            table.delete_columns,
+        )
         self.delete_rows = to_raw_response_wrapper(
             table.delete_rows,
         )
@@ -2020,6 +2196,12 @@ class AsyncTableResourceWithRawResponse:
         )
         self.create_index = async_to_raw_response_wrapper(
             table.create_index,
+        )
+        self.delete_check = async_to_raw_response_wrapper(
+            table.delete_check,
+        )
+        self.delete_columns = async_to_raw_response_wrapper(
+            table.delete_columns,
         )
         self.delete_rows = async_to_raw_response_wrapper(
             table.delete_rows,
@@ -2106,6 +2288,12 @@ class TableResourceWithStreamingResponse:
         self.create_index = to_streamed_response_wrapper(
             table.create_index,
         )
+        self.delete_check = to_streamed_response_wrapper(
+            table.delete_check,
+        )
+        self.delete_columns = to_streamed_response_wrapper(
+            table.delete_columns,
+        )
         self.delete_rows = to_streamed_response_wrapper(
             table.delete_rows,
         )
@@ -2190,6 +2378,12 @@ class AsyncTableResourceWithStreamingResponse:
         )
         self.create_index = async_to_streamed_response_wrapper(
             table.create_index,
+        )
+        self.delete_check = async_to_streamed_response_wrapper(
+            table.delete_check,
+        )
+        self.delete_columns = async_to_streamed_response_wrapper(
+            table.delete_columns,
         )
         self.delete_rows = async_to_streamed_response_wrapper(
             table.delete_rows,

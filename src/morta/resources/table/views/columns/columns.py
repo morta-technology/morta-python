@@ -436,9 +436,8 @@ class ColumnsResource(SyncAPIResource):
     ) -> ColumnValidateFormulaResponse:
         """
         Read-only preflight of a formula's structure (syntax, function arguments,
-        literal types, regex patterns and AUTONUMBER arguments) using the same rules as
-        the AI helper. Nothing is saved or executed; table-dependent checks still run on
-        save.
+        literal types and regex patterns) using the same rules as the AI helper. Nothing
+        is saved or executed; table-dependent checks still run on save.
 
         Args:
           extra_headers: Send extra headers
@@ -858,9 +857,8 @@ class AsyncColumnsResource(AsyncAPIResource):
     ) -> ColumnValidateFormulaResponse:
         """
         Read-only preflight of a formula's structure (syntax, function arguments,
-        literal types, regex patterns and AUTONUMBER arguments) using the same rules as
-        the AI helper. Nothing is saved or executed; table-dependent checks still run on
-        save.
+        literal types and regex patterns) using the same rules as the AI helper. Nothing
+        is saved or executed; table-dependent checks still run on save.
 
         Args:
           extra_headers: Send extra headers
