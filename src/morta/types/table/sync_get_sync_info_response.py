@@ -78,6 +78,7 @@ class Data(BaseModel):
             "issues",
             "forms",
             "mail",
+            "mail_attachments",
             "sheets",
             "reviews",
             "members",
