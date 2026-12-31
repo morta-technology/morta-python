@@ -55,6 +55,7 @@ from ...types import (
     table_delete_columns_params,
     table_get_csv_backup_params,
     table_get_statistics_params,
+    table_retrieve_download_params,
 )
 from ..._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
 from ..._utils import path_template, maybe_transform, async_maybe_transform
@@ -101,6 +102,7 @@ from ...types.table_update_cells_response import TableUpdateCellsResponse
 from ...types.table_delete_columns_response import TableDeleteColumnsResponse
 from ...types.table_get_csv_backup_response import TableGetCsvBackupResponse
 from ...types.table_get_statistics_response import TableGetStatisticsResponse
+from ...types.table_retrieve_download_response import TableRetrieveDownloadResponse
 from ...types.table_get_duplicated_children_response import TableGetDuplicatedChildrenResponse
 
 __all__ = ["TableResource", "AsyncTableResource"]
@@ -946,6 +948,49 @@ class TableResource(SyncAPIResource):
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
             cast_to=TableRestoreResponse,
+        )
+
+    def retrieve_download(
+        self,
+        table_id: str,
+        *,
+        token: str,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> TableRetrieveDownloadResponse:
+        """Get a link that downloads a finished CSV backup's file.
+
+        The link works for 5
+        minutes, and can be asked for during the 7 days after the backup was made, by
+        the person who requested it while they are an Owner of the table.
+
+        Args:
+          token: The token in the backup's email link and notification
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not table_id:
+            raise ValueError(f"Expected a non-empty value for `table_id` but received {table_id!r}")
+        return self._get(
+            path_template("/v1/table/{table_id}/csv-backup/download", table_id=table_id),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform({"token": token}, table_retrieve_download_params.TableRetrieveDownloadParams),
+            ),
+            cast_to=TableRetrieveDownloadResponse,
         )
 
     def stream_rows(
@@ -1938,6 +1983,51 @@ class AsyncTableResource(AsyncAPIResource):
             cast_to=TableRestoreResponse,
         )
 
+    async def retrieve_download(
+        self,
+        table_id: str,
+        *,
+        token: str,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> TableRetrieveDownloadResponse:
+        """Get a link that downloads a finished CSV backup's file.
+
+        The link works for 5
+        minutes, and can be asked for during the 7 days after the backup was made, by
+        the person who requested it while they are an Owner of the table.
+
+        Args:
+          token: The token in the backup's email link and notification
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not table_id:
+            raise ValueError(f"Expected a non-empty value for `table_id` but received {table_id!r}")
+        return await self._get(
+            path_template("/v1/table/{table_id}/csv-backup/download", table_id=table_id),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {"token": token}, table_retrieve_download_params.TableRetrieveDownloadParams
+                ),
+            ),
+            cast_to=TableRetrieveDownloadResponse,
+        )
+
     async def stream_rows(
         self,
         table_id: str,
@@ -2143,6 +2233,9 @@ class TableResourceWithRawResponse:
         self.restore = to_raw_response_wrapper(
             table.restore,
         )
+        self.retrieve_download = to_raw_response_wrapper(
+            table.retrieve_download,
+        )
         self.stream_rows = to_custom_raw_response_wrapper(
             table.stream_rows,
             BinaryAPIResponse,
@@ -2233,6 +2326,9 @@ class AsyncTableResourceWithRawResponse:
         )
         self.restore = async_to_raw_response_wrapper(
             table.restore,
+        )
+        self.retrieve_download = async_to_raw_response_wrapper(
+            table.retrieve_download,
         )
         self.stream_rows = async_to_custom_raw_response_wrapper(
             table.stream_rows,
@@ -2325,6 +2421,9 @@ class TableResourceWithStreamingResponse:
         self.restore = to_streamed_response_wrapper(
             table.restore,
         )
+        self.retrieve_download = to_streamed_response_wrapper(
+            table.retrieve_download,
+        )
         self.stream_rows = to_custom_streamed_response_wrapper(
             table.stream_rows,
             StreamedBinaryAPIResponse,
@@ -2415,6 +2514,9 @@ class AsyncTableResourceWithStreamingResponse:
         )
         self.restore = async_to_streamed_response_wrapper(
             table.restore,
+        )
+        self.retrieve_download = async_to_streamed_response_wrapper(
+            table.retrieve_download,
         )
         self.stream_rows = async_to_custom_streamed_response_wrapper(
             table.stream_rows,

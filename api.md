@@ -316,6 +316,7 @@ from morta.types import (
     TableListColumnsResponse,
     TableListJoinsResponse,
     TableRestoreResponse,
+    TableRetrieveDownloadResponse,
     TableTruncateResponse,
     TableUpdateCellsResponse,
 )
@@ -341,6 +342,7 @@ Methods:
 - <code title="get /v1/table/{table_id}/columns">client.table.<a href="./src/morta/resources/table/table.py">list_columns</a>(table_id) -> <a href="./src/morta/types/table_list_columns_response.py">TableListColumnsResponse</a></code>
 - <code title="get /v1/table/{table_id}/joins">client.table.<a href="./src/morta/resources/table/table.py">list_joins</a>(table_id) -> <a href="./src/morta/types/table_list_joins_response.py">TableListJoinsResponse</a></code>
 - <code title="put /v1/table/{table_id}/restore">client.table.<a href="./src/morta/resources/table/table.py">restore</a>(table_id) -> <a href="./src/morta/types/table_restore_response.py">TableRestoreResponse</a></code>
+- <code title="get /v1/table/{table_id}/csv-backup/download">client.table.<a href="./src/morta/resources/table/table.py">retrieve_download</a>(table_id, \*\*<a href="src/morta/types/table_retrieve_download_params.py">params</a>) -> <a href="./src/morta/types/table_retrieve_download_response.py">TableRetrieveDownloadResponse</a></code>
 - <code title="get /v1/table/{table_id}/rows-stream">client.table.<a href="./src/morta/resources/table/table.py">stream_rows</a>(table_id, \*\*<a href="src/morta/types/table_stream_rows_params.py">params</a>) -> BinaryAPIResponse</code>
 - <code title="delete /v1/table/{table_id}/truncate">client.table.<a href="./src/morta/resources/table/table.py">truncate</a>(table_id) -> <a href="./src/morta/types/table_truncate_response.py">TableTruncateResponse</a></code>
 - <code title="put /v1/table/{table_id}/cells">client.table.<a href="./src/morta/resources/table/table.py">update_cells</a>(table_id, \*\*<a href="src/morta/types/table_update_cells_params.py">params</a>) -> <a href="./src/morta/types/table_update_cells_response.py">TableUpdateCellsResponse</a></code>

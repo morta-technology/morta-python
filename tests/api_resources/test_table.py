@@ -28,6 +28,7 @@ from morta.types import (
     TableGetCsvBackupResponse,
     TableDeleteColumnsResponse,
     TableGetStatisticsResponse,
+    TableRetrieveDownloadResponse,
     TableGetDuplicatedChildrenResponse,
 )
 from tests.utils import assert_matches_type
@@ -1083,6 +1084,52 @@ class TestTable:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `table_id` but received ''"):
             client.table.with_raw_response.restore(
                 "",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_retrieve_download(self, client: Morta) -> None:
+        table = client.table.retrieve_download(
+            table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            token="token",
+        )
+        assert_matches_type(TableRetrieveDownloadResponse, table, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_retrieve_download(self, client: Morta) -> None:
+        response = client.table.with_raw_response.retrieve_download(
+            table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            token="token",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        table = response.parse()
+        assert_matches_type(TableRetrieveDownloadResponse, table, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_retrieve_download(self, client: Morta) -> None:
+        with client.table.with_streaming_response.retrieve_download(
+            table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            token="token",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            table = response.parse()
+            assert_matches_type(TableRetrieveDownloadResponse, table, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_retrieve_download(self, client: Morta) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `table_id` but received ''"):
+            client.table.with_raw_response.retrieve_download(
+                table_id="",
+                token="token",
             )
 
     @parametrize
@@ -2342,6 +2389,52 @@ class TestAsyncTable:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `table_id` but received ''"):
             await async_client.table.with_raw_response.restore(
                 "",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_retrieve_download(self, async_client: AsyncMorta) -> None:
+        table = await async_client.table.retrieve_download(
+            table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            token="token",
+        )
+        assert_matches_type(TableRetrieveDownloadResponse, table, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_retrieve_download(self, async_client: AsyncMorta) -> None:
+        response = await async_client.table.with_raw_response.retrieve_download(
+            table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            token="token",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        table = await response.parse()
+        assert_matches_type(TableRetrieveDownloadResponse, table, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_retrieve_download(self, async_client: AsyncMorta) -> None:
+        async with async_client.table.with_streaming_response.retrieve_download(
+            table_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            token="token",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            table = await response.parse()
+            assert_matches_type(TableRetrieveDownloadResponse, table, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_retrieve_download(self, async_client: AsyncMorta) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `table_id` but received ''"):
+            await async_client.table.with_raw_response.retrieve_download(
+                table_id="",
+                token="token",
             )
 
     @parametrize
