@@ -83,8 +83,6 @@ class TableColumn(BaseModel):
 
     public_id: Optional[str] = FieldInfo(alias="publicId", default=None)
 
-    retired_script: Optional[str] = FieldInfo(alias="retiredScript", default=None)
-
     thousand_separator: Optional[bool] = FieldInfo(alias="thousandSeparator", default=None)
 
     width: Optional[int] = None

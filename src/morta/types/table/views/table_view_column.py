@@ -95,8 +95,6 @@ class TableViewColumn(BaseModel):
 
     required: Optional[bool] = None
 
-    retired_script: Optional[str] = FieldInfo(alias="retiredScript", default=None)
-
     sort_order: Optional[int] = FieldInfo(alias="sortOrder", default=None)
 
     string_validation: Optional[str] = FieldInfo(alias="stringValidation", default=None)
