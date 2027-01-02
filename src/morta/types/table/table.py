@@ -34,8 +34,6 @@ class Table(BaseModel):
     folder_id: Optional[str] = FieldInfo(alias="folderId", default=None)
     """The hub folder the resource is in; null at the hub's top level."""
 
-    formula_engine: Optional[str] = FieldInfo(alias="formulaEngine", default=None)
-
     is_deleted: Optional[bool] = FieldInfo(alias="isDeleted", default=None)
 
     is_synced: Optional[bool] = FieldInfo(alias="isSynced", default=None)
